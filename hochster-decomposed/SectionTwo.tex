@@ -33,4 +33,73 @@
 
 \maketitle
 
+
+
+\begin{proposition}
+\label{SpecMapIff}
+Given two spectral spaces $X$, $Y$ and a map $f:X\rightarrow{Y}$. Then $f$ is spectral if and only if the following hold:
+\begin{enumerate}
+\item $f$ is continuous in terms of the original topologies on $X$ and $Y$, and
+\item $f$ is continuous in terms of the patch topologies on $X$ and $Y$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Suppose $f$ is spectral. Then $f$ is continuous with respect to the original topologies on $X$ and $Y$ by definition. We show that $f$ is continuous in terms of the patch topologies. The compact open sets in the original topology on $Y$, together with their complements, form a subbasis for the patch topology on $Y$. We only need to show that for any $s$ belonging to this subbasis, $f^{-1}(s)$ is open in the patch topology on $X$. If $s$ is compact and open, then $f^{-1}(s)$ is compact and open in $X$; if $s=Y\backslash{o}$ for some compact open $o\subseteq{Y}$, then $f^{-1}(s)=X\backslash{f^{-1}(o)}$. In both cases, $f^{-1}(s)$ is open with respect to the patch topology on $X$.
+
+Now assume that $f$ is continuous with respect to both the original and patch topologies. Let $o$ be an arbitrary compact open subset of $Y$. Then $o$ is closed in terms of the patch topology on $Y$, so $f^{-1}(o)$ is closed in the patch topology on $X$. By Theorem \ref{PatTopComp}, $f^{-1}(o)$ is compact in the patch topology on $X$, which implies that $f^{-1}(o)$ is compact in $X$'s original topology. Indeed, if $C$ is a collection of open subsets of $X$ such that $f^{-1}(o)=\bigcup{C}$, then since any open set in the original topology on $X$ is also open in the patch topology, $f^{-1}(o)=\bigcup{C'}$ for some finite $C'\subseteq{C}$.
+\end{proof}
+
+\begin{proposition}
+\label{SpecImPat}
+Given two spectral spaces $X$, $Y$ and a spectral map $f:X\rightarrow{Y}$. Then $f(X)$ is a patch in $Y$.
+\end{proposition}
+\begin{proof}
+The image of any compact space under a continuous map is compact. Hence, $f(X)$ is compact in the patch topology on $Y$ by Theorem \ref{PatTopComp} and Proposition \ref{SpecMapIff}. A compact subset of a Hausdorff space is closed. Hence, $f(X)$ is a patch by Theorem \ref{PatTopHaus}.
+\end{proof}
+
+\begin{proposition}
+\label{PatTopEqInd}
+Let $Y$ be a spectral space and $X$ be a spectral subspace of $Y$. Assume that the inclusion map $i:X\rightarrow{Y}$ is spectral. Then $X$'s patch topology is the same as the topology on $X$ induced by the patch topology on $Y$.
+\end{proposition}
+\begin{proof}
+We claim that a set $s\subseteq{X}$ is compact and open in the original topology on $X$ if and only if $s=X\cap{o}$ for some $o\subseteq{Y}$ that is compact and open in the original topology on $Y$. The ``if'' direction is immediate, since we have assumed that the inclusion map $i:X\rightarrow{Y}$ is spectral. We now prove the ``only if'' direction. Suppose $s$ is a compact open subset of $X$. Then $s={X}\cap{t}$ for some open subset $t\subseteq{Y}$. By the axioms of spectral spaces, we have a collection $C$ of compact open subsets of $Y$ such that $t=\bigcup{C}$. Then $s=X\cap(\bigcup{C})=\bigcup_{c\in{C}}{X}\cap{c}$. Since $s$ is compact, there exists some finite $C'\subseteq{C}$ such that $s=\bigcup_{c\in{C'}}X\cap{c}=X\cap(\bigcup{C'})$. $\bigcup{C'}$ is open and compact, because any finite union of compact subsets of a topological space is compact. Hence, we have proved the claim.
+
+The compact open sets in the original topology on $X$, together with their complements in $X$, form a subbasis of the patch topology on $X$. On the other hand, sets of the form $X\cap{s}$, where $s$ is a compact open subset of $Y$ or the complement of a compact open subset of $Y$, form a subbasis for the topology on $X$ induced by $Y$'s patch topology. By our claim above, the two subbases are the same, so the two topologies on $X$ are identical.
+\end{proof}
+
+\begin{proposition}
+Let $Y$ be a spectral space and $X$ be a subspace of $Y$. Then $X$ is a patch in $Y$ if and only if the following hold:
+\begin{enumerate}
+\item $X$ is spectral, and
+\item the inclusion map $i:X\rightarrow{Y}$ is spectral.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The ``if'' direction follows immediately from Proposition \ref{SpecImPat}. We prove the ``only if'' direction. Assume that $X$ is a patch in $Y$. We claim that a set $s\subseteq{X}$ is compact and open in $X$ if and only if $s=X\cap{o}$ for some $o\subseteq{Y}$ that is compact and open in the original topology on $Y$. The ``only if'' direction can be justified by part of the proof of Proposition \ref{PatTopEqInd}, and we do not reproduce the argument here. Suppose $o$ is a compact open subset of $Y$. Then $o$ is closed in the patch topology on $Y$, so $X\cap{o}$ is a patch in $Y$. By Theorem \ref{PatTopComp}, $X\cap{o}$ is compact in terms of $Y$'s patch topology; this implies that $X\cap{o}$ is compact in the original topology on $Y$. Indeed, if $C$ is a collection of open sets in $Y$'s original topology such that $X\cap{o}\subseteq\bigcup{C}$, then each element of ${C}$ is also open in the patch topology on $Y$, so there exists a finite $C'\subseteq{C}$ such that $X\cap{o}\subseteq\bigcup{C'}$. Note that this argument also shows that $X\cap{o}$ is compact in terms of the topology on $X$ inherited from $Y$'s original topology, so we have proved the claim. Moreover, the claim implies that the inclusion map from $X$ to $Y$ is spectral, so we now only need to show that $X$ is spectral.
+
+By our claim above, it is easy to see that the compact open subsets of $X$ form a basis for the topology on $X$ inherited from $Y$'s original topology. Since $Y$ is $T0$ and $X$ is a subspace of $Y$, $X$ is also $T0$. Also, $X=X\cap{Y}$, where $Y$ is a compact open subset of $Y$ itself, so $X$ is compact by our claim above. Moreover, for any two compact open subsets $s$, $t$ of $X$, there exist compact open subsets $u,v\subseteq{Y}$ such that $s=X\cap{u}$ and $t=X\cap{v}$. Then $s\cap{t}=X\cap(u\cap{v})$, which is compact in $X$.
+
+Finally, we show that $X$ is sober. The author thanks Melvin Hochster for providing the following argument in email correspondence. Let $s$ be a nonempty irreducible closed subset of $X$. Then $s=X\cap{c}$, where $c$ is a closed subset of $Y$; $c$ is also closed in terms of the patch topology on $Y$. Hence, $s$ is a patch in $Y$, and so is compact in $Y$'s patch topology by Theorem \ref{PatTopComp}. Let $C$ be the collection of all compact open subsets of $Y$ that intersect $s$. Since $s$ is irreducible in $X$, any finite intersection of elements in $C$ intersects $s$. Moreover, each element of $C$ is a patch in $Y$, so $\bigcap{C}$ intersects $s$ by the compactness of $s$ in terms of $Y$'s patch topology. Pick any $x\in{s\cap(\bigcap{C})}$, then $x$ must be a generic point of $s$ in $X$. More specifically, if $x\in{t}\subsetneq{s}$ for some closed subset $t$ of $X$, then $s\backslash{t}$ would be a nonempty open subset of $s$. Since the compact open subsets of $Y$ form a basis for the original topology on $Y$, there would exist some compact open subset $o\subseteq{Y}$ that intersects $s$ but does not contain $x$. However, $o$ belongs to $C$, so $x\notin\bigcap{C}$, which contradicts our assumption that $x\in{s}\cap(\bigcap{C})$. Therefore, the closure of $\{x\}$ in $X$ equals $s$ and $X$ is sober.
+\end{proof}
+
+\begin{corollary}
+\label{MemPatCl}
+Let $X$ be a spectral space, $x$ be a point in $X$, and $Y$ be a patch in $X$. Then the closure of $Y$ contains $x$ if and only if there exists some $y\in{Y}$ such that the closure of $\{y\}$ in $X$ contains $x$.
+\end{corollary}
+\begin{proof}
+The ``if'' direction is straightforward, since closure is monotone. Now suppose the closure of $Y$ contains $x$. Let $C$ be the collection of all compact open subsets of $X$ that contain $x$. Then any finite intersection of elements in $C$ is an open set containing $x$ and so intersects $Y$. By Theorem \ref{PatTopComp}, $Y$ is compact in terms of the patch topology on $X$. Since every element of $C$ is a patch in $X$, $\bigcap{C}$ intersects $Y$. Pick any $y\in{Y}\cap(\bigcap{C})$. We claim that the closure of $\{y\}$ contains $x$. Indeed, if $x$ does not belong to the closure of $\{y\}$, then there exists a compact open subset of $X$ that contains $x$ but does not contain $y$, which contradicts the assumption that $y\in{Y}\cap(\bigcap{C})$.
+\end{proof}
+
+\begin{corollary}
+Suppose $X$ is a spectral space and $x,y\in{X}$. Then one of the following must hold:
+\begin{enumerate}
+\item there exist $s,t\subseteq{X}$ such that $s$ and $t$ are open in $X$'s original topology, $x\in{s}$, $y\in{t}$, and $s\cap{t}=\phi$;
+\item there exist ${z}\in{X}$ such that both $x$ and $y$ are in the closure of $\{z\}$ in terms of the original topology on $X$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Assume that the first statement does not hold. We prove the second one. Let $C$ be the collection of all compact open subsets of $X$ that contain $x$ or $y$. Then every element of $C$ is closed in the patch topology on $X$. Moreover, any finite intersection of elements in $C$ is nonempty. Indeed, if $D$ is a finite subset of $C$, then $\bigcap{D}=(\bigcap{D_1})\cap(\bigcap{D_2})$, where $D_1$ is the collection of all elements of $C$ that contain $x$, and $D_2$ is the collection of all elements of $C$ that contain $y$. Since we have assumed that the first statement is false, $\bigcap{D_1}$ and $\bigcap{D_2}$ intersect each other and so $\bigcap{D}\neq\phi$. By Theorem \ref{PatTopComp}, $\bigcap{C}\neq\phi$, so we pick a $z\in\bigcap{C}$. Then both $x$ and $y$ belong to the closure of $\{z\}$.
+\end{proof}
+
+
 \end{document}
