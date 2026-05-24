@@ -1,0 +1,50 @@
+\documentclass[a4paper, 12pt, twoside]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,top=3.5cm,bottom=3.5cm,left=3.2cm,right=3.2cm,marginparwidth=1.75cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{amsmath,amsfonts,bm,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{parskip}
+\usepackage{indentfirst}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{examples}[theorem]{Examples}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remarks}[theorem]{Remarks}
+
+\title{Compactness of the Patch Topology on a Spectral Space via Ultrafilters}
+
+\begin{document}
+
+\maketitle
+
+Now we prove that the patch topology on a spectral space is compact using ultrafilters.
+\begin{proof}
+Let $F$ be an arbitrary ultrafilter on a spectral topological space $X$. We show that there exists some $x\in{X}$ such that for any $o\subseteq{X}$ that contains $x$ and is open in the patch topology on $X$, $o\in{F}$. Let $c$ be the intersection of all elements of $F$ that are closed in $X$'s original topology. We claim the following:
+\begin{enumerate}
+\item for any $s\in{F}$ that is compact in the original topology on $X$, $s\cap{c}$ is nonempty;
+\item $c$ is irreducible in terms of $X$'s original topology.
+\end{enumerate}
+In order to prove the first claim, we note that since $s$ is compact and $s\in{F}$, there exists an $x\in{s}$ that is a cluster point of $F$. Then for any $t\in{F}$, $x$ belongs to the closure of $t$ in the original topology on $X$. Hence, $x\in{c}$ and so $s\cap{c}$ is nonempty.
+
+Now we prove the second claim. For a contradiction assume that there exist $t,u\subsetneq{c}$ that are closed in the original topology on $X$ and are such that $c=t\cup{u}$. Then there must exist some $o_1\subseteq{X\backslash{t}}$ that belongs to $F$ and is compact and open in $X$'s original topology. Suppose not. Then for any $o\subseteq{X}\backslash{t}$ that is compact and open, $X\backslash{o}$ must be in $F$; for any such $o$, since $X\backslash{o}$ is closed, we have $c\subseteq{X\backslash{o}}$ and so $u\subseteq{X\backslash{o}}$. Hence, for any $o\subseteq{X\backslash{t}}$ that is compact and open in $X$, $u\subseteq{X\backslash{o}}$ and so $o\subseteq{X\backslash{u}}$; this implies that $X\backslash{t}\subseteq{X}\backslash{u}$, since the compact open subsets of $X$ form a basis for $X$'s original topology. Hence, $u\subseteq{t}$ and so $c=t$, which contradicts the assumption that $t,u\subsetneq{c}$. Therefore, we must have some compact open $o_1\subseteq{X}\backslash{t}$ that belongs to $F$.
+
+Similarly, there exists an $o_2\subseteq{X}\backslash{u}$ that belongs to $F$ and is compact and open in the original topology on $X$. Since $o_1\subseteq{X\backslash{t}}$ and $c=t\cup{u}$, $o_1\cap{c}\subseteq{u}$. Hence, $o_1\cap{o_2}\cap{c}$ is empty. However, by the axioms of a spectral space, $o_1\cap{o_2}$ is compact; since $o_1$ and $o_2$ are elements of $F$, $o_1\cap{o_2}$ belongs to $F$. Hence, by our first claim, $o_1\cap{o_2}\cap{c}$ is nonempty, which is a contradiction. Therefore, $c$ is irreducible in terms of the original topology on $X$. Note that our first claim also implies that $c$ is itself nonempty. Hence, $c$ has a generic point $x$.
+
+Let $C$ be the set of all compact open sets in the original topology on $X$ and their complements. Then any element of $C$ that contains $x$ must belong to $F$. Indeed, if $s$ is a compact open subset of $X$ that contains $x$, then we must have $s\in{F}$; otherwise, $X\backslash{s}$ will be a closed set that belongs to $F$ but is not a superset of $c$, which is a contradiction. On the other hand, suppose that $x\in{s}=X\backslash{t}$, where $t$ is compact and open. If $s\notin{F}$, then $t\in{F}$ and so $t\cap{c}\neq\phi$ by our first claim; this implies that $c\backslash{t}$ is a closed set containing $x$ but is a proper subset of $c$, which contradicts the assumption that the closure of $\{x\}$ is $c$. Hence, for any $s\in{C}$ such that $x\in{s}$, we have $s\in{F}$. Since $C$ is a subbasis for the patch topology on $X$, any set that contains $x$ and is open in the patch topology must belong to $F$. Therefore, the patch topology on $X$ is compact.
+\end{proof}
+
+\end{document}

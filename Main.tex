@@ -1,0 +1,349 @@
+\documentclass{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,top=3.5cm,bottom=3.5cm,left=3.2cm,right=3.2cm,marginparwidth=1.75cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{amsmath,amsfonts,bm,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{parskip}
+\usepackage{indentfirst}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{examples}[theorem]{Examples}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remarks}[theorem]{Remarks}
+
+\title{Hochster's Proof}
+
+\begin{document}
+
+\maketitle
+
+\section{Basic Results on Spectral Spaces}
+
+Suppose $X$ is a spectral topological space. The \underline{patch topology} on $X$ is the smallest topology for which all compact open sets in the original topology on $X$, as well as their complements, are open. Equivalently, it is the smallest topology in which every compact open set or closed set in the original topology on $X$ is closed. A \underline{patch} in $X$ is a subset of $X$ that is closed with respect to the patch topology.
+
+\begin{theorem}
+\label{PatTopHaus}
+A spectral space is Hausdorff in terms of the patch topology on it.
+\end{theorem}
+\begin{proof}
+Let $X$ be a spectral space and $x$ and $y$ be two different points in $X$. Since $X$ is $T0$, there exists some open set $s\subseteq{X}$ such that either $x\in{s}$ and $y\notin{s}$ or $x\notin{s}$ and $y\in{s}$. Without loss of generality, we assume that $x\in{s}$ and $y\notin{s}$. Since the compact open subsets of $X$ form a basis for the original topology on $X$, we have a compact open set $o$ such that $x\in{o}\subseteq{s}$. Then by definition, both $o$ and $X\backslash{o}$ are open in the patch topology on $X$. Moreover, $o$ and $X\backslash{o}$ are disjoint sets containing $x$ and $y$ respectively, so we are done.
+\end{proof}
+
+\begin{theorem}
+\label{PatTopComp}
+A spectral space is compact in terms of the patch topology on it.
+\end{theorem}
+\begin{proof}
+The Alexander Subbasis Theorem is a classical result in general topology, which states that if a topological space $X$ has a subbasis $S$ for the topology on it, then $X$ is compact if for any open cover $C$ of $X$ such that $C\subseteq{S}$, $C$ has a finite subcover. By taking complements, we know that if a nonempty topological space $X$ has a closed subbasis $C$, then in order to prove that $X$ is compact, it is enough to show that for any $S$ belonging to the set
+\begin{equation}
+\label{FiniteInterSet}
+\{S\subseteq{C}|for\hspace{1mm}any\hspace{1mm}finite\hspace{1mm}U\subseteq{S},\bigcap_{s\in{U}}s\neq\phi\},
+\end{equation}
+we have $\bigcap{S}\neq\phi$ (where $\bigcap{S}$ denotes $\bigcap_{s\in{S}}s$).
+
+Note that for any $T$ belonging to (\ref{FiniteInterSet}), the set
+\begin{equation}
+\label{Ici}
+\{S\subseteq{C}|S\hspace{1mm}belongs\hspace{1mm}to\hspace{1mm}(\ref{FiniteInterSet})\hspace{1mm}and\hspace{1mm}T\subseteq{S}\}
+\end{equation}
+satisfies the assumption in Zorn's Lemma. Indeed, for any $S_1,S_2,S_3,\ldots$ in (\ref{Ici}) such that $S_1\subseteq{S_2}\subseteq{S_3}\subseteq\cdots$, $\bigcup_{n=1}^\infty{S_n}$ belongs to (\ref{Ici}) and is a superset of all the $S_n$'s. Hence, the set (\ref{Ici}) contains a maximal element $M$, which is clearly also maximal in (\ref{FiniteInterSet}). We conclude that for any $T$ in (\ref{FiniteInterSet}), there exists a maximal element $M$ of (\ref{FiniteInterSet}) such that $T\subseteq{M}$. As a result, for a nonempty topological space $X$ with a closed subbasis $C$, in order to prove that $X$ is compact, it is sufficient to show that $\bigcap{M}\neq\phi$ for any maximal element in (\ref{FiniteInterSet}).
+
+Now suppose $X$ is a spectral space. We may assume that $X$ is nonempty, since every empty topological space is compact. Let $C$ be the set
+\begin{equation}
+\{s\subseteq{X}|s\hspace{1mm}is\hspace{1mm}compact\hspace{1mm}and\hspace{1mm}open\hspace{1mm}or\hspace{1mm}s\hspace{1mm}is\hspace{1mm}closed\}.
+\end{equation}
+Then $C$ is a closed subbasis for the patch topology on $X$. With this definition of $C$, we let $M$ be an arbitrary maximal element in the set (\ref{FiniteInterSet}) and aim to show that $\bigcap{M}\neq\phi$.
+
+Write $M=M_1\cup{M_2}$, where $M_1$ is the collection of all elements in $M$ that are closed in the original topology on $X$, and $M_2$ is the collection of all elements in $M$ that are compact and open in the original topology on $X$. We show that $\bigcap{M_1}$ is nonempty. If $M_1$ is empty then $\bigcap{M_1}=X$, which is nonempty by assumption, so we may assume that $M_1$ is nonempty. Since $M_1$ is a subset of $M$ and $M$ belongs to (\ref{FiniteInterSet}), for any finite $U\subseteq{M_1}$ we have $\bigcap{U}\neq\phi$. Since $X$ is compact in terms of its original topology, $\bigcap{M_1}$ is nonempty.
+
+We now prove that $\bigcap{M_1}\in{M}$. By the maximality of $M$, it suffices to show that $M\cup\{\bigcap{M_1}\}$ belongs to (\ref{FiniteInterSet}). Let $U$ be a finite subset of $M\cup\{\bigcap{M_1}\}$. If $U\subseteq{M}$, then $\bigcap{U}\neq\phi$ holds immediately, so we may assume $\bigcap{M_1}\in{U}$. It is obvious that $\bigcap{U}=(\bigcap{M_1})\cap(\bigcap{U_1})$, where $U_1:=U\cap{M_2}$. Because $U_1$ is finite, $\bigcap{U_1}$ is compact by the axioms of spectral spaces. Moreover, since $M$ belongs to (\ref{FiniteInterSet}), any finite intersection of elements in the set
+\begin{equation}
+\label{InterInters}
+\{s\cap(\bigcap{U_1})|s\in{M_1}\}
+\end{equation}
+is nonempty. The compactness of $\bigcap{U_1}$ then implies that the intersection of all elements in (\ref{InterInters}) (which is exactly $\bigcap{U}$) is nonempty. Therefore, $M\cup\{\bigcap{M_1}\}$ belongs to (\ref{FiniteInterSet}) and $\bigcap{M_1}\in{M}$.
+
+We show that $\bigcap{M_1}$ is irreducible. For a contradiction assume that $\bigcap{M_1}=s\cup{t}$ for two closed subsets $s,t\subsetneq\bigcap{M_1}$. We claim that one of $s$ and $t$ intersects all finite intersections of elements in $M_2$. Indeed, for any finite $U\subseteq{M_2}$, $\bigcap{U}$ intersects $\bigcap{M_1}$ and so must intersect one of $s$ and $t$. If each of $s$ and $t$ intersects all finite intersections of elements in $M_2$, then we are done. Hence, we assume without loss of generality that there is some finite $U\subseteq{M_2}$ such that $\bigcap{U}$ intersects $s$ but does not intersect $t$. Then for any finite $V\subseteq{M_2}$, $\bigcap{V}$ must intersect $s$; otherwise $U\cup{V}\cup\{\bigcap{M_1}\}$ would be a finite subset of $M$ with $\bigcap(U\cup{V}\cup\{\bigcap{M_1}\})=(\bigcap{U})\cap(\bigcap{V})\cap(\bigcap{M_1})=\phi$.
+
+Without loss of generality, assume that $s$ intersects all finite intersections of elements in $M_2$. Then it is easy to see that $M\cup\{s\}$ belongs to (\ref{FiniteInterSet}). By the maximality of $M$, we have $s\in{M}$. However, since $s$ is closed in the original topology on $X$, $s\in{M_1}$, which is a contradiction because we have assumed that $s\subsetneq\bigcap{M_1}$. Therefore, $\bigcap{M_1}$ is irreducible.
+
+By the axioms of spectral spaces, $\bigcap{M_1}$ has a generic point $p$. We claim that $p\in\bigcap{M}$. Indeed, since $p\in\bigcap{M_1}$, we only need to show that every element of $M_2$ contains $p$. Let $s\in{M_2}$, then $s$ must intersect $\bigcap{M_1}$. If $p\notin{s}$, then $p\in(\bigcap{M_1})\backslash{s}\subsetneq\bigcap{M_1}$, which contradicts the assumption that $p$ is a generic point of $\bigcap{M_1}$. Therefore, $p\in{s}$ for any $s\in{M_2}$ and $\bigcap{M}\neq\phi$.
+\end{proof}
+
+The above proof is presented in Hochster's paper. We have also found a shorter proof of Theorem \ref{PatTopComp}, which will be presented later in this thesis. We have formalised Theorem \ref{PatTopComp} using both Hochster's original proof and our new proof. Further details on the comparison between the two formalisations will be given later.
+
+Given two spectal spaces $X$ and $Y$, a function $f:X\rightarrow{Y}$ is \underline{spectral} if $f$ is continuous, and $f^{-1}(o)$ is compact for any compact open subset $o\subseteq{Y}$. The following results are stated without proof in Hochster's paper, or are accompanied only by a hint of the proof. We present the complete proofs, by which we have formalised these results.
+
+\begin{proposition}
+\label{SpecMapIff}
+Given two spectral spaces $X$, $Y$ and a map $f:X\rightarrow{Y}$. Then $f$ is spectral if and only if the following hold:
+\begin{enumerate}
+\item $f$ is continuous in terms of the original topologies on $X$ and $Y$, and
+\item $f$ is continuous in terms of the patch topologies on $X$ and $Y$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Suppose $f$ is spectral. Then $f$ is continuous with respect to the original topologies on $X$ and $Y$ by definition. We show that $f$ is continuous in terms of the patch topologies. The compact open sets in the original topology on $Y$, together with their complements, form a subbasis for the patch topology on $Y$. We only need to show that for any $s$ belonging to this subbasis, $f^{-1}(s)$ is open in the patch topology on $X$. If $s$ is compact and open, then $f^{-1}(s)$ is compact and open in $X$; if $s=Y\backslash{o}$ for some compact open $o\subseteq{Y}$, then $f^{-1}(s)=X\backslash{f^{-1}(o)}$. In both cases, $f^{-1}(s)$ is open with respect to the patch topology on $X$.
+
+Now assume that $f$ is continuous with respect to both the original and patch topologies. Let $o$ be an arbitrary compact open subset of $Y$. Then $o$ is closed in terms of the patch topology on $Y$, so $f^{-1}(o)$ is closed in the patch topology on $X$. By Theorem \ref{PatTopComp}, $f^{-1}(o)$ is compact in the patch topology on $X$, which implies that $f^{-1}(o)$ is compact in $X$'s original topology. Indeed, if $C$ is a collection of open subsets of $X$ such that $f^{-1}(o)=\bigcup{C}$, then since any open set in the original topology on $X$ is also open in the patch topology, $f^{-1}(o)=\bigcup{C'}$ for some finite $C'\subseteq{C}$.
+\end{proof}
+
+\begin{proposition}
+\label{SpecImPat}
+Given two spectral spaces $X$, $Y$ and a spectral map $f:X\rightarrow{Y}$. Then $f(X)$ is a patch in $Y$.
+\end{proposition}
+\begin{proof}
+The image of any compact space under a continuous map is compact. Hence, $f(X)$ is compact in the patch topology on $Y$ by Theorem \ref{PatTopComp} and Proposition \ref{SpecMapIff}. A compact subset of a Hausdorff space is closed. Hence, $f(X)$ is a patch by Theorem \ref{PatTopHaus}.
+\end{proof}
+
+\begin{proposition}
+\label{PatTopEqInd}
+Let $Y$ be a spectral space and $X$ be a spectral subspace of $Y$. Assume that the inclusion map $i:X\rightarrow{Y}$ is spectral. Then $X$'s patch topology is the same as the topology on $X$ induced by the patch topology on $Y$.
+\end{proposition}
+\begin{proof}
+We claim that a set $s\subseteq{X}$ is compact and open in the original topology on $X$ if and only if $s=X\cap{o}$ for some $o\subseteq{Y}$ that is compact and open in the original topology on $Y$. The ``if'' direction is immediate, since we have assumed that the inclusion map $i:X\rightarrow{Y}$ is spectral. We now prove the ``only if'' direction. Suppose $s$ is a compact open subset of $X$. Then $s={X}\cap{t}$ for some open subset $t\subseteq{Y}$. By the axioms of spectral spaces, we have a collection $C$ of compact open subsets of $Y$ such that $t=\bigcup{C}$. Then $s=X\cap(\bigcup{C})=\bigcup_{c\in{C}}{X}\cap{c}$. Since $s$ is compact, there exists some finite $C'\subseteq{C}$ such that $s=\bigcup_{c\in{C'}}X\cap{c}=X\cap(\bigcup{C'})$. $\bigcup{C'}$ is open and compact, because any finite union of compact subsets of a topological space is compact. Hence, we have proved the claim.
+
+The compact open sets in the original topology on $X$, together with their complements in $X$, form a subbasis of the patch topology on $X$. On the other hand, sets of the form $X\cap{s}$, where $s$ is a compact open subset of $Y$ or the complement of a compact open subset of $Y$, form a subbasis for the topology on $X$ induced by $Y$'s patch topology. By our claim above, the two subbases are the same, so the two topologies on $X$ are identical.
+\end{proof}
+
+\begin{proposition}
+Let $Y$ be a spectral space and $X$ be a subspace of $Y$. Then $X$ is a patch in $Y$ if and only if the following hold:
+\begin{enumerate}
+\item $X$ is spectral, and
+\item the inclusion map $i:X\rightarrow{Y}$ is spectral.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The ``if'' direction follows immediately from Proposition \ref{SpecImPat}. We prove the ``only if'' direction. Assume that $X$ is a patch in $Y$. We claim that a set $s\subseteq{X}$ is compact and open in $X$ if and only if $s=X\cap{o}$ for some $o\subseteq{Y}$ that is compact and open in the original topology on $Y$. The ``only if'' direction can be justified by part of the proof of Proposition \ref{PatTopEqInd}, and we do not reproduce the argument here. Suppose $o$ is a compact open subset of $Y$. Then $o$ is closed in the patch topology on $Y$, so $X\cap{o}$ is a patch in $Y$. By Theorem \ref{PatTopComp}, $X\cap{o}$ is compact in terms of $Y$'s patch topology; this implies that $X\cap{o}$ is compact in the original topology on $Y$. Indeed, if $C$ is a collection of open sets in $Y$'s original topology such that $X\cap{o}\subseteq\bigcup{C}$, then each element of ${C}$ is also open in the patch topology on $Y$, so there exists a finite $C'\subseteq{C}$ such that $X\cap{o}\subseteq\bigcup{C'}$. Note that this argument also shows that $X\cap{o}$ is compact in terms of the topology on $X$ inherited from $Y$'s original topology, so we have proved the claim. Moreover, the claim implies that the inclusion map from $X$ to $Y$ is spectral, so we now only need to show that $X$ is spectral.
+
+By our claim above, it is easy to see that the compact open subsets of $X$ form a basis for the topology on $X$ inherited from $Y$'s original topology. Since $Y$ is $T0$ and $X$ is a subspace of $Y$, $X$ is also $T0$. Also, $X=X\cap{Y}$, where $Y$ is a compact open subset of $Y$ itself, so $X$ is compact by our claim above. Moreover, for any two compact open subsets $s$, $t$ of $X$, there exist compact open subsets $u,v\subseteq{Y}$ such that $s=X\cap{u}$ and $t=X\cap{v}$. Then $s\cap{t}=X\cap(u\cap{v})$, which is compact in $X$.
+
+Finally, we show that $X$ is sober. The author thanks Melvin Hochster for providing the following argument in email correspondence. Let $s$ be a nonempty irreducible closed subset of $X$. Then $s=X\cap{c}$, where $c$ is a closed subset of $Y$; $c$ is also closed in terms of the patch topology on $Y$. Hence, $s$ is a patch in $Y$, and so is compact in $Y$'s patch topology by Theorem \ref{PatTopComp}. Let $C$ be the collection of all compact open subsets of $Y$ that intersect $s$. Since $s$ is irreducible in $X$, any finite intersection of elements in $C$ intersects $s$. Moreover, each element of $C$ is a patch in $Y$, so $\bigcap{C}$ intersects $s$ by the compactness of $s$ in terms of $Y$'s patch topology. Pick any $x\in{s\cap(\bigcap{C})}$, then $x$ must be a generic point of $s$ in $X$. More specifically, if $x\in{t}\subsetneq{s}$ for some closed subset $t$ of $X$, then $s\backslash{t}$ would be a nonempty open subset of $s$. Since the compact open subsets of $Y$ form a basis for the original topology on $Y$, there would exist some compact open subset $o\subseteq{Y}$ that intersects $s$ but does not contain $x$. However, $o$ belongs to $C$, so $x\notin\bigcap{C}$, which contradicts our assumption that $x\in{s}\cap(\bigcap{C})$. Therefore, the closure of $\{x\}$ in $X$ equals $s$ and $X$ is sober.
+\end{proof}
+
+\begin{corollary}
+\label{MemPatCl}
+Let $X$ be a spectral space, $x$ be a point in $X$, and $Y$ be a patch in $X$. Then the closure of $Y$ contains $x$ if and only if there exists some $y\in{Y}$ such that the closure of $\{y\}$ in $X$ contains $x$.
+\end{corollary}
+\begin{proof}
+The ``if'' direction is straightforward, since closure is monotone. Now suppose the closure of $Y$ contains $x$. Let $C$ be the collection of all compact open subsets of $X$ that contain $x$. Then any finite intersection of elements in $C$ is an open set containing $x$ and so intersects $Y$. By Theorem \ref{PatTopComp}, $Y$ is compact in terms of the patch topology on $X$. Since every element of $C$ is a patch in $X$, $\bigcap{C}$ intersects $Y$. Pick any $y\in{Y}\cap(\bigcap{C})$. We claim that the closure of $\{y\}$ contains $x$. Indeed, if $x$ does not belong to the closure of $\{y\}$, then there exists a compact open subset of $X$ that contains $x$ but does not contain $y$, which contradicts the assumption that $y\in{Y}\cap(\bigcap{C})$.
+\end{proof}
+
+\begin{corollary}
+Suppose $X$ is a spectral space and $x,y\in{X}$. Then one of the following must hold:
+\begin{enumerate}
+\item there exist $s,t\subseteq{X}$ such that $s$ and $t$ are open in $X$'s original topology, $x\in{s}$, $y\in{t}$, and $s\cap{t}=\phi$;
+\item there exist ${z}\in{X}$ such that both $x$ and $y$ are in the closure of $\{z\}$ in terms of the original topology on $X$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Assume that the first statement does not hold. We prove the second one. Let $C$ be the collection of all compact open subsets of $X$ that contain $x$ or $y$. Then every element of $C$ is closed in the patch topology on $X$. Moreover, any finite intersection of elements in $C$ is nonempty. Indeed, if $D$ is a finite subset of $C$, then $\bigcap{D}=(\bigcap{D_1})\cap(\bigcap{D_2})$, where $D_1$ is the collection of all elements of $C$ that contain $x$, and $D_2$ is the collection of all elements of $C$ that contain $y$. Since we have assumed that the first statement is false, $\bigcap{D_1}$ and $\bigcap{D_2}$ intersect each other and so $\bigcap{D}\neq\phi$. By Theorem \ref{PatTopComp}, $\bigcap{C}\neq\phi$, so we pick a $z\in\bigcap{C}$. Then both $x$ and $y$ belong to the closure of $\{z\}$.
+\end{proof}
+
+\section{The Proof of Hochster's Theorem}
+
+In order to prove that every spectral space is homeomorphic to the spectrum of a ring, Hochster introduced the concept of a spring. A \underline{spring} is an ordered pair $(X,A)$ where $A$ is a ring whose nil-radical is $\{0\}$ and $X$ is a patch in $Spec(A)$ that is dense in terms of the original topology on $Spec(A)$. A spring $(X,A)$ is \underline{affine} if $X$ is the whole of $Spec(A)$.
+
+An idea used throughout Hochster's proof is to identify a spring $(X,A)$ with a triple $(X,\{A_x|x\in{X}\},A)$ satisfying certain conditions, where $X$ is a spectral space, $\{A_x|x\in{X}\}$ is a collection of integral domains indexed by $X$, and $A$ is a subring of the product $\Pi_{x\in{X}}A_x$. We now explain this idea in detail.
+
+Suppose $(X,A)$ is a spring. Then $X$ is a spectral space by definition, and $\{A/x|x\in{X}\}$ is a collection of integral domains, since each $x\in{X}$ is a prime ideal of $A$. Also, $A$ can be regarded as a subring of $\Pi_{x\in{X}}{A/x}$. Indeed, for any element $a\in{A}$, we regard it as the dependent function such that given any $x\in{X}$, $a(x)$ is the element $a+x\in{A/x}$. It is obvious that the map that sends each element of $A$ to the corresponding element in $\Pi_{x\in{X}}A/x$ is a ring homomorphism; we need to show that this map is injective. In other words, we want any non-zero element of $A$ to represent a non-zero dependent function.
+
+Given an arbitrary non-zero element $a\in{A}$, it suffices to show that there exists some $x\in{X}$ such that $a\notin{x}$, because then we will have $a(x)=a+x\neq{0}\in{A/x}$. Let $D(a)$ be the set of all elements of $Spec(A)$ that do not contain $a$, then $D(a)$ is an open subset of $Spec(A)$. Because the nil-radical of $A$ is $\{0\}$, there must exist some prime ideal $p$ of $A$ with $a\notin{p}$, meaning that $D(a)$ is nonempty. As $X$ is dense, there exists some $x\in{X}\cap{D(a)}$, but then $x$ is an element of $X$ with $a\notin{x}$. Hence, $a$ indeed represents a non-zero dependent function in $\Pi_{x\in{X}}{A/x}$. Note that using this identification of $A$ with a subring of $\Pi_{x\in{X}}A/x$, each $x\in{X}$ can be alternatively written as $\{a\in{A}|a(x)=0\}$.
+
+Hochster then considers the problem in the opposite direction: given a spectral space $X$, a collection of integral domains $\{A_x|x\in{X}\}$ and a subring $A\subseteq\Pi_{x\in{X}}A_x$, under what conditions do these data arise from a spring? Hochster summarises the answer as three conditions, stated in the following theorem.
+
+\begin{theorem}
+\label{SpringConditions}
+Let $X$ be a spectral space, $\{A_x|x\in{X}\}$ be a collection of integral domains, and $A$ be a subring of $\Pi_{x\in{X}}A_x$. Then the triple $(X,\{A_x|x\in{A}\},A)$ comes from a spring if the following hold:
+\begin{enumerate}
+\item for any $x\in{X}$, $\{a(x)|a\in{A}\}$ equals $A_x$, and
+\item for any $a\in{A}$, the set $d(a):=\{x\in{X}|a(x)\neq{0}\}$ is open and compact in $X$, and
+\item the $d(a)$'s (where $a$ runs through $A$) form a basis for the topology on $X$.
+\end{enumerate}
+More specifically, if the three conditions above are satisfied, then $\{a\in{A}|a(x)=0\}$ is a prime ideal of $A$ for any $x\in{X}$, the map $x\mapsto\{a\in{A}|a(x)=0\}$ is a homeomorphism from $X$ to a dense patch in $Spec(A)$, and the ring $A/\{a\in{A}|a(x)=0\}$ is isomorphic to $A_x$ for any $x\in{X}$.
+\end{theorem}
+\begin{proof}
+Suppose the triple $(X,\{A_x|x\in{X}\},A)$ satisfies the three conditions stated in the theorem. Then for any $x\in{X}$, $b\in\{a\in{A}|a(x)=0\}$ and $c\in{A}$, we have $bc(x)=b(x)c(x)=0c(x)=0$ and so $bc\in\{a\in{A}|a(x)=0\}$. Thus, $\{a\in{A}|a(x)=0\}$ is an ideal of $A$ for any $x\in{X}$. Also, for any $x\in{X}$, if $bc\in\{a\in{A}|a(x)=0\}$ for some $b,c\in{A}$, then $b(x)c(x)=0$. As $A_x$ is a domain, one of $b(x)$ and $c(x)$ must be zero. Hence one of $b$ and $c$ must belong to $\{a\in{A}|a(x)=0\}$. Therefore, $\{a\in{A}|a(x)=0\}$ is a prime ideal of $A$ for any $x\in{X}$.
+
+We then show that the map $x\mapsto\{a\in{A}|a(x)=0\}$ is injective. Suppose $x,y\in{X}$ are such that $\{a\in{A}|a(x)=0\}=\{a\in{A}|a(y)=0\}$. Then for any $a\in{A}$, $x$ belongs to $d(a)$ if and only if $y$ belongs to $d(a)$. As the $d(a)$'s form an open basis for the topology on $X$, an open subset of $X$ contains $x$ if and only if it contains $y$. Since $X$ is $T0$ by assumption, this implies $x=y$, so $x\mapsto\{a\in{A}|a(x)=0\}$ is indeed injective.
+
+Let $f$ denote the map $x\mapsto\{a\in{A}|a(x)=0\}$. We claim that for any $a\in{A}$, $d(a)=f^{-1}(D(a))$. Indeed, given any $x\in{X}$, $x\in{d(a)}$ if and only if $a(x)\neq{0}$, which is true if and only if $a\notin{f(x)}$; $a\notin{f(x)}$ if and only if $f(x)\in{D(a)}$, so we are done. Note that our claim and the third condition stated in the theorem together imply that $X$'s original topology coincides with the topology on $X$ induced by $f$, so $f$ is a homeomorphism from $X$ to $f(X)$.
+
+It is also true that $f$ is a spectral map from $X$ to $Spec(A)$. More specifically, let $o$ be a compact open subset of $Spec(A)$, then we have a finite subset $S\subseteq{A}$ such that $o=\bigcup_{a\in{S}}{D(a)}$. Thus, $f^{-1}(o)=\bigcup_{a\in{S}}f^{-1}(D(a))=\bigcup_{a\in{S}}d(a)$. By the second condition stated in the theorem, each $d(a)$ is compact, so $f^{-1}(o)$ is compact. Hence $f$ is spectral.
+
+By Proposition \ref{SpecImPat}, $f(X)$ is a patch in $Spec(A)$. We now prove that $f(X)$ is dense in $Spec(A)$. It suffices to show that for any $a\in{A}$, if $D(a)$ is nonempty then $f(X)\cap{D(a)}\neq\phi$. Note that if $D(a)$ is nonempty then $a\neq{0}$, so there exists some $x\in{X}$ such that $a(x)\neq0$. Then $f(x)$ belongs to the intersection of $f(X)$ and $D(a)$ and we are done.
+
+Finally, we show that for any $x\in{X}$, the map $b+\{a\in{A}|a(x)=0\}\mapsto{b(x)}$ is a ring isomorphism from $A/\{a\in{A}|a(x)=0\}$ to $A_x$. It is obviously a well-defined injective ring homomorphism. Also, it is surjective by the first condition stated in the theorem, so we are done.
+\end{proof}
+
+Note that for any spring $(X,A)$, the triple $(X,\{A/x|x\in{X}\},A)$ satisfies the three conditions stated in Theorem \ref{SpringConditions}, if we identify $A$ with a subring of $\Pi_{x\in{X}}{A/x}$. The first condition clearly holds. Also, for any $a\in{A}$, the set $\{x\in{X}|a(x)\ne{0}\}$ is equal to $D(a)\cap{X}$, which is open and compact in $X$. Moreover, since the $D(a)$'s (where $a$ runs through $A$) form a basis for the topology on $Spec(A)$, the $D(a)\cap{X}$'s form a basis for the topology on $X$, since $X$ is a subspace of $Spec(A)$. Hence, the third condition is satisfied.
+
+In summary, the data contained in a spring is equivalent to a triple $(X,\{A_x|x\in{X}\},A)$ satisfying the three conditions stated in Theorem \ref{SpringConditions}. From now on, when we mention a spring, we may write it in either of the forms $(X,A)$, $(X,\{A_x|x\in{X}\},A)$ (or simply $(X,\{A_x\},A)$). When we use $(X,\{A_x|x\in{X}\},A)$ or $(X,\{A_x\},A)$, the map $x\mapsto\{a\in{A}|a(x)=0\}$ from $X$ to $Spec(A)$ is denoted by $\Phi$. According to the proof of Theorem \ref{SpringConditions}, $\Phi$ is spectral. If no confusion arises, we may use $\mathbf{A}$ to mean a spring whose ring is $A$, use $\mathbf{B}$ to mean a spring whose ring is $B$, use $\mathbf{A'}$ to mean a spring whose ring is $A'$, and so on.
+
+\begin{theorem}
+\label{AffineCondition}
+Given a spring $(X,\{A_x\},A)$. The following are equivalent:
+\begin{enumerate}
+\item $(X,\{A_x\},A)$ is affine;
+\item for any element $a\in{A}$ and finite subset $B\subseteq{A}$, $\bigcap_{b\in{B}}z(b)\subseteq{z(a)}$ implies that $a$ belongs to the radical of the ideal generated by $B$ in $A$, where $z(c):=\{x\in{X}|c(x)=0\}$ for any $c\in{A}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Suppose $(X,\{A_x\},A)$ is affine. Then $\Phi:X\rightarrow{Spec}(A)$ is bijective. Assume that $a\in{A}$, $B\subseteq{A}$ is finite, and $\bigcap_{b\in{B}}z(b)\subseteq{z(a)}$. We show that $a$ is in any prime ideal of $A$ containing $B$. Let $I$ be an arbitrary prime ideal of $A$ such that $B\subseteq{I}$. Then there exists some $x\in{X}$ such that $\Phi(x)=I$. For any $b\in{B}$, $b(x)=0$ since $b\in{I}$ and $I=\{a\in{A}|a(x)=0\}$. Hence, $x\in{\bigcap_{b\in{B}}}z(b)$ and so $x\in{z(a)}$ by assumption. However, $x$ belongs to $z(a)$ if and only if $a(x)=0$, which is true if and only if $a\in{\Phi(x)}=I$. Since $I$ has been chosen arbitrarily, $a$ belongs to the radical of the ideal generated by $B$ in $A$.
+
+Now suppose the second condition holds. For a contradiction assume that $\Phi(X)\neq{Spec(A)}$. Note that sets of the form $Z(a)\cup(\bigcup_{b\in{B}}D(b))$ constitute a closed basis for $Spec(A)$'s patch topology, where $a\in{A}$, $B$ is a finite subset of $A$, and $Z(a)$ means the collection of all prime ideals of $A$ that contain $a$. Indeed, it is easy to see that for any $a\in{A}$ and finite $B\subseteq{A}$, $Z(a)\cup(\bigcup_{b\in{B}}D(b))$ is closed with respect to the patch topology on $Spec(A)$. Also, sets of the forms $Z(a)$ and $\bigcup_{b\in{B}}D(b)$ can be written in the form $Z(a)\cup(\bigcup_{b\in{B}}D(b))$. More specifically, $Z(a)=Z(a)\cup(\bigcup_{b\in{\phi}}D(b))$ for any $a\in{A}$, and $\bigcup_{b\in{B}}D(b)=Z(1)\cup(\bigcup_{b\in{B}}D(b))$ for any $B\subseteq{A}$. Any set that is closed with respect to the original topology on $Spec(A)$ can be written as an intersection of the $Z(a)$'s, and any compact open subset of $Spec(A)$ equals a finite union of the $D(b)$'s. Hence, sets of the form $Z(a)\cup(\bigcup_{b\in{B}}D(b))$ generate all sets that are closed in terms of $Spec(A)$'s patch topology. Moreover, for any elements $a_1,a_2\in{A}$ and finite subsets $B_1,B_2\subseteq{A}$, the union of $Z(a_1)\cup(\bigcup_{b\in{B_1}}D(b))$ and $Z(a_2)\cup(\bigcup_{b\in{B_2}}D(b))$ is $Z(a_1a_2)\cup(\bigcup_{b\in{B_1\cup{B_2}}}D(b))$. Therefore, sets of the form $Z(a)\cup(\bigcup_{b\in{B}}D(b))$ (where $B$ is finite) indeed form a closed basis for the patch topology on $Spec(A)$.
+
+By Proposition \ref{SpecImPat}, $\Phi(X)$ is closed in terms of the patch topology on $Spec(A)$. Because we have assumed that $\Phi(X)\neq{Spec(A)}$, there exists an $a\in{A}$ and a finite $B\subseteq{A}$ such that $\Phi(X)\subseteq{Z}(a)\cup(\bigcup_{b\in{B}}D(b))\subsetneq{Spec(A)}$. We show that $\bigcap_{b\in{B}}z(b)\subseteq{z(a)}$. Recall that in the proof of Theorem \ref{SpringConditions} we have shown that $d(a)=\Phi^{-1}(D(a))$ for any $a\in{A}$. Hence, for any $a\in{A}$, we have $z(a)=X\backslash{d(a)}=\Phi^{-1}(Spec(A)\backslash{D(a)})=\Phi^{-1}(Z(a))$. Now suppose $x\in\bigcap_{b\in{B}}z(b)$. Then $\Phi(x)\in\bigcap_{b\in{B}}Z(b)$ and so $\Phi(x)\notin\bigcup_{b\in{B}}D(b)$. Since $\Phi(X)\subseteq{Z}(a)\cup(\bigcup_{b\in{B}}D(b))$, $\Phi(x)\in{Z(a)}$ and so $x\in{z(a)}$. Because $x$ has been chosen arbitrarily, we have $\bigcap_{b\in{B}}z(b)\subseteq{z(a)}$.
+
+Since we have assumed that the second condition holds, a belongs to the radical of the ideal of $A$ generated by $B$. In other words, for any prime ideal $I$ of ${A}$ such that $B\subseteq{I}$, $a$ belongs to $I$. However, this implies ${Z}(a)\cup(\bigcup_{b\in{B}}D(b))=Spec(A)$. More specifically, given any $I\in{Spec(A)}$, we must have either $a\in{I}$ or $a\notin{I}$. If $a\in{I}$ then $I\in{Z(a)}$. If $a\notin{I}$, then $B\nsubseteq{I}$, so there exists some $b\in{B}$ such that $b\notin{I}$. Then $I\in{D(b)}$ and so $I\in\bigcup_{b\in{B}}D(b)$. Since we have assumed that ${Z}(a)\cup(\bigcup_{b\in{B}}D(b))\neq{Spec(A)}$, we obtain the desired contradiction. Therefore, $\Phi(X)=Spec(A)$ and the spring $(X,\{A_x\},A)$ is affine.
+\end{proof}
+
+For any integral domain $R$, we write the field of fractions of $R$ as $R^*$. Suppose $(X,\{A_x\},A)$ and $(X,\{B_x\},B)$ are springs that have the same topological space. If for any $x\in{X}$, $A_x\subseteq{B_x}\subseteq{A_{x}^*}$, then we say \underline{$\mathbf{B}$ extends $\mathbf{A}$} or \underline{$\mathbf{B}$ is an extension of $\mathbf{A}$}.
+
+Now let $(X,\{A_x\},A)$ be a spring and $B$ be a subset of $\Pi_{x\in{X}}A_x^*$. We let $A[B]$ denote the subring of $\Pi_{x\in{X}}A_x^{*}$ generated by $A\cup{B}$. Then $\{c(x)|c\in{A}[B]\}$ is an integral domain for any $x\in{X}$. If the triple $(X,\{\{c(x)|c\in{A[B]}\}|x\in{X}\},A[B])$ is also a spring, then we say that \underline{$B$ induces the extension $(X,\{\{c(x)|c\in{A[B]}\}|x\in{X}\},A[B])$}. Note that the triple $(X,\{\{c(x)|c\in{A[B]}\}\},A[B])$ is a spring if and only if $d(c)$ is compact and open in the original topology on $X$ for any $c\in{A[B]}$.
+
+We introduce some further notations. If $\mathbf{A}$ is a spring and $a$, $b$ are elements of $A$ such that $z(b)$ is a subset of $z(a)$ (equivalently, $d(a)\subseteq{d(b)}$), then $a\#b$ denotes the element in $\Pi_{x\in{X}}A_x^*$ whose $x$-coordinate is $a(x)/b(x)$ if $x\in{d(b)}$, and is $0$ if $x\in{z(b)}$. Given a spectral space $X$, $\sigma(X)$ means the collection of all ordered pairs $(y,x)$ such that $x,y\in{X}$ and $x$ belongs to the closure of $y$ in terms of the original topology on $X$.
+
+Given a field $F$, an \underline{additive valuation} from $F$ to $\mathbb{Z}\cup\{\infty\}$ is a function $v:F\rightarrow{\mathbb{Z}}\cup\{\infty\}$ such that for any $a,b\in{F}$,
+\begin{enumerate}
+\item $v(a)=\infty\Leftrightarrow{a}=0$, and
+\item $v(ab)=v(a)+v(b)$, and
+\item $v(a+b)$ is at least $min(v(a),v(b))$.
+\end{enumerate}
+
+An \underline{index} on a spring $(X,\{A_x\},A)$ is a collection $\{v_p|p\in\sigma(X)\}$ satisfying the following:
+\begin{enumerate}
+\item for any $p=(y,x)\in\sigma(X)$, $v_p$ is an additive valuation from $A_y^*$ to $\mathbb{Z}\cup\{\infty\}$, and
+\item for any $p=(y,x)\in\sigma(X)$ and $a\in{A}$ with $a(y)\neq{0}$, we have $v_p(a(y))\geq{0}$, with equality if and only if $x\in{d(a)}$, and
+\item for any and $a\in{A}$, there exists some $N\in\mathbb{N}_{>0}$ such that for any $p=(y,x)\in\sigma(X)$ with $a(y)\neq{0}$, $v_p(a(y))$ is at most $N$.
+\end{enumerate}
+
+Note that as long as an element $p=(y,x)\in\sigma(X)$ is specified, we know that the domain of $v_p$ is $A_y^*$ rather than any $A_x^{*}$ with $x\neq{y}$. Hence, from now on we denote $v_p(a(y))$ as $v_p(a)$.
+
+A spring $\mathbf{A}$ that has an index $v$ is called an \underline{indexed spring}, which is denoted as $\mathbf{A},v$. Suppose $\mathbf{A}$ and $\mathbf{B}$ are springs such that $\mathbf{B}$ extends $\mathbf{A}$, and $v$ is an index on $\mathbf{A}$. If $v$ is also an index on $\mathbf{B}$, then $\mathbf{B}$ is a \underline{$v$-extension} of $\mathbf{A}$.
+
+\begin{theorem}
+\label{InduceExt}
+Suppose $(X,\{A_x\},A),v$ is an indexed spring. Let $a$ and $b$ be elements of $A$ such that $z(b)\subseteq{z}(a)$. Then $\{a\#{b}\}$ induces a $v$-extension of $\mathbf{A}$ if and only if for any $p=(y,x)\in\sigma(X)$ with $a(y)\neq{0}$, the following hold:
+\begin{enumerate}
+\item $v_p(b)\leq{v_p(a)}$, and
+\item if $v_p(b)={v_p(a)}$, then $b(x)\neq{0}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Suppose $\{a\#{b}\}$ induces a $v$-extension of $\mathbf{A}$. Let $p=(y,x)\in\sigma(X)$ be such that $a(y)\neq{0}$. Then $0\le{v}_p(a\#{b})$ by the second axiom of indices on springs. Hence, $v_p(a)=v_p((a\#{b})b)=v_p(a\#{b})+v_p(b)\geq{v_p(b)}$, where the first equality holds because $z(b)\subseteq{z(a)}$. Now suppose $v_p(a)=v_p(b)$. For a contradiction assume that $b(x)=0$. Then $(a\#{b})(x)=0$ and so $v_p(a\#{b})>0$ by the second axiom of an index on a spring. However, then we have $v_p(a)=v_p(a\#{b})+v_p(b)>v_{p}(b)$, which contradicts the assumption that $v_p(a)=v_p(b)$. Therefore, $b(x)$ must not equal zero.
+
+Now suppose the two conditions stated in the theorem hold. We prove that $\{a\#{b}\}$ induces a $v$-extension of $\mathbf{A}$. We first show that $(X,\{\{c(x)|c\in{C}\}|x\in{X}\},C)$ is a spring, where $C$ is the subring of $\Pi_{x\in{X}}A_x^*$ generated by $A\cup\{a\#{b}\}$. Note that any element of $C$ can be written as $p(a\#{b})$, where $p$ is a univariate polynomial with coefficients in $A$. Hence, it suffices to show that for any $r\in\Pi_{x\in{X}}A_x^*$ such that $r=\Sigma_{i=0}^{n}a_i(a\#{b})^{i}$ for some $a_0,\ldots,a_n\in{A}$, $d(r)$ is open and compact in the original topology on $X$.
+
+Define $c$ as $b^n{r}$. Then $c=\Sigma_{i=0}^{n}a_ia^i{b^{n-i}}$ and $c\in{A}$. We show that $d(r)=(d(a_0)\cap{z(a)})\cup(d(c)\cap{d(a)})$. Let $x\in{X}$. Then either $x\in{z(a)}$ or $x\in{d(a)}$. If $x\in{z(a)}$, then $r(x)=a_0(x)$. Hence $x\in{d(r)}$ if and only if $x\in{d(a_0)}$, which is true if and only $x\in{d(a_0)\cap{z(a)}}$. On the other hand, assume that $x\in{d(a)}$. Then $x\in{d(b)}$ and so $b^n(x)\neq{0}$. Since $c(x)=b^n(x)r(x)$, $x\in{d(r)}$ if and only if $x\in{d(c)}$, which is true if and only if $x\in{d(c)\cap{d(a)}}$. In both of the cases $x\in{z(a)}$ and $x\in{d(a)}$, we have shown that $x\in{d(r)}$ if and only if $x\in(d(a_0)\cap{z(a)})\cup(d(c)\cap{d(a)})$. Hence, $d(r)$ is the same as $(d(a_0)\cap{z(a)})\cup(d(c)\cap{d(a)})$.
+
+Since each of the sets $d(a_0)$, $z(a)$, $d(c)$ and $d(a)$ is closed with respect to $X$'s patch topology, $d(r)$ is a patch in $X$. Hence by Theorem \ref{PatTopComp}, $d(r)$ is compact in terms of the patch topology on $X$. This implies that $d(r)$ is compact in $X$'s original topology, since for any open cover $O$ of $d(r)$, each element of $O$ is also open in the patch topology on $X$.
+
+We still need to prove that $d(r)$ is open in $X$'s original topology. We do this by showing that $z(r)$ is closed. Note that the following hold:
+\begin{equation}
+\label{FirEq}
+z(r)=(z(a_0)\cap{z(b)})\cup(z(c)\cap{d(b)});
+\end{equation}
+\begin{equation}
+\label{SecEq}
+z(r)=(z(a_0)\cap{z(a)})\cup(z(c)\cap{d(a)}).
+\end{equation}
+The first equality can be justified by considering the cases $x\in{z(b)}$ and $x\in{d(b)}$ for an arbitrary $x\in{X}$, while the second equality follows by considering the cases $x\in{z(a)}$ and $x\in{d(a)}$. Since the proofs are similar to the argument we used above, the details are omitted here.
+
+In order to show that $z(r)$ is closed in terms of the original topology on $X$, we need to prove that $\overline{z(r)}\subseteq{z(r)}$, where $\overline{z(r)}$ denotes the closure of $z(r)$. The equalities (\ref{FirEq}) and (\ref{SecEq}) imply that $z(r)$ is a patch in $X$. Hence, by Corollary \ref{MemPatCl}, it is enough to show that for any $x,y\in{X}$ such that $y\in{z(r)}$ and $x\in\overline{\{y\}}$, $x$ belongs to ${z(r)}$. Now let $x,y\in{X}$ be such elements. If $y\in{z(a_0)\cap{z(a)}}$, then $x\in{z(a_0)\cap{z(a)}}\subseteq{z(r)}$, since $z(a_0)\cap{z(a)}$ is closed in $X$. Hence by (\ref{SecEq}), we may assume that $y\in{z(c)\cap{d(a)}}$. Moreover, if $x\in{d(b)}$, then $x\in\overline{\{y\}}\cap{d(b)}\subseteq{z(c)\cap{d(b)}}\subseteq{z(r)}$, since $z(c)$ is closed in $X$. Hence we may assume that $x\in{z(b)}$.
+
+Define $p$ as the pair $(y,x)$. Then $p\in\sigma(X)$. Since $x\in{z(b)}$, $x\in{z(a)}$. Hence, by the two conditions stated in the theorem and the assumption that $y\in{z(c)\cap{d(a)}}$, we have $v_p(b)<v_p(a)$. As a result, for any $i\in\{1,\ldots,n\}$ such that $(a_i{a^i}b^{n-i})(y)\neq{0}$, $v_p(a_i{a^i}b^{n-i})=v_p(a_i)+iv_p(a)+(n-i)v_p(b)\geq{iv_p(a)+(n-i)v_p(b)}>nv_p(b)$. Thus, $v_p(\Sigma_{i=1}^n{a_i}a^ib^{n-i})>nv_p(b)$ by the axioms of additive valuations. Since $y\in{z(r)}$, we have $c(y)=0$ and so $-a_0(y)b^n(y)=\Sigma_{i=1}^n{a_i(y)}a^i(y)b^{n-i}(y)$. Hence, $v_p(\Sigma_{i=1}^n{a_i}a^ib^{n-i})=v_p(-a_0b^n)=v_p(a_0{b^n})=v_p(a_0)+nv_p(b)$, implying that $v_p(a_0)>0$. Now we must have $x\in{z(a_0)}$, which can be shown by considering the cases $y\in{z(a_0)}$ and $y\notin{z(a_0)}$. If $y\in{z(a_0)}$, then $x\in{z(a_0)}$ since $x\in\overline{\{y\}}$ and $z(a_0)$ is closed in $X$; if $y\notin{z(a_0)}$, then $x\in{z(a_0)}$ by the second axiom of an index on a spring. Therefore, $x\in{z(a_0)\cap{z(b)}}\subseteq{z(r)}$ by (\ref{FirEq}).
+
+We still have to show that $v$ is an index on the spring $(X,\{\{c(x)|c\in{C}\}|x\in{X}\},C)$. For any $x\in{X}$, $A_x\subseteq\{c(x)|c\in{C}\}\subseteq{A_x^*}$ and so $\{c(x)|c\in{C}\}^*=A_x^*$. Since $v$ is an index on $(X,\{A_x\},A)$, $v_p$ is an additive valuation from $\{c(y)|c\in{C}\}^*$ to $\mathbb{Z}\cup\{\infty\}$ for any $p=(y,x)\in\sigma(X)$. Now let $r$ be an arbitrary element of $C$. Then $r=\Sigma_{i=0}^{n}a_i(a\#{b})^{i}$ for some $a_0,\ldots,a_n\in{A}$. Let $p=(y,x)\in\sigma(X)$ be such that $y\in{d(r)}$. We first show that $v_p(r)\geq{0}$. By our previous argument, $d(r)=(d(a_0)\cap{z(a)})\cup(d(c)\cap{d(a)})$, where $c:=b^n{r}$. If $y\in{d(a_0)\cap{z(a)}}$, then $v_p(r)=v_p(a_0)\geq{0}$ by the second axiom of an index on a spring. Hence, we may assume that $y\in{d(c)\cap{d(a)}}$.
+
+To prove that $v_p(r)\geq{0}$, it suffices to show that for any $i\in\{0,\ldots,n\}$, $v_p(a_i(a\#b)^i)\geq{0}$. We do this by considering the cases $a_i(y)=0$ and $a_i(y)\neq{0}$. If $a_i(y)={0}$, then $v_p(a_i(a\#b)^i)=\infty>0$. If $a_i(y)\neq{0}$, then by the second axiom of indices on springs we have $v_p(a_i)\geq{0}$. Hence, $v_p(a_i(a\#b)^i)=v_p(a_i)+iv_p(a)-iv_p(b)\geq{v_p(a_i)}\geq{0}$, where the first inequality holds by our assumption that $y\in{d(c)\cap{d(a)}}$ and the first condition stated in the theorem. Therefore, $v_p(r)$ is greater than or equal to $0$.
+
+Next, we prove that $v_p(r)=0$ if and only if $r(x)\neq{0}$. We do this by considering the cases $y\in{d(a_0)\cap{z(a)}}$ and $y\in{d(c)}\cap{d(a)}$. Suppose $y\in{d(a_0)\cap{z(a)}}$. Then $r(y)=a_0(y)$ and so $v_p(r)=v_p(a_0)$. Since $x\in\overline{\{y\}}$ and $z(a)$ is closed in $X$, $x$ belongs to ${z(a)}$ and so $r(x)=a_0(x)$. Moreover, $a_0(y)\neq{0}$ because $y\in{d(r)}$. By the second axiom of indices on springs, $v_p(a_0)=0$ if and only if $a_0(x)\neq{0}$, which implies that $v_p(r)=0$ if and only if $r(x)\neq{0}$.
+
+Now suppose $y\in{d(c)\cap{d(a)}}$. Then $y\in{d(b)}$ and so $b(y)\neq{0}$. We consider the cases $v_p(a)=v_p(b)$ and $v_p(a)\neq{v_p}(b)$. Assume that $v_p(a)=v_p(b)$. Then by the second condition stated in the theorem, $b(x)\neq{0}$; by the second axiom of indices on springs, $v_p(b)=0$. Since $v_p(c)=v_p(r)+nv_p(b)$, $v_p(r)=0$ if and only if $v_p(c)=0$. By the second axiom of an index on a spring, $v_p(c)=0$ if and only if $c(x)\neq{0}$, which is true if and only if $r(x)=c(x)/b^n(x)\neq{0}$.
+
+Now assume that $v_p(a)\neq{v_p(b)}$. Then $v_p(a)>v_p(b)\geq{0}$. By the second axiom of an index on a spring, $a(x)=0$ and so $r(x)=a_0(x)$. Suppose $v_p(r)=0$. We claim that $v_p(a_0)=0$. For a contradiction assume $v_p(a_0)\neq{0}$. Then for any $i\in\{0,\ldots,n\}$, we have $v_p(a_i(a\#b)^i)>0$. More specifically, $v_p(a_0)>0$ holds whether $a_0(y)=0$ or not; for any $i\in\{1,\ldots,n\}$ such that $(a_i(a\#b)^i)(y)\neq{0}$, $v_p(a_i(a\#b)^i)=v_p(a_i)+iv_p(a)-iv_p(b)>v_p(a_i)\geq{0}$. Then by the axioms of additive valuations, $v_p(r)>0$, which contradicts the assumption that $v_p(r)=0$. Hence $v_p(a_0)=0$, so $a_0(x)\neq{0}$ by the second axiom of indices on springs. Since we have argued that $r(x)=a_0(x)$, $r(x)\neq{0}$.
+
+Now suppose $r(x)\neq{0}$. Then $a_0(x)\neq{0}$. We claim that $a_0(y)\neq{0}$. For a contradiction assume that $a_0(y)=0$. Consider the element $e:=a_0+b^n(r-a_0)$, which belongs to $A$. Then $e(y)=a_0(y)+b^n(y)(r(y)-a_0(y))=b^n(y)r(y)\neq{0}$. Also, $v_p(e)=v_p(b^nr)=nv_p(b)+v_p(r)\geq{v_p(r)}\geq{min(\{v_p(a_i(a\#b)^i)|i=0,\ldots,n\})}=min(\{v_p(a_i)+iv_p(a)-iv_p(b)|i=0,\ldots,n\})>0$. Moreover, since $r(x)=a_0(x)$, we have $e(x)=a_0(x)\neq{0}$. These imply that $e$ is an element of $A$ that does not satisfy the second axiom of indices on springs. Hence, the assumption that $a_0(y)=0$ is absurd. By the second axiom of an index on a spring, $v_p(a_0)=0$. Since $v_p(a)>v_p(b)$, $v_p(a_i(a\#b)^i)=v_p(a_i)+iv_p(a)-iv_p(b)>0$ for any $i\in\{1,\ldots,n\}$. Hence $v_p(r-a_0)>0$. By standard properties of additive valuations, $v_p(r)=v_p(a_0+(r-a_0))=min(v_p(a_0),v_p(r-a_0))=0$.
+
+Finally, we show that there exists an $N\in\mathbb{N}_{>0}$ such that for any $q=(w,z)\in\sigma(X)$ with $r(w)\neq{0}$, $v_q(r)\le{N}$. Since $a_0\in{A}$, let $N_1\in\mathbb{N}_{>0}$ be such that for any $q=(w,z)\in\sigma(X)$ with $a_0(w)\neq{0}$, $v_q(a_0)\le{N_1}$. Let $N_2\in\mathbb{N}_{>0}$ be such that for any $q=(w,z)\in\sigma(X)$ with $c(w)\neq{0}$, $v_q(c)\le{N_2}$. Define $N:=max(N_1,N_2)$; we prove that this is the desired $N$ by considering the cases $b(w)=0$ and $b(w)\neq{0}$. Let $q=(w,z)\in\sigma(X)$ be such that $r(w)\neq{0}$. If $b(w)=0$, then $r(w)=a_0(w)\neq{0}$, so $v_q(r)=v_q(a_0)\leq{N_1}\leq{N}$. If $b(w)\neq{0}$, then $c(w)=b^n(w)r(w)\neq{0}$, so $v_q(r)=v_q(c)-nv_q(b)\leq{v_q(c)}\leq{N_2}\leq{N}$. Therefore, $v$ is an index on the spring $(X,\{\{c(x)|c\in{C}\}|x\in{X}\},C)$.
+\end{proof}
+
+For an indexed spring $\mathbf{A},v$, we use $G(\mathbf{A},v)$ to denote the collection of all ordered pairs $(a,b)\in{A}\times{A}$ such that $z(b)\subseteq{z}(a)$ and $\{a\#b\}$ induces a $v$-extension of $\mathbf{A}$. Theorem \ref{InduceExt} guarantees that if $(a,b)\in{G}(\mathbf{A},v)$, then $(a,b)\in{G}(\mathbf{A'},v)$ for any $v$-extension $\mathbf{A'}$ of $\mathbf{A}$. Hence, it is easy to see that for any finite $B\subseteq{G}(\mathbf{A},v)$, $\{a\#{b}|(a,b)\in{B}\}$ induces a $v$-extension of $\mathbf{A}$.
+
+In fact, $S:=\{a\#{b}|(a,b)\in{G}(\mathbf{A},v)\}$ induces a $v$-extension of $\mathbf{A}$, which is denoted as $\mathbf{A^1}$. Indeed, we only need to show that for any $c\in{A}[S]$, $d(c)$ is compact and open in the original topology on $X$. For any element $c$ of ${A}[S]$, $c$ must belong to $A[B]$ for some finite $B\subseteq{S}$. Since $(X,\{\{c(x)|c\in{A[B]}\}\},A[B])$ is a spring, $d(c)$ must be compact and open.
+
+Using similar arguments, we see that $\{a\#b|(a,b)\in{G}(\mathbf{A^1},v)\}$ induces a $v$-extension $\mathbf{A^2}$ of $\mathbf{A^1}$, $\{a\#b|(a,b)\in{G}(\mathbf{A^2},v)\}$ induces a $v$-extension $\mathbf{A^3}$ of $\mathbf{A^2}$, and so on. We let $M(\mathbf{A},v)$ (or simply $M(\mathbf{A})$) denote the $v$-extension of $\mathbf{A}$ induced by $\bigcup_{n=1}^{\infty}A^n$, where the $A^n$'s are the underlying rings of the springs $\mathbf{A^n}$. Note that since $\bigcup_{n=1}^\infty{A^n}$ is already a subring of $\Pi_{x\in{X}}A_x$, the underlying ring of $M(\mathbf{A})$ is exactly $\bigcup_{n=1}^\infty{A^n}$.
+
+\begin{proposition}
+\label{MPro}
+Suppose $\mathbf{A},v$ is an indexed spring. If $a,b\in\bigcup_{n=1}^\infty{A^n}$ are such that $z(b)\subseteq{z(a)}$, then $a$ belongs to the radical of the ideal generated by $b$ in $\bigcup_{n=1}^\infty{A^n}$.
+\end{proposition}
+\begin{proof}
+Let $a$ and $b$ be elements of the underlying ring of $M(\mathbf{A})$ and let $n$ be a natural number such that $a,b\in{A^n}$. Let $N$ be a positive integer such that for any $p=(y,x)\in\sigma(X)$ with $b(y)\neq{0}$, $v_p(b)\le{N}$. We show that $(a^{N+1},b)\in{G(\mathbf{A},v)}$ by checking the two conditions stated in Theorem \ref{InduceExt}. Let $p=(y,x)\in\sigma(X)$ be such that $a^{N+1}(y)\neq{0}$ (or equivalently, $a(y)\neq{0}$). Then $b(y)\neq{0}$ since $z(b)\subseteq{z(a)}$. We consider the cases $v_p(a)=0$ and $v_p(a)\neq{0}$. Suppose $v_p(a)=0$. By the second axiom of indices on springs, $a(x)\neq0$. Since $z(b)\subseteq{z(a)}$, $b(x)\neq{0}$ and so $v_p(b)=0$. Hence, $v_p(b)\leq{v_p(a^{N+1})}$ and the second condition stated in Theorem \ref{InduceExt} is also satisfied. Now suppose $v_p(a)\neq{0}$. Then $v_p(b)\leq{N}<{(N+1)v_p(a)}=v_p(a^{N+1})$, implying that $v_p(b)$ cannot equal $v_p(a^{N+1})$. Thus, $(a^{N+1},b)\in{G}(\mathbf{A},v)$ and so $a^{N+1}\#b\in{A^{n+1}}$. Now $a^{N+1}=(a^{N+1}\#b)b$, where $a^{N+1}\#b$ belongs to $\bigcup_{n=1}^\infty{A^n}$, so we are done.
+\end{proof}
+
+Let $(X,\{A_x\},A)$ be a spring. Suppose that there exists an integral domain $R$ such that $A_x$ is a subring of $R$ for any $x\in{X}$. If $\{a(x)|x\in{X}\}\subseteq{R}$ is finite for any $a\in{A}$, then $(X,\{A_x\},A)$ is \underline{simple}. An indexed spring is \underline{simple} if its underlying spring is simple.
+
+\begin{theorem}
+\label{MSim}
+Let $(X,\{A_x\},A),v$ be a simple indexed spring. Then $M(\mathbf{A})$ is simple.
+\end{theorem}
+\begin{proof}
+Let $D$ be an integral domain such that $A_x\subseteq{D}$ for any $x\in{X}$ and $\{a(x)|x\in{X}\}\subseteq{D}$ is finite for any $a\in{A}$. Let $F$ be the field of fractions of $D$. Then $F$ is also an integral domain that can witness the simpleness of $\mathbf{A}$. Moreover, $\{c(x)|c\in\bigcup_{n=1}^\infty{A}^n\}$ is a subring of $F$ for any $x\in{X}$. Define $A^0:=A$. It suffices to show that for any $n\in{\mathbb{N}}$, if $a\in{A}^n$ then $\{a(x)|x\in{X}\}\subseteq{F}$ is finite. We do this by induction. If $a\in{A^0}$, then $\{a(x)|x\in{X}\}$ is finite since $\mathbf{A}$ is simple. Now assume that $\{b(x)|x\in{X}\}$ is finite for any $b\in{A^n}$. If $a\in{A^{n+1}}$, then $a$ can be written in the form $\Sigma_{i=1}^{m}p_i(a_i\#b_i)$, where each $(a_i,b_i)$ belongs to $G(\mathbf{A^n},v)$ and each $p_i$ is a univariate polynomial with coefficients in $A^n$. The inductive hypothesis then implies that for any $i=1,\ldots,m$, $\{(a_i\#b_i)(x)|x\in{X}\}$ is finite and so $\{p_i(a_i\#b_i)(x)|x\in{X}\}$ is finite. Hence, it is easy to see that $\{a(x)|x\in{X}\}$ is finite.
+\end{proof}
+
+\begin{theorem}
+\label{AffineOfSim}
+Let $(X,\{A_x\},A)$ be a simple spring and assume that for any $a,b\in{A}$ such that $z(b)\subseteq{z(a)}$, $a$ belongs to the radical of the ideal generated by $b$ in $A$. Then $(X,\{A_x\},A)$ is affine.
+\end{theorem}
+\begin{proof}
+We claim that for any finite subset $B$ of $A$, there exists a $c\in{A}$ belonging to the ideal generated by $B$ in $A$ such that $z(c)=\bigcap_{b\in{B}}z(b)$. We prove this by induction on the cardinality of $B$. When $|B|=1$, the claim obviously holds. Now assume that the claim is true for $|B|=n$. Let $d$ be an element of $B$. Then by the inductive hypothesis, there exists an $e\in{A}$ belonging to the ideal of $A$ generated by $B\backslash{\{d\}}$ such that $z(e)=\bigcap_{b\in{B\backslash\{d\}}}z(b)$.
+
+Since $(X,\{A_x\},A)$ is simple, we may partition $X$ into a finite collection of sets $C_d$ such that for any $s\in{C_d}$, $d$ is constant on $s$. Similarly, there exists such a finite collection of sets $C_e$ for $e$. Let $S$ be the set of all nonempty sets of the form $s_d\cap{s_e}$, where $s_d\in{C_d}$, $s_e\in{C_e}$, and the value of $d$ or $e$ on $s_d\cap{s_e}$ is non-zero. Then it is easy to see that $S$ is finite and $\bigcup{S}=d(d)\cup{d(e)}$. For any $s\in{S}$, pick an element $y_s\in{s}$; let $Y$ be the collection of all the $y_s$'s. Then $Y$ is a finite subset of $d(d)\cup{d(e)}$.
+
+There exists a unique ring homomorphism $h$ from the ring of polynomials $\mathbb{Z}[t_1,t_2]$ to $A$ such that $h(t_1)=d$ and $h(t_2)=e$. Let $I$ be the prime ideal of $\mathbb{Z}[t_1,t_2]$ generated by $t_1$ and $t_2$. For any $y\in{Y}$, one of $d(y)\neq{0}$ or $e(y)\neq{0}$ must hold, so $d\notin\Phi(y)$ or $e\notin\Phi(y)$; equivalently, $t_1\notin{h^{-1}(\Phi(y))}$ or $t_2\notin{h^{-1}(\Phi(y))}$. Thus, $I\nsubseteq{{h}^{-1}(\Phi(y))}$ for any $y\in{Y}$. By the Prime Avoidance Lemma, $I\nsubseteq{\bigcup_{y\in{Y}}h^{-1}(\Phi(y))}$, so there exists a $z\in{I}$ that does not belong to any $h^{-1}(\Phi(y))$. Equivalently, $h(z)(y)\neq{0}$ for any $y\in{Y}$. Moreover, since $z\in{I}$, $h(z)$ can be written in the form $\Sigma_{(i,j)\in{F}}f_{i,j}d^ie^j$, where $F$ is a finite subset of $\mathbb{N}\times\mathbb{N}$, and each $f_{i,j}$ is a constant function in $\Pi_{x\in{X}}A_x$. Hence, $h(z)$ is constant on any $s\in{S}$, so $h(z)(x)\neq{0}$ for any $x\in{d(d)\cup{d(e)}}$; also, $h(z)(x)=0$ for any $x\in{z(d)\cap{z(e)}}$. These imply that $z(h(z))=z(d)\cap{z(e)}$.
+
+The element $h(z)$ obviously belongs to the ideal of $A$ generated by $d$ and $e$. Since $e$ is in the ideal generated by $B\backslash\{d\}$, $h(z)$ belongs to the ideal generated by $B$. Moreover, $z(h(z))=z(d)\cap{z(e)}=z(d)\cap(\bigcap_{b\in{B\backslash\{d\}}}z(b))=\bigcap_{b\in{B}}z(b)$, so our claim has been proved. Now we show that $(X,\{A_x\},A)$ satisfies the second condition stated in Theorem \ref{AffineCondition}. Let $a\in{A}$ and let $B$ be a finite subset of $A$. Assume that $\bigcap_{b\in{B}}z(b)\subseteq{z(a)}$. By our claim, there exists a $c\in{A}$ belonging to the ideal of $A$ generated by $B$ such that $z(c)\subseteq{z(a)}$. By the assumption stated in the theorem, $a$ belongs to the radical of the ideal of $A$ generated by $c$, implying that $a$ is in the radical of the ideal of $A$ generated by $B$. Therefore, $(X,\{A_x\},A)$ satisfies the second condition stated in Theorem \ref{AffineCondition} and so is affine.
+\end{proof}
+
+\begin{corollary}
+\label{MAffine}
+Let $(X,\{A_x\},A),v$ be a simple indexed spring. Then $M(\mathbf{A},v)$ is affine.
+\end{corollary}
+\begin{proof}
+By Theorem \ref{MSim}, $M(\mathbf{A})$ is simple. By Proposition \ref{MPro}, for any elements $a$ and $b$ in the underlying ring of $M(\mathbf{A})$ such that $z(b)\subseteq{z(a)}$, $a$ belongs to the radical of the ideal of $\bigcup_{n=1}^\infty{A^n}$ generated by $b$. Hence by Theorem \ref{AffineOfSim}, $M(\mathbf{A})$ is affine.
+\end{proof}
+
+Suppose $X$ is a spectral space. We write the collection of all compact open subsets of $X$ as $Q(X)$. Let $E$ be a set and $g:E\rightarrow{Q(X)}$ be a map such that the image of $g$ is a subbasis for the open subsets of $X$. Then the triple $(X,E,g)$ is called a \underline{space with indeterminates}.
+
+From now on we let $k$ be a field. Suppose $(X,E,g)$ is a space with indeterminates. Let $k[t_e]_{e\in{E}}$ be the ring of polynomials with variables indexed by $E$. For any $e\in{E}$, we use $T_e$ to denote the element in $\Pi_{x\in{X}}k[t_e]_{e\in{E}}$ such that $T_e(x)=t_e$ if $x\in{g}(e)$ and $T_e(x)=0$ if not. Note that we can regard $k$ as a subring of $\Pi_{x\in{X}}k[t_e]_{e\in{E}}$ by the obvious embedding $r\mapsto(r,r,...,r):k\rightarrow\Pi_{x\in{X}}k[t_e]_{e\in{E}}$. Let $A$ be the subset of $\Pi_{x\in{X}}k[t_e]_{e\in{E}}$ generated by $k$ and $\{T_e|e\in{E}\}$. For any point $x$ in $X$, we define $A_x$ as the polynomial ring $k[t_e]_{e\in{E}\hspace{0.4mm}\&\hspace{0.4mm}x\in{g(e)}}$, then $A_x$ is the same as $\{a(x)|a\in{A}\}$.
+
+We show that $(X,\{A_x\},A)$ is a spring by checking the three conditions stated in Theorem \ref{SpringConditions}. The first is obviously satisfied. For any product $\Pi_{i=1}^{m}T_{e_i}^{n_i}$, where $e_1,...,e_m\in{E}$ are pairwise different and $n_1,...,n_m$ are positive integers, $d(\Pi_{i=1}^{m}T_{e_i}^{n_i})$ is exactly $\cap_{i=1}^m{d}(T_{e_i})$. By assumption, each ${d}(T_{e_i})=g(e_i)$ is compact and open in $X$, so $d(\Pi_{i=1}^{m}T_{e_i}^{n_i})$ is compact and open, as any finite intersection of compact open subsets of a spectral space is compact. Given any non-zero $a\in{A}$, $a$ can be written as $\Sigma_{j=1}^l{r_j}{P_j}$, where $r_1,...,r_l\in{k}$ are non-zero and $P_1,...,P_l$ are pairwise distinct products of the form $\Pi_{i=1}^{m}T_{e_i}^{n_i}$, and it is easy to see that $d(a)=\cup_{j=1}^l{d(P_j)}$, so $d(a)$ is open and compact. Hence, we have proved the second condition in Proposition \ref{SpringConditions}. As $\{d(a)|a\in{A}\}$ contains all finite intersections of elements in $\{g(e)|e\in{E}\}$, and $\{g(e)|e\in{E}\}$ is an open sub-basis of $X$, $\{d(a)|a\in{A}\}$ is an open basis for $X$ and so the third condition is justified.
+
+Since every element of $A$ is a linear combination of finitely many products of the form $\Pi_{i=1}^{m}T_{e_i}^{n_i}$, and the size of $\{T_e(x)|x\in{X}\}$ is $2$ for any $e\in{E}$, it is easy to see that $\{a(x)|x\in{X}\}$ is finite for any $a\in{A}$, hence $(X,\{A_x\},A)$ is simple. Moreover, for any $p=(y,x)\in\sigma(X)$, we let $v_p:A_y^*\rightarrow\mathbb{Z}\cup\{\infty\}$ be the additive valuation such that
+\begin{enumerate}
+\item $v_p(r)=0$ for any $r\in{k\backslash\{0\}}$, and
+\item for any $e\in{E}$ with $y\in{g(e)}$, $v_p(t_e)$ equals $0$ if $x\in{g}(e)$ and equals $1$ if not, and
+\item for any monomials $m_1,...,m_l\in{A}_y$ such that any two of them are not like terms, $v_p(\Sigma_{j=1}^l{m_j})$ equals the lowest number in $\{v_p(m_j)|j=1,...,l\}$.
+\end{enumerate}
+It is easy to check that $v:=\{v_p|p\in\sigma(X)\}$ is an index on $(X,\{A_x\},A)$. We denote the simple indexed spring $(X,\{A_x\},A),v$ as $H((X,E,g))$.
+
+Now we are ready to show that every spectral space is homeomorphic to the prime spectrum of a ring. Given a spectral space $X$, we let $id_{Q(X)}$ be the identity function of $Q(X)$. Then $(X,Q(X),id_{Q(X)})$ is a space with indeterminates.
+By the argument above, $H((X,Q(X),id_{Q(X)}))$ is a simple indexed spring, so $M(H((X,Q(X),id_{Q(X)})))$ is an affine spring by Corollary \ref{MAffine}. Since the underlying spectral space of the spring $M(H((X,Q(X),id_{Q(X)})))$ is exactly $X$, $X$ is homeomorphic to the prime spectrum of the underlying ring of $M(H((X,Q(X),id_{Q(X)})))$, so we are done.
+
+\end{document}
