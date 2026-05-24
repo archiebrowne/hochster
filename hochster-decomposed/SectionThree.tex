@@ -31,4 +31,64 @@
 
 \begin{document}
 
+\maketitle
+
+
+In order to prove that every spectral space is homeomorphic to the spectrum of a ring, Hochster introduced the concept of a spring. A \underline{spring} is an ordered pair $(X,A)$ where $A$ is a ring whose nil-radical is $\{0\}$ and $X$ is a patch in $Spec(A)$ that is dense in terms of the original topology on $Spec(A)$. A spring $(X,A)$ is \underline{affine} if $X$ is the whole of $Spec(A)$.
+
+An idea used throughout Hochster's proof is to identify a spring $(X,A)$ with a triple $(X,\{A_x|x\in{X}\},A)$ satisfying certain conditions, where $X$ is a spectral space, $\{A_x|x\in{X}\}$ is a collection of integral domains indexed by $X$, and $A$ is a subring of the product $\Pi_{x\in{X}}A_x$. We now explain this idea in detail.
+
+Suppose $(X,A)$ is a spring. Then $X$ is a spectral space by definition, and $\{A/x|x\in{X}\}$ is a collection of integral domains, since each $x\in{X}$ is a prime ideal of $A$. Also, $A$ can be regarded as a subring of $\Pi_{x\in{X}}{A/x}$. Indeed, for any element $a\in{A}$, we regard it as the dependent function such that given any $x\in{X}$, $a(x)$ is the element $a+x\in{A/x}$. It is obvious that the map that sends each element of $A$ to the corresponding element in $\Pi_{x\in{X}}A/x$ is a ring homomorphism; we need to show that this map is injective. In other words, we want any non-zero element of $A$ to represent a non-zero dependent function.
+
+Given an arbitrary non-zero element $a\in{A}$, it suffices to show that there exists some $x\in{X}$ such that $a\notin{x}$, because then we will have $a(x)=a+x\neq{0}\in{A/x}$. Let $D(a)$ be the set of all elements of $Spec(A)$ that do not contain $a$, then $D(a)$ is an open subset of $Spec(A)$. Because the nil-radical of $A$ is $\{0\}$, there must exist some prime ideal $p$ of $A$ with $a\notin{p}$, meaning that $D(a)$ is nonempty. As $X$ is dense, there exists some $x\in{X}\cap{D(a)}$, but then $x$ is an element of $X$ with $a\notin{x}$. Hence, $a$ indeed represents a non-zero dependent function in $\Pi_{x\in{X}}{A/x}$. Note that using this identification of $A$ with a subring of $\Pi_{x\in{X}}A/x$, each $x\in{X}$ can be alternatively written as $\{a\in{A}|a(x)=0\}$.
+
+Hochster then considers the problem in the opposite direction: given a spectral space $X$, a collection of integral domains $\{A_x|x\in{X}\}$ and a subring $A\subseteq\Pi_{x\in{X}}A_x$, under what conditions do these data arise from a spring? Hochster summarises the answer as three conditions, stated in the following theorem.
+
+\begin{theorem}
+\label{SpringConditions}
+Let $X$ be a spectral space, $\{A_x|x\in{X}\}$ be a collection of integral domains, and $A$ be a subring of $\Pi_{x\in{X}}A_x$. Then the triple $(X,\{A_x|x\in{A}\},A)$ comes from a spring if the following hold:
+\begin{enumerate}
+\item for any $x\in{X}$, $\{a(x)|a\in{A}\}$ equals $A_x$, and
+\item for any $a\in{A}$, the set $d(a):=\{x\in{X}|a(x)\neq{0}\}$ is open and compact in $X$, and
+\item the $d(a)$'s (where $a$ runs through $A$) form a basis for the topology on $X$.
+\end{enumerate}
+More specifically, if the three conditions above are satisfied, then $\{a\in{A}|a(x)=0\}$ is a prime ideal of $A$ for any $x\in{X}$, the map $x\mapsto\{a\in{A}|a(x)=0\}$ is a homeomorphism from $X$ to a dense patch in $Spec(A)$, and the ring $A/\{a\in{A}|a(x)=0\}$ is isomorphic to $A_x$ for any $x\in{X}$.
+\end{theorem}
+\begin{proof}
+Suppose the triple $(X,\{A_x|x\in{X}\},A)$ satisfies the three conditions stated in the theorem. Then for any $x\in{X}$, $b\in\{a\in{A}|a(x)=0\}$ and $c\in{A}$, we have $bc(x)=b(x)c(x)=0c(x)=0$ and so $bc\in\{a\in{A}|a(x)=0\}$. Thus, $\{a\in{A}|a(x)=0\}$ is an ideal of $A$ for any $x\in{X}$. Also, for any $x\in{X}$, if $bc\in\{a\in{A}|a(x)=0\}$ for some $b,c\in{A}$, then $b(x)c(x)=0$. As $A_x$ is a domain, one of $b(x)$ and $c(x)$ must be zero. Hence one of $b$ and $c$ must belong to $\{a\in{A}|a(x)=0\}$. Therefore, $\{a\in{A}|a(x)=0\}$ is a prime ideal of $A$ for any $x\in{X}$.
+
+We then show that the map $x\mapsto\{a\in{A}|a(x)=0\}$ is injective. Suppose $x,y\in{X}$ are such that $\{a\in{A}|a(x)=0\}=\{a\in{A}|a(y)=0\}$. Then for any $a\in{A}$, $x$ belongs to $d(a)$ if and only if $y$ belongs to $d(a)$. As the $d(a)$'s form an open basis for the topology on $X$, an open subset of $X$ contains $x$ if and only if it contains $y$. Since $X$ is $T0$ by assumption, this implies $x=y$, so $x\mapsto\{a\in{A}|a(x)=0\}$ is indeed injective.
+
+Let $f$ denote the map $x\mapsto\{a\in{A}|a(x)=0\}$. We claim that for any $a\in{A}$, $d(a)=f^{-1}(D(a))$. Indeed, given any $x\in{X}$, $x\in{d(a)}$ if and only if $a(x)\neq{0}$, which is true if and only if $a\notin{f(x)}$; $a\notin{f(x)}$ if and only if $f(x)\in{D(a)}$, so we are done. Note that our claim and the third condition stated in the theorem together imply that $X$'s original topology coincides with the topology on $X$ induced by $f$, so $f$ is a homeomorphism from $X$ to $f(X)$.
+
+It is also true that $f$ is a spectral map from $X$ to $Spec(A)$. More specifically, let $o$ be a compact open subset of $Spec(A)$, then we have a finite subset $S\subseteq{A}$ such that $o=\bigcup_{a\in{S}}{D(a)}$. Thus, $f^{-1}(o)=\bigcup_{a\in{S}}f^{-1}(D(a))=\bigcup_{a\in{S}}d(a)$. By the second condition stated in the theorem, each $d(a)$ is compact, so $f^{-1}(o)$ is compact. Hence $f$ is spectral.
+
+By Proposition \ref{SpecImPat}, $f(X)$ is a patch in $Spec(A)$. We now prove that $f(X)$ is dense in $Spec(A)$. It suffices to show that for any $a\in{A}$, if $D(a)$ is nonempty then $f(X)\cap{D(a)}\neq\phi$. Note that if $D(a)$ is nonempty then $a\neq{0}$, so there exists some $x\in{X}$ such that $a(x)\neq0$. Then $f(x)$ belongs to the intersection of $f(X)$ and $D(a)$ and we are done.
+
+Finally, we show that for any $x\in{X}$, the map $b+\{a\in{A}|a(x)=0\}\mapsto{b(x)}$ is a ring isomorphism from $A/\{a\in{A}|a(x)=0\}$ to $A_x$. It is obviously a well-defined injective ring homomorphism. Also, it is surjective by the first condition stated in the theorem, so we are done.
+\end{proof}
+
+Note that for any spring $(X,A)$, the triple $(X,\{A/x|x\in{X}\},A)$ satisfies the three conditions stated in Theorem \ref{SpringConditions}, if we identify $A$ with a subring of $\Pi_{x\in{X}}{A/x}$. The first condition clearly holds. Also, for any $a\in{A}$, the set $\{x\in{X}|a(x)\ne{0}\}$ is equal to $D(a)\cap{X}$, which is open and compact in $X$. Moreover, since the $D(a)$'s (where $a$ runs through $A$) form a basis for the topology on $Spec(A)$, the $D(a)\cap{X}$'s form a basis for the topology on $X$, since $X$ is a subspace of $Spec(A)$. Hence, the third condition is satisfied.
+
+In summary, the data contained in a spring is equivalent to a triple $(X,\{A_x|x\in{X}\},A)$ satisfying the three conditions stated in Theorem \ref{SpringConditions}. From now on, when we mention a spring, we may write it in either of the forms $(X,A)$, $(X,\{A_x|x\in{X}\},A)$ (or simply $(X,\{A_x\},A)$). When we use $(X,\{A_x|x\in{X}\},A)$ or $(X,\{A_x\},A)$, the map $x\mapsto\{a\in{A}|a(x)=0\}$ from $X$ to $Spec(A)$ is denoted by $\Phi$. According to the proof of Theorem \ref{SpringConditions}, $\Phi$ is spectral. If no confusion arises, we may use $\mathbf{A}$ to mean a spring whose ring is $A$, use $\mathbf{B}$ to mean a spring whose ring is $B$, use $\mathbf{A'}$ to mean a spring whose ring is $A'$, and so on.
+
+\begin{theorem}
+\label{AffineCondition}
+Given a spring $(X,\{A_x\},A)$. The following are equivalent:
+\begin{enumerate}
+\item $(X,\{A_x\},A)$ is affine;
+\item for any element $a\in{A}$ and finite subset $B\subseteq{A}$, $\bigcap_{b\in{B}}z(b)\subseteq{z(a)}$ implies that $a$ belongs to the radical of the ideal generated by $B$ in $A$, where $z(c):=\{x\in{X}|c(x)=0\}$ for any $c\in{A}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Suppose $(X,\{A_x\},A)$ is affine. Then $\Phi:X\rightarrow{Spec}(A)$ is bijective. Assume that $a\in{A}$, $B\subseteq{A}$ is finite, and $\bigcap_{b\in{B}}z(b)\subseteq{z(a)}$. We show that $a$ is in any prime ideal of $A$ containing $B$. Let $I$ be an arbitrary prime ideal of $A$ such that $B\subseteq{I}$. Then there exists some $x\in{X}$ such that $\Phi(x)=I$. For any $b\in{B}$, $b(x)=0$ since $b\in{I}$ and $I=\{a\in{A}|a(x)=0\}$. Hence, $x\in{\bigcap_{b\in{B}}}z(b)$ and so $x\in{z(a)}$ by assumption. However, $x$ belongs to $z(a)$ if and only if $a(x)=0$, which is true if and only if $a\in{\Phi(x)}=I$. Since $I$ has been chosen arbitrarily, $a$ belongs to the radical of the ideal generated by $B$ in $A$.
+
+Now suppose the second condition holds. For a contradiction assume that $\Phi(X)\neq{Spec(A)}$. Note that sets of the form $Z(a)\cup(\bigcup_{b\in{B}}D(b))$ constitute a closed basis for $Spec(A)$'s patch topology, where $a\in{A}$, $B$ is a finite subset of $A$, and $Z(a)$ means the collection of all prime ideals of $A$ that contain $a$. Indeed, it is easy to see that for any $a\in{A}$ and finite $B\subseteq{A}$, $Z(a)\cup(\bigcup_{b\in{B}}D(b))$ is closed with respect to the patch topology on $Spec(A)$. Also, sets of the forms $Z(a)$ and $\bigcup_{b\in{B}}D(b)$ can be written in the form $Z(a)\cup(\bigcup_{b\in{B}}D(b))$. More specifically, $Z(a)=Z(a)\cup(\bigcup_{b\in{\phi}}D(b))$ for any $a\in{A}$, and $\bigcup_{b\in{B}}D(b)=Z(1)\cup(\bigcup_{b\in{B}}D(b))$ for any $B\subseteq{A}$. Any set that is closed with respect to the original topology on $Spec(A)$ can be written as an intersection of the $Z(a)$'s, and any compact open subset of $Spec(A)$ equals a finite union of the $D(b)$'s. Hence, sets of the form $Z(a)\cup(\bigcup_{b\in{B}}D(b))$ generate all sets that are closed in terms of $Spec(A)$'s patch topology. Moreover, for any elements $a_1,a_2\in{A}$ and finite subsets $B_1,B_2\subseteq{A}$, the union of $Z(a_1)\cup(\bigcup_{b\in{B_1}}D(b))$ and $Z(a_2)\cup(\bigcup_{b\in{B_2}}D(b))$ is $Z(a_1a_2)\cup(\bigcup_{b\in{B_1\cup{B_2}}}D(b))$. Therefore, sets of the form $Z(a)\cup(\bigcup_{b\in{B}}D(b))$ (where $B$ is finite) indeed form a closed basis for the patch topology on $Spec(A)$.
+
+By Proposition \ref{SpecImPat}, $\Phi(X)$ is closed in terms of the patch topology on $Spec(A)$. Because we have assumed that $\Phi(X)\neq{Spec(A)}$, there exists an $a\in{A}$ and a finite $B\subseteq{A}$ such that $\Phi(X)\subseteq{Z}(a)\cup(\bigcup_{b\in{B}}D(b))\subsetneq{Spec(A)}$. We show that $\bigcap_{b\in{B}}z(b)\subseteq{z(a)}$. Recall that in the proof of Theorem \ref{SpringConditions} we have shown that $d(a)=\Phi^{-1}(D(a))$ for any $a\in{A}$. Hence, for any $a\in{A}$, we have $z(a)=X\backslash{d(a)}=\Phi^{-1}(Spec(A)\backslash{D(a)})=\Phi^{-1}(Z(a))$. Now suppose $x\in\bigcap_{b\in{B}}z(b)$. Then $\Phi(x)\in\bigcap_{b\in{B}}Z(b)$ and so $\Phi(x)\notin\bigcup_{b\in{B}}D(b)$. Since $\Phi(X)\subseteq{Z}(a)\cup(\bigcup_{b\in{B}}D(b))$, $\Phi(x)\in{Z(a)}$ and so $x\in{z(a)}$. Because $x$ has been chosen arbitrarily, we have $\bigcap_{b\in{B}}z(b)\subseteq{z(a)}$.
+
+Since we have assumed that the second condition holds, a belongs to the radical of the ideal of $A$ generated by $B$. In other words, for any prime ideal $I$ of ${A}$ such that $B\subseteq{I}$, $a$ belongs to $I$. However, this implies ${Z}(a)\cup(\bigcup_{b\in{B}}D(b))=Spec(A)$. More specifically, given any $I\in{Spec(A)}$, we must have either $a\in{I}$ or $a\notin{I}$. If $a\in{I}$ then $I\in{Z(a)}$. If $a\notin{I}$, then $B\nsubseteq{I}$, so there exists some $b\in{B}$ such that $b\notin{I}$. Then $I\in{D(b)}$ and so $I\in\bigcup_{b\in{B}}D(b)$. Since we have assumed that ${Z}(a)\cup(\bigcup_{b\in{B}}D(b))\neq{Spec(A)}$, we obtain the desired contradiction. Therefore, $\Phi(X)=Spec(A)$ and the spring $(X,\{A_x\},A)$ is affine.
+\end{proof}
+
+
 \end{document}
