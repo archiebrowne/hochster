@@ -33,4 +33,62 @@
 
 \maketitle
 
+
+
+Suppose $X$ is a spectral topological space. The \underline{patch topology} on $X$ is the smallest topology for which all compact open sets in the original topology on $X$, as well as their complements, are open. Equivalently, it is the smallest topology in which every compact open set or closed set in the original topology on $X$ is closed. A \underline{patch} in $X$ is a subset of $X$ that is closed with respect to the patch topology.
+
+\begin{theorem}
+\label{PatTopHaus}
+A spectral space is Hausdorff in terms of the patch topology on it.
+\end{theorem}
+\begin{proof}
+Let $X$ be a spectral space and $x$ and $y$ be two different points in $X$. Since $X$ is $T0$, there exists some open set $s\subseteq{X}$ such that either $x\in{s}$ and $y\notin{s}$ or $x\notin{s}$ and $y\in{s}$. Without loss of generality, we assume that $x\in{s}$ and $y\notin{s}$. Since the compact open subsets of $X$ form a basis for the original topology on $X$, we have a compact open set $o$ such that $x\in{o}\subseteq{s}$. Then by definition, both $o$ and $X\backslash{o}$ are open in the patch topology on $X$. Moreover, $o$ and $X\backslash{o}$ are disjoint sets containing $x$ and $y$ respectively, so we are done.
+\end{proof}
+
+\begin{theorem}
+\label{PatTopComp}
+A spectral space is compact in terms of the patch topology on it.
+\end{theorem}
+\begin{proof}
+The Alexander Subbasis Theorem is a classical result in general topology, which states that if a topological space $X$ has a subbasis $S$ for the topology on it, then $X$ is compact if for any open cover $C$ of $X$ such that $C\subseteq{S}$, $C$ has a finite subcover. By taking complements, we know that if a nonempty topological space $X$ has a closed subbasis $C$, then in order to prove that $X$ is compact, it is enough to show that for any $S$ belonging to the set
+\begin{equation}
+\label{FiniteInterSet}
+\{S\subseteq{C}|for\hspace{1mm}any\hspace{1mm}finite\hspace{1mm}U\subseteq{S},\bigcap_{s\in{U}}s\neq\phi\},
+\end{equation}
+we have $\bigcap{S}\neq\phi$ (where $\bigcap{S}$ denotes $\bigcap_{s\in{S}}s$).
+
+Note that for any $T$ belonging to (\ref{FiniteInterSet}), the set
+\begin{equation}
+\label{Ici}
+\{S\subseteq{C}|S\hspace{1mm}belongs\hspace{1mm}to\hspace{1mm}(\ref{FiniteInterSet})\hspace{1mm}and\hspace{1mm}T\subseteq{S}\}
+\end{equation}
+satisfies the assumption in Zorn's Lemma. Indeed, for any $S_1,S_2,S_3,\ldots$ in (\ref{Ici}) such that $S_1\subseteq{S_2}\subseteq{S_3}\subseteq\cdots$, $\bigcup_{n=1}^\infty{S_n}$ belongs to (\ref{Ici}) and is a superset of all the $S_n$'s. Hence, the set (\ref{Ici}) contains a maximal element $M$, which is clearly also maximal in (\ref{FiniteInterSet}). We conclude that for any $T$ in (\ref{FiniteInterSet}), there exists a maximal element $M$ of (\ref{FiniteInterSet}) such that $T\subseteq{M}$. As a result, for a nonempty topological space $X$ with a closed subbasis $C$, in order to prove that $X$ is compact, it is sufficient to show that $\bigcap{M}\neq\phi$ for any maximal element in (\ref{FiniteInterSet}).
+
+Now suppose $X$ is a spectral space. We may assume that $X$ is nonempty, since every empty topological space is compact. Let $C$ be the set
+\begin{equation}
+\{s\subseteq{X}|s\hspace{1mm}is\hspace{1mm}compact\hspace{1mm}and\hspace{1mm}open\hspace{1mm}or\hspace{1mm}s\hspace{1mm}is\hspace{1mm}closed\}.
+\end{equation}
+Then $C$ is a closed subbasis for the patch topology on $X$. With this definition of $C$, we let $M$ be an arbitrary maximal element in the set (\ref{FiniteInterSet}) and aim to show that $\bigcap{M}\neq\phi$.
+
+Write $M=M_1\cup{M_2}$, where $M_1$ is the collection of all elements in $M$ that are closed in the original topology on $X$, and $M_2$ is the collection of all elements in $M$ that are compact and open in the original topology on $X$. We show that $\bigcap{M_1}$ is nonempty. If $M_1$ is empty then $\bigcap{M_1}=X$, which is nonempty by assumption, so we may assume that $M_1$ is nonempty. Since $M_1$ is a subset of $M$ and $M$ belongs to (\ref{FiniteInterSet}), for any finite $U\subseteq{M_1}$ we have $\bigcap{U}\neq\phi$. Since $X$ is compact in terms of its original topology, $\bigcap{M_1}$ is nonempty.
+
+We now prove that $\bigcap{M_1}\in{M}$. By the maximality of $M$, it suffices to show that $M\cup\{\bigcap{M_1}\}$ belongs to (\ref{FiniteInterSet}). Let $U$ be a finite subset of $M\cup\{\bigcap{M_1}\}$. If $U\subseteq{M}$, then $\bigcap{U}\neq\phi$ holds immediately, so we may assume $\bigcap{M_1}\in{U}$. It is obvious that $\bigcap{U}=(\bigcap{M_1})\cap(\bigcap{U_1})$, where $U_1:=U\cap{M_2}$. Because $U_1$ is finite, $\bigcap{U_1}$ is compact by the axioms of spectral spaces. Moreover, since $M$ belongs to (\ref{FiniteInterSet}), any finite intersection of elements in the set
+\begin{equation}
+\label{InterInters}
+\{s\cap(\bigcap{U_1})|s\in{M_1}\}
+\end{equation}
+is nonempty. The compactness of $\bigcap{U_1}$ then implies that the intersection of all elements in (\ref{InterInters}) (which is exactly $\bigcap{U}$) is nonempty. Therefore, $M\cup\{\bigcap{M_1}\}$ belongs to (\ref{FiniteInterSet}) and $\bigcap{M_1}\in{M}$.
+
+We show that $\bigcap{M_1}$ is irreducible. For a contradiction assume that $\bigcap{M_1}=s\cup{t}$ for two closed subsets $s,t\subsetneq\bigcap{M_1}$. We claim that one of $s$ and $t$ intersects all finite intersections of elements in $M_2$. Indeed, for any finite $U\subseteq{M_2}$, $\bigcap{U}$ intersects $\bigcap{M_1}$ and so must intersect one of $s$ and $t$. If each of $s$ and $t$ intersects all finite intersections of elements in $M_2$, then we are done. Hence, we assume without loss of generality that there is some finite $U\subseteq{M_2}$ such that $\bigcap{U}$ intersects $s$ but does not intersect $t$. Then for any finite $V\subseteq{M_2}$, $\bigcap{V}$ must intersect $s$; otherwise $U\cup{V}\cup\{\bigcap{M_1}\}$ would be a finite subset of $M$ with $\bigcap(U\cup{V}\cup\{\bigcap{M_1}\})=(\bigcap{U})\cap(\bigcap{V})\cap(\bigcap{M_1})=\phi$.
+
+Without loss of generality, assume that $s$ intersects all finite intersections of elements in $M_2$. Then it is easy to see that $M\cup\{s\}$ belongs to (\ref{FiniteInterSet}). By the maximality of $M$, we have $s\in{M}$. However, since $s$ is closed in the original topology on $X$, $s\in{M_1}$, which is a contradiction because we have assumed that $s\subsetneq\bigcap{M_1}$. Therefore, $\bigcap{M_1}$ is irreducible.
+
+By the axioms of spectral spaces, $\bigcap{M_1}$ has a generic point $p$. We claim that $p\in\bigcap{M}$. Indeed, since $p\in\bigcap{M_1}$, we only need to show that every element of $M_2$ contains $p$. Let $s\in{M_2}$, then $s$ must intersect $\bigcap{M_1}$. If $p\notin{s}$, then $p\in(\bigcap{M_1})\backslash{s}\subsetneq\bigcap{M_1}$, which contradicts the assumption that $p$ is a generic point of $\bigcap{M_1}$. Therefore, $p\in{s}$ for any $s\in{M_2}$ and $\bigcap{M}\neq\phi$.
+\end{proof}
+
+The above proof is presented in Hochster's paper. We have also found a shorter proof of Theorem \ref{PatTopComp}, which will be presented later in this thesis. We have formalised Theorem \ref{PatTopComp} using both Hochster's original proof and our new proof. Further details on the comparison between the two formalisations will be given later.
+
+Given two spectal spaces $X$ and $Y$, a function $f:X\rightarrow{Y}$ is \underline{spectral} if $f$ is continuous, and $f^{-1}(o)$ is compact for any compact open subset $o\subseteq{Y}$. The following results are stated without proof in Hochster's paper, or are accompanied only by a hint of the proof. We present the complete proofs, by which we have formalised these results.
+
+
 \end{document}
