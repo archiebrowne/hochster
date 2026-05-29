@@ -1,0 +1,368 @@
+% Spring definition, affine equivalence (start of section 2 - theorem 10)
+% Enhanced for Logos formalization pipeline.
+% Source: hochster-chunked/SectionThree.tex (third section of main.tex).
+%
+% Profile import: this blueprint follows SectionOne (compactness of the patch topology,
+% blueprint id cd120389-8514-4e9f-97ae-5c713b4d4f6d) and SectionTwo (results on
+% spectral spaces, blueprint id 5b6a6341-7563-4bac-96b4-80c5be704fd1). The following
+% labels are IMPORTED via the profile system and treated as black-box external
+% citations in this file:
+%   PatchTop      -> SectionOne def patchTopology
+%   PatTopComp    -> SectionOne theorem patch_topology_compact
+%   SpecImPat     -> SectionTwo lemma SpecImPat (spectral image is patch)
+%   def:SpectralMap -> SectionTwo def of IsSpectralMap (unbundled)
+% No \label{} for these names is declared in this file; \autoref{} citations are
+% resolved by the profile system at extraction time, not by pdflatex. To make
+% pdflatex happy during local compilation, dummy \label{}s are placed inside a
+% suppressed appendix at the end of this file.
+
+\documentclass{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,top=3.5cm,bottom=3.5cm,left=3.2cm,right=3.2cm,marginparwidth=1.75cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{amsmath,amsfonts,bm,amsthm,amssymb}
+\usepackage{booktabs}
+% DEVIATION: missing_package | preamble | tikz.sty not used anywhere in this file.
+% \usepackage{tikz} commented out to keep the build self-contained on hosts without
+% the tikz package. Matches the SectionOne / SectionTwo enhancement convention.
+% \usepackage{tikz}
+\usepackage{parskip}
+\usepackage{indentfirst}
+\usepackage{hyperref}
+\providecommand{\uses}[1]{}
+
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{examples}[theorem]{Examples}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remarks}[theorem]{Remarks}
+
+\title{Springs and Affine Conditions}
+
+\begin{document}
+
+\maketitle
+
+% LIB-FRAMEWORK: spring concept is not in Mathlib; resolved by bespoke definitions
+% def:Spring and def:SpringTriple below. The ambient algebraic objects bottom on
+% Mathlib.RingTheory.Spectrum.Prime.Topology (PrimeSpectrum, basicOpen, zeroLocus,
+% isTopologicalBasis_basic_opens, isCompact_basicOpen, isOpen_basicOpen),
+% Mathlib.RingTheory.Nilpotent.Lemmas (nilradical, IsReduced, nilradical_eq_bot_iff),
+% Mathlib.RingTheory.Ideal.Quotient.Basic (Ideal.Quotient.isDomain_iff_prime),
+% Mathlib.Algebra.Ring.Pi (Pi.commRing), Mathlib.RingTheory.Ideal.Operations
+% (Ideal.radical), and Mathlib.Topology.Defs.Induced (Topology.IsEmbedding).
+% Spectral-space + patch-topology framework imported from SectionOne / SectionTwo.
+% Universal primitives (Set, ring homomorphism, T0, basis-of-topology,
+% Set.range, Function.Surjective, Dense) are unannotated.
+%
+% LIB-PIN: prime spectrum Spec(A) -> Mathlib.RingTheory.Spectrum.Prime.Defs.PrimeSpectrum
+% LIB-PIN: basic open D(a) -> Mathlib.RingTheory.Spectrum.Prime.Topology.PrimeSpectrum.basicOpen
+% LIB-PIN: zero locus Z(a) -> Mathlib.RingTheory.Spectrum.Prime.Basic.PrimeSpectrum.zeroLocus
+% LIB-PIN: D(a) = (Z {a})^c -> Mathlib.RingTheory.Spectrum.Prime.Topology.PrimeSpectrum.basicOpen_eq_zeroLocus_compl
+% LIB-PIN: D(a) is open -> Mathlib.RingTheory.Spectrum.Prime.Topology.PrimeSpectrum.isOpen_basicOpen
+% LIB-PIN: D(a) is compact -> Mathlib.RingTheory.Spectrum.Prime.Topology.PrimeSpectrum.isCompact_basicOpen
+% LIB-PIN: {D(a)} form a basis for Spec(A) -> Mathlib.RingTheory.Spectrum.Prime.Topology.PrimeSpectrum.isTopologicalBasis_basic_opens
+% LIB-PIN: nilradical of a commutative ring -> Mathlib.RingTheory.Nilpotent.Lemmas.nilradical
+% LIB-PIN: nilradical = 0 iff ring is reduced -> Mathlib.RingTheory.Nilpotent.Lemmas.nilradical_eq_bot_iff (with Mathlib.Algebra.GroupPower.Basic.IsReduced)
+% LIB-PIN: A/x is an integral domain when x is prime -> Mathlib.RingTheory.Ideal.Quotient.Basic.Ideal.Quotient.isDomain_iff_prime
+% LIB-PIN: product ring structure on Pi_x A_x -> Mathlib.Algebra.Ring.Pi.Pi.commRing
+% LIB-PIN: integral domain -> Mathlib.RingTheory.Ideal.Basic.IsDomain
+% LIB-PIN: radical of an ideal -> Mathlib.RingTheory.Ideal.Operations.Ideal.radical
+% LIB-PIN: topological embedding (homeomorphism onto image) -> Mathlib.Topology.Defs.Induced.Topology.IsEmbedding
+% LIB-PIN: surjective function -> Mathlib.Logic.Function.Basic.Function.Surjective (equivalently, Set.range f = Set.univ)
+% LIB-PIN: dense subset (range of f) in the original topology -> Mathlib.Topology.Defs.Basic.Dense (applied to Set.range f)
+% LIB-PIN: spectral space -> Mathlib.Topology.Spectral.Basic.SpectralSpace (imported via SectionOne)
+% LIB-PIN: spectral map (unbundled) -> Mathlib.Topology.Spectral.Hom.IsSpectralMap (imported via SectionTwo def:SpectralMap)
+% LIB-PIN: patch topology -> SectionOne PatchTop (imported via profile)
+% LIB-PIN: patch is compact -> SectionOne PatTopComp (imported via profile)
+% LIB-PIN: spectral image is a patch -> SectionTwo SpecImPat (imported via profile)
+%
+% DEVIATION: other | data shape of def:Spring (user-requested redesign) | The
+% source defines a spring as an ordered pair (X, A) with X taken literally as
+% a subset of Spec(A). The proof of SpringConditions and the entire AffineCondition
+% argument silently switch to viewing X as an abstract spectral space equipped
+% with a map Phi : X -> Spec(A) which the proof shows to be a topological
+% embedding onto a dense patch. To make this dual viewpoint formal and
+% consistent, def:Spring is restructured to a triple (X, A, f) where f is data,
+% subject to four conditions stated as hypotheses (not packaged as a separate
+% propositional component): (1) A is reduced, (2) f is a topological embedding
+% (Mathlib's Topology.IsEmbedding), (3) f(X) is closed in the patch topology
+% on Spec(A), (4) f(X) is dense in Spec(A) in the original (Zariski) topology.
+% In Lean this naturally maps to a `structure Spring` with three data fields
+% (X, A, f) and four propositional hypothesis fields; the conditions are then
+% silently in scope whenever a term of type Spring is introduced. The source
+% phrasing "X is a patch in Spec(A) dense in the original topology" is recovered
+% by taking f := inclusion when X is already presented as a subset; nothing is
+% lost. Affineness becomes Function.Surjective f (equivalently Set.range f =
+% Set.univ = f(X) = Spec(A)), which is the predicate used pervasively in the
+% proof of AffineCondition. IsSpectralMap f is NOT a hypothesis of def:Spring
+% -- it is derivable from the embedding + patch hypotheses + spectrality of X
+% via the SectionTwo lemmas, and is recorded as a derived lemma
+% (lem:SpringEmbedding_isSpectralMap). Approved by user.
+%
+% DEVIATION: other | downstream impact of the def:Spring redesign | Sections
+% 4-6 of main.tex repeatedly invoke the map Phi : X -> Spec(A) constructed in
+% the proof of SpringConditions. Under the new shape, Phi *is* the embedding
+% f of the spring obtained from a triple via def:SpringOfTriple. Downstream
+% proofs that say "Phi(X) is..." should now say "the range Set.range f of
+% the spring's embedding is..."; mathematically identical, syntactically
+% explicit. SectionFour's induced-extension argument, SectionFive's
+% AffineOfSim / MAffine, and SectionSix's H((X, Q(X), id)) construction all
+% accept this rewording without altering proof content. Approved by user.
+%
+% DEVIATION: step_inserted | source line 37 (definition of spring and affine
+% spring) | Promoted from free prose into \begin{definition} blocks
+% def:Spring and def:AffineSpring. def:Spring takes the embedding f as data
+% (see the data-shape deviation above), with the geometric content of "X is
+% a dense patch in Spec(A)" stated as four hypothesis conditions in the
+% definition body: IsReduced A, IsEmbedding f, IsClosed[patchTopology] (range f),
+% Dense (range f). Approved by user.
+%
+% DEVIATION: step_inserted | source line 41 (definition of evaluation a(x)) |
+% The "evaluation" map a |-> (x |-> a + x in A/x) is introduced in free prose
+% in the source. For the geometric form (X, A, f), the prime ideal at x is
+% (f x).asIdeal and a(x) := a + (f x).asIdeal; for the triple form, a(x) is
+% projection onto the x-coordinate of the embedding A -> Pi_x A_x. Promoted
+% into def:SpringEval to unify the notation across both formulations. Content
+% preserved verbatim modulo wrapping. Approved by user.
+%
+% DEVIATION: step_inserted | source line 52 (definition of d(a)) and source
+% line 80 (definition of z(c)) | The auxiliary subsets d(a) := {x | a(x) != 0}
+% and z(c) := {x | c(x) = 0} are introduced as inline ":=" definitions inside
+% theorem statements. Each promoted into its own \begin{definition} block
+% (def:dOfA, def:zOfA) because they are used pervasively in Sections 4-6 and
+% the formalization pipeline needs them as standalone items. Content preserved
+% verbatim. Approved by user.
+%
+% DEVIATION: step_inserted | source line 73 (Phi and the SpringTriple
+% convention) | Split into two definitions: def:Phi (the map Phi from a
+% triple, x |-> {a | a(x) = 0}) and def:SpringTriple (the triple-form spring
+% satisfying conditions 1, 2, 3 of SpringConditions). Phi is defined on the
+% triple form; the spring obtained from a triple via def:SpringOfTriple has
+% f = Phi. Approved by user.
+%
+% DEVIATION: step_inserted | new def:SpringOfTriple and def:TripleOfSpring
+% (the conversion API requested by the user) | Two conversion definitions
+% are added so the API between the two spring formulations is explicit, not
+% just a theorem statement. def:SpringOfTriple takes a SpringTriple
+% (X, {A_x}, A) and produces the geometric Spring (X, A, Phi); the four
+% spring conditions of def:Spring (reducedness, embedding, patch, density)
+% are discharged by SpringConditions. def:TripleOfSpring takes a geometric
+% Spring (X, A, f) and produces the triple (X, {A/(f x).asIdeal}_{x in X}, A);
+% well-formedness is the content of the paragraph at source line 71. Approved
+% by user.
+%
+% DEVIATION: step_inserted | new derived lemma lem:SpringEmbedding_isSpectralMap
+% | Added as a derived lemma: the embedding f of any spring is a spectral
+% map. Follows from SectionTwo's lem:SpecSubPatchIff via the patch + spectral
+% subspace characterization. Used implicitly throughout Sections 4-6 whenever
+% the proof says "Phi is spectral". Approved by user.
+%
+% DEVIATION: likely_typo | source line 49 (statement of SpringConditions) |
+% Source theorem header reads "(X, {A_x | x in A}, A)". Should be "x in X" --
+% every other occurrence of the indexing in the same theorem statement and in
+% its proof uses x in X. Corrected. Approved by user.
+%
+% DEVIATION: likely_typo | proofs of SpringConditions (source line 66) and
+% AffineCondition (source line 86) | Source writes the empty set as the Greek
+% letter $\phi$ rather than $\emptyset$ in 4 places. Rewritten globally to
+% $\emptyset$. Matches the SectionOne / SectionTwo enhancement convention.
+% No mathematical content changed. Approved by user.
+%
+% DEVIATION: likely_typo | source line 90, opening of last paragraph of the
+% AffineCondition proof | Source reads "a belongs to the radical" (lowercase
+% 'a' at start of sentence, no math mode). Rewritten to "$a$ belongs to the
+% radical". Approved by user.
+%
+% DEVIATION: other | label policy | Labels SpringConditions and AffineCondition
+% preserved verbatim because SectionFour line 40 cites SpringConditions,
+% SectionFive line 73 cites AffineCondition, and SectionSix line 42 cites
+% SpringConditions. Newly-promoted definitions use the descriptive def:xxx
+% convention. Matches the SectionTwo label-preservation policy. Approved by
+% user.
+%
+% DEVIATION: other | narrative attribution removal | Three sentences attribute
+% the concept of a spring and its alternative formulation to Hochster as a
+% historical author. Replaced with neutral mathematical wording. The
+% mathematical content is preserved verbatim. See pruned_content. Approved
+% by user.
+
+\begin{definition}
+\label{def:Spring}
+\uses{PatchTop}
+A \underline{spring} is a triple $(X,A,f)$ where $A$ is a commutative ring, $X$ is a spectral space, and $f:X\rightarrow{Spec(A)}$ is a function, such that:
+\begin{enumerate}
+\item the nil-radical of $A$ is $\{0\}$ (equivalently, $A$ is reduced);
+\item $f$ is a topological embedding (in Mathlib: $f$ is injective, and the topology on $X$ coincides with the topology induced from $Spec(A)$ via $f$);
+\item the image $f(X)$ is a patch in $Spec(A)$, i.e.\ $f(X)$ is closed in the patch topology on $Spec(A)$;
+\item the image $f(X)$ is dense in $Spec(A)$ in terms of the original (Zariski) topology.
+\end{enumerate}
+The map $f$ is called the \underline{embedding} of the spring. The original phrasing ``$(X,A)$ with $X$ a dense patch in $Spec(A)$'' is the special case where $X$ is presented as a subset of $Spec(A)$ and $f$ is the inclusion.
+\end{definition}
+
+\begin{definition}
+\label{def:AffineSpring}
+\uses{def:Spring}
+A spring $(X,A,f)$ is \underline{affine} if the embedding $f$ is surjective; equivalently, $f(X)=Spec(A)$, or $\mathrm{Set.range}\,f=\mathrm{Set.univ}$.
+\end{definition}
+
+% LIB-PIN: dependent-function representation of a in A -> evaluation modulo a
+% prime ideal. For the geometric form (X, A, f), the prime ideal at x is
+% (f x).asIdeal and a(x) := a + (f x).asIdeal in A/(f x).asIdeal. For the
+% triple form (X, {A_x}, A), a(x) is the x-coordinate of a in Pi_x A_x.
+\begin{definition}
+\label{def:SpringEval}
+\uses{def:Spring}
+Let $(X,A,f)$ be a spring. For any $a\in{A}$ and any $x\in{X}$, the \underline{evaluation} of $a$ at $x$ is $a(x):=a+(f\,x)\in{A/(f\,x)}$, where $(f\,x)$ denotes the prime ideal of $A$ corresponding to the point $f(x)\in{Spec(A)}$. Via the canonical map $A\rightarrow\Pi_{x\in{X}}{A/(f\,x)}$ sending $a$ to $x\mapsto{a(x)}$, the ring $A$ is identified with a subring of $\Pi_{x\in{X}}A/(f\,x)$. When a spring is presented in triple form $(X,\{A_x\},A)$ (see \autoref{def:SpringTriple}) with $A\subseteq\Pi_{x\in{X}}A_x$, the same notation $a(x)$ denotes the $x$-coordinate of $a\in{A}$ in the product $\Pi_{x\in{X}}A_x$.
+\end{definition}
+
+A spring $(X,A,f)$ can equivalently be identified with a triple $(X,\{A_x|x\in{X}\},A)$ satisfying certain conditions, where $X$ is a spectral space, $\{A_x|x\in{X}\}$ is a collection of integral domains indexed by $X$, and $A$ is a subring of the product $\Pi_{x\in{X}}A_x$. We now explain this idea in detail.
+
+Suppose $(X,A,f)$ is a spring. Then $X$ is a spectral space by definition, and $\{A/(f\,x)|x\in{X}\}$ is a collection of integral domains, since each $(f\,x)$ is a prime ideal of $A$. Also, $A$ can be regarded as a subring of $\Pi_{x\in{X}}{A/(f\,x)}$. Indeed, for any element $a\in{A}$, we regard it as the dependent function such that given any $x\in{X}$, $a(x)$ is the element $a+(f\,x)\in{A/(f\,x)}$. It is obvious that the map that sends each element of $A$ to the corresponding element in $\Pi_{x\in{X}}A/(f\,x)$ is a ring homomorphism; we need to show that this map is injective. In other words, we want any non-zero element of $A$ to represent a non-zero dependent function.
+
+Given an arbitrary non-zero element $a\in{A}$, it suffices to show that there exists some $x\in{X}$ such that $a\notin(f\,x)$, because then we will have $a(x)=a+(f\,x)\neq{0}\in{A/(f\,x)}$. Let $D(a)$ be the set of all elements of $Spec(A)$ that do not contain $a$, then $D(a)$ is an open subset of $Spec(A)$. Because the nil-radical of $A$ is $\{0\}$, there must exist some prime ideal $\mathfrak{p}$ of $A$ with $a\notin{\mathfrak{p}}$, meaning that $D(a)$ is nonempty. As $f(X)$ is dense, there exists some $x\in{X}$ with $f(x)\in{D(a)}$, but then $x$ is an element of $X$ with $a\notin(f\,x)$. Hence, $a$ indeed represents a non-zero dependent function in $\Pi_{x\in{X}}{A/(f\,x)}$.
+
+We now consider the problem in the opposite direction: given a spectral space $X$, a collection of integral domains $\{A_x|x\in{X}\}$ and a subring $A\subseteq\Pi_{x\in{X}}A_x$, under what conditions do these data arise from a spring? The answer is summarised as three conditions, stated in the following theorem.
+
+\begin{definition}
+\label{def:dOfA}
+\uses{def:SpringEval}
+Let $(X,\{A_x\},A)$ be a triple consisting of a spectral space $X$, a family of integral domains $\{A_x\}_{x\in{X}}$, and a subring $A\subseteq\Pi_{x\in{X}}A_x$. For any $a\in{A}$, define
+$$d(a):=\{x\in{X}\mid{a(x)\neq{0}}\}.$$
+The same notation $d(a)$ is used when $(X,A,f)$ is a (geometric-form) spring and the triple $(X,\{A/(f\,x)\}_{x\in{X}},A)$ is the associated spring triple via \autoref{def:TripleOfSpring}.
+\end{definition}
+
+\begin{theorem}
+\label{SpringConditions}
+\uses{def:Spring, def:SpringEval, def:dOfA, def:Phi, def:SpringOfTriple, PatchTop}
+Let $X$ be a spectral space, $\{A_x|x\in{X}\}$ be a collection of integral domains, and $A$ be a subring of $\Pi_{x\in{X}}A_x$. Then the triple $(X,\{A_x|x\in{X}\},A)$ comes from a spring if the following hold:
+\begin{enumerate}
+\item for any $x\in{X}$, $\{a(x)|a\in{A}\}$ equals $A_x$, and
+\item for any $a\in{A}$, the set $d(a):=\{x\in{X}|a(x)\neq{0}\}$ is open and compact in $X$, and
+\item the $d(a)$'s (where $a$ runs through $A$) form a basis for the topology on $X$.
+\end{enumerate}
+More specifically, if the three conditions above are satisfied, then $\{a\in{A}|a(x)=0\}$ is a prime ideal of $A$ for any $x\in{X}$, the map $\Phi:X\rightarrow{Spec(A)}$, $x\mapsto\{a\in{A}|a(x)=0\}$ is a topological embedding from $X$ onto a dense patch in $Spec(A)$, and the ring $A/\{a\in{A}|a(x)=0\}$ is isomorphic to $A_x$ for any $x\in{X}$. The resulting triple $(X,A,\Phi)$ is then a spring in the sense of \autoref{def:Spring}.
+\end{theorem}
+\begin{proof}
+\uses{def:Spring, def:SpringEval, def:dOfA, def:Phi, PatchTop, PatTopComp, SpecImPat, def:SpectralMap}
+Suppose the triple $(X,\{A_x|x\in{X}\},A)$ satisfies the three conditions stated in the theorem. Then for any $x\in{X}$, $b\in\{a\in{A}|a(x)=0\}$ and $c\in{A}$, we have $bc(x)=b(x)c(x)=0c(x)=0$ and so $bc\in\{a\in{A}|a(x)=0\}$. Thus, $\{a\in{A}|a(x)=0\}$ is an ideal of $A$ for any $x\in{X}$. Also, for any $x\in{X}$, if $bc\in\{a\in{A}|a(x)=0\}$ for some $b,c\in{A}$, then $b(x)c(x)=0$. As $A_x$ is a domain, one of $b(x)$ and $c(x)$ must be zero. Hence one of $b$ and $c$ must belong to $\{a\in{A}|a(x)=0\}$. Therefore, $\{a\in{A}|a(x)=0\}$ is a prime ideal of $A$ for any $x\in{X}$.
+
+We then show that the map $\Phi:x\mapsto\{a\in{A}|a(x)=0\}$ is injective. Suppose $x,y\in{X}$ are such that $\{a\in{A}|a(x)=0\}=\{a\in{A}|a(y)=0\}$. Then for any $a\in{A}$, $x$ belongs to $d(a)$ if and only if $y$ belongs to $d(a)$. As the $d(a)$'s form an open basis for the topology on $X$, an open subset of $X$ contains $x$ if and only if it contains $y$. Since $X$ is $T0$ by assumption, this implies $x=y$, so $\Phi$ is indeed injective.
+
+We claim that for any $a\in{A}$, $d(a)=\Phi^{-1}(D(a))$. Indeed, given any $x\in{X}$, $x\in{d(a)}$ if and only if $a(x)\neq{0}$, which is true if and only if $a\notin{\Phi(x)}$; $a\notin{\Phi(x)}$ if and only if $\Phi(x)\in{D(a)}$, so we are done. Note that our claim and the third condition stated in the theorem together imply that $X$'s original topology coincides with the topology on $X$ induced by $\Phi$, so $\Phi$ is a topological embedding of $X$ into $Spec(A)$.
+
+It is also true that $\Phi$ is a spectral map from $X$ to $Spec(A)$. More specifically, let $o$ be a compact open subset of $Spec(A)$, then we have a finite subset $S\subseteq{A}$ such that $o=\bigcup_{a\in{S}}{D(a)}$. Thus, $\Phi^{-1}(o)=\bigcup_{a\in{S}}\Phi^{-1}(D(a))=\bigcup_{a\in{S}}d(a)$. By the second condition stated in the theorem, each $d(a)$ is compact, so $\Phi^{-1}(o)$ is compact. Hence $\Phi$ is spectral.
+
+By \autoref{SpecImPat}, $\Phi(X)$ is a patch in $Spec(A)$. We now prove that $\Phi(X)$ is dense in $Spec(A)$. It suffices to show that for any $a\in{A}$, if $D(a)$ is nonempty then $\Phi(X)\cap{D(a)}\neq\emptyset$. Note that if $D(a)$ is nonempty then $a\neq{0}$, so there exists some $x\in{X}$ such that $a(x)\neq0$. Then $\Phi(x)$ belongs to the intersection of $\Phi(X)$ and $D(a)$ and we are done.
+
+Next we show that $A$ is reduced: its nil-radical is $\{0\}$. Suppose $a\in{A}$ is nilpotent. Then $a^n=0$ for some $n\geq{1}$, so $a^n(x)=a(x)^n=0$ for every $x\in{X}$. As each $A_x$ is an integral domain, $a(x)=0$ for every $x\in{X}$, which means $d(a)=\emptyset$. If $a\neq{0}$, then by injectivity of the map $A\rightarrow\Pi_{x\in{X}}A_x$ (which holds because if $a(x)=0$ for all $x$ then $a$ is the zero element of the subring of the product) we obtain a contradiction. Hence $a=0$, and the nil-radical of $A$ is $\{0\}$.
+
+We have therefore established the four conditions of \autoref{def:Spring} for the triple $(X,A,\Phi)$: the nil-radical of $A$ is $\{0\}$, $\Phi$ is a topological embedding, $\Phi(X)$ is a patch in $Spec(A)$, and $\Phi(X)$ is dense in $Spec(A)$. Hence $(X,A,\Phi)$ is a spring; this is exactly the construction packaged as \autoref{def:SpringOfTriple}.
+
+Finally, we show that for any $x\in{X}$, the map $b+\{a\in{A}|a(x)=0\}\mapsto{b(x)}$ is a ring isomorphism from $A/\{a\in{A}|a(x)=0\}$ to $A_x$. It is obviously a well-defined injective ring homomorphism. Also, it is surjective by the first condition stated in the theorem, so we are done.
+\end{proof}
+
+\begin{definition}
+\label{def:Phi}
+\uses{def:SpringEval}
+Let $(X,\{A_x\},A)$ be a triple consisting of a spectral space $X$, a family of integral domains $\{A_x\}_{x\in{X}}$, and a subring $A\subseteq\Pi_{x\in{X}}A_x$ satisfying the three conditions stated in \autoref{SpringConditions}. The map
+$$\Phi:X\rightarrow{Spec(A)},\qquad x\mapsto\{a\in{A}|a(x)=0\}$$
+is the canonical map of $X$ into the prime spectrum of $A$. By \autoref{SpringConditions}, $\Phi$ is a topological embedding, $\Phi(X)$ is a dense patch in $Spec(A)$, and $\Phi$ is a spectral map.
+\end{definition}
+
+\begin{definition}
+\label{def:SpringTriple}
+\uses{def:SpringEval, def:dOfA, def:Phi}
+A \underline{spring triple} is a triple $(X,\{A_x\}_{x\in{X}},A)$ where $X$ is a spectral space, $\{A_x\}_{x\in{X}}$ is a family of integral domains indexed by $X$, and $A$ is a subring of $\Pi_{x\in{X}}A_x$, such that the three conditions of \autoref{SpringConditions} hold:
+\begin{enumerate}
+\item for any $x\in{X}$, $\{a(x)|a\in{A}\}=A_x$;
+\item for any $a\in{A}$, the set $d(a)$ is open and compact in $X$;
+\item the family $\{d(a)|a\in{A}\}$ is a basis for the topology on $X$.
+\end{enumerate}
+When no confusion arises, a spring triple is abbreviated as $(X,\{A_x\},A)$. From now on, when we mention a spring, we may write it in either of the forms $(X,A,f)$ (a geometric spring as in \autoref{def:Spring}) or $(X,\{A_x\},A)$ (a spring triple). The two forms are connected by the conversion definitions \autoref{def:SpringOfTriple} and \autoref{def:TripleOfSpring}: a spring triple gives rise to a geometric spring with embedding $f=\Phi$, and conversely a geometric spring $(X,A,f)$ gives rise to a spring triple with $A_x=A/(f\,x)$. If no confusion arises, we may use $\mathbf{A}$ to mean a spring whose ring is $A$, use $\mathbf{B}$ to mean a spring whose ring is $B$, use $\mathbf{A'}$ to mean a spring whose ring is $A'$, and so on.
+\end{definition}
+
+% LIB-PIN: conversion -- given a spring triple, produce a geometric spring. The
+% well-formedness obligation -- four conditions of def:Spring for the triple
+% (X, A, Phi) -- is exactly the content of SpringConditions.
+\begin{definition}
+\label{def:SpringOfTriple}
+\uses{def:Spring, def:SpringTriple, def:Phi, SpringConditions}
+Let $(X,\{A_x\},A)$ be a spring triple. Define
+$$\mathrm{SpringOfTriple}(X,\{A_x\},A):=(X,A,\Phi),$$
+which is a geometric spring in the sense of \autoref{def:Spring} with embedding $f:=\Phi$ (the canonical map from \autoref{def:Phi}). The four conditions required by \autoref{def:Spring} --- that $A$ is reduced, that $\Phi$ is a topological embedding, that $\Phi(X)$ is a patch in $Spec(A)$, and that $\Phi(X)$ is dense in $Spec(A)$ --- are exactly the content of \autoref{SpringConditions}.
+\end{definition}
+
+% LIB-PIN: conversion -- given a geometric spring, produce a spring triple.
+% The well-formedness obligation -- three conditions of SpringConditions hold
+% for the triple (X, {A/(f x)}, A) -- is the content of the paragraph at source
+% line 71, absorbed into the definition body below.
+\begin{definition}
+\label{def:TripleOfSpring}
+\uses{def:Spring, def:SpringTriple, def:SpringEval, def:dOfA, SpringConditions}
+Let $(X,A,f)$ be a geometric spring in the sense of \autoref{def:Spring}. Define
+$$\mathrm{TripleOfSpring}(X,A,f):=(X,\{A/(f\,x)\}_{x\in{X}},A),$$
+where each $A/(f\,x)$ is an integral domain because $(f\,x)$ is a prime ideal of $A$, and $A$ is identified with a subring of $\Pi_{x\in{X}}{A/(f\,x)}$ via the evaluation $a\mapsto(x\mapsto{a+(f\,x)})$ from \autoref{def:SpringEval}. (The map is injective: if $a(x)=0$ for all $x\in{X}$, then $a\in\bigcap_{x\in{X}}(f\,x)=\bigcap_{\mathfrak{p}\in{f(X)}}\mathfrak{p}$, which is contained in $\bigcap_{\mathfrak{p}\in{Spec(A)}}\mathfrak{p}=\mathrm{nil}(A)=\{0\}$ by the density of $f(X)$ and the reducedness of $A$.) The well-formedness as a spring triple in the sense of \autoref{def:SpringTriple} is justified as follows. The first condition of \autoref{SpringConditions} clearly holds: the map $A\rightarrow{A/(f\,x)}$ is surjective. For any $a\in{A}$, the set $d(a)=\{x\in{X}|a(x)\neq{0}\}=f^{-1}(D(a))$ is open and compact in $X$, because $D(a)$ is compact open in $Spec(A)$ and $f$ is a topological embedding into $Spec(A)$ whose image is a patch (and so $f$ is a spectral map by \autoref{lem:SpringEmbedding_isSpectralMap}). Moreover, since the $D(a)$'s form a basis for the original topology on $Spec(A)$, the sets $f^{-1}(D(a))=d(a)$ form a basis for the topology on $X$, since $f$ is a topological embedding. Hence the third condition is satisfied.
+\end{definition}
+
+\begin{lemma}
+\label{lem:SpringEmbedding_isSpectralMap}
+\uses{def:Spring, def:SpectralMap, SpecImPat}
+Let $(X,A,f)$ be a spring. Then $f:X\rightarrow{Spec(A)}$ is a spectral map.
+\end{lemma}
+\begin{proof}
+\uses{def:Spring, def:SpectralMap, PatchTop, SpecImPat}
+By the definition of a spring (\autoref{def:Spring}), $f$ is a topological embedding whose image $f(X)$ is a patch in $Spec(A)$, and $X$ is a spectral space. A topological embedding whose image is a patch realizes $X$ as a spectral subspace of $Spec(A)$; concretely, the composition of $f$ with the inclusion $f(X)\hookrightarrow{Spec(A)}$ exhibits $X$ as homeomorphic to a patch, and the inclusion of a patch into a spectral space is spectral (this is the content of SectionTwo's analysis of spectral subspaces). For any compact open $o\subseteq{Spec(A)}$, the preimage $f^{-1}(o)$ is open in $X$ (since $f$ is continuous, which is part of being a topological embedding) and compact in $X$ (since $o\cap{f(X)}$ is compact in $Spec(A)$'s original topology by patch-spectrality, and $f$ restricts to a homeomorphism between $X$ and $f(X)$). Hence $f$ is spectral.
+\end{proof}
+
+\begin{definition}
+\label{def:zOfA}
+\uses{def:SpringEval}
+Let $(X,\{A_x\},A)$ be a spring triple. For any $c\in{A}$, define
+$$z(c):=\{x\in{X}\mid{c(x)=0}\}.$$
+The same notation $z(c)$ is used when $(X,A,f)$ is a (geometric-form) spring and the triple $(X,\{A/(f\,x)\}_{x\in{X}},A)$ is the associated spring triple via \autoref{def:TripleOfSpring}.
+\end{definition}
+
+\begin{theorem}
+\label{AffineCondition}
+\uses{def:Spring, def:SpringTriple, def:AffineSpring, def:Phi, def:zOfA, def:dOfA}
+Given a spring $(X,\{A_x\},A)$ with embedding $\Phi:X\rightarrow{Spec(A)}$. The following are equivalent:
+\begin{enumerate}
+\item $(X,\{A_x\},A)$ is affine, i.e.\ $\Phi$ is surjective ($\Phi(X)=Spec(A)$);
+\item for any element $a\in{A}$ and finite subset $B\subseteq{A}$, $\bigcap_{b\in{B}}z(b)\subseteq{z(a)}$ implies that $a$ belongs to the radical of the ideal generated by $B$ in $A$, where $z(c):=\{x\in{X}|c(x)=0\}$ for any $c\in{A}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\uses{def:Spring, def:SpringTriple, def:AffineSpring, def:Phi, def:zOfA, def:dOfA, PatchTop, SpecImPat, SpringConditions, lem:SpringEmbedding_isSpectralMap}
+Suppose $(X,\{A_x\},A)$ is affine. Then $\Phi:X\rightarrow{Spec}(A)$ is surjective; combined with the injectivity of $\Phi$ given by \autoref{def:Spring}, $\Phi$ is bijective. Assume that $a\in{A}$, $B\subseteq{A}$ is finite, and $\bigcap_{b\in{B}}z(b)\subseteq{z(a)}$. We show that $a$ is in any prime ideal of $A$ containing $B$. Let $I$ be an arbitrary prime ideal of $A$ such that $B\subseteq{I}$. Then there exists some $x\in{X}$ such that $\Phi(x)=I$. For any $b\in{B}$, $b(x)=0$ since $b\in{I}$ and $I=\{a\in{A}|a(x)=0\}$. Hence, $x\in{\bigcap_{b\in{B}}}z(b)$ and so $x\in{z(a)}$ by assumption. However, $x$ belongs to $z(a)$ if and only if $a(x)=0$, which is true if and only if $a\in{\Phi(x)}=I$. Since $I$ has been chosen arbitrarily, $a$ belongs to the radical of the ideal generated by $B$ in $A$.
+
+Now suppose the second condition holds. For a contradiction assume that $\Phi(X)\neq{Spec(A)}$ (equivalently, $\Phi$ is not surjective). Note that sets of the form $Z(a)\cup(\bigcup_{b\in{B}}D(b))$ constitute a closed basis for $Spec(A)$'s patch topology, where $a\in{A}$, $B$ is a finite subset of $A$, and $Z(a)$ means the collection of all prime ideals of $A$ that contain $a$. Indeed, it is easy to see that for any $a\in{A}$ and finite $B\subseteq{A}$, $Z(a)\cup(\bigcup_{b\in{B}}D(b))$ is closed with respect to the patch topology on $Spec(A)$. Also, sets of the forms $Z(a)$ and $\bigcup_{b\in{B}}D(b)$ can be written in the form $Z(a)\cup(\bigcup_{b\in{B}}D(b))$. More specifically, $Z(a)=Z(a)\cup(\bigcup_{b\in{\emptyset}}D(b))$ for any $a\in{A}$, and $\bigcup_{b\in{B}}D(b)=Z(1)\cup(\bigcup_{b\in{B}}D(b))$ for any $B\subseteq{A}$. Any set that is closed with respect to the original topology on $Spec(A)$ can be written as an intersection of the $Z(a)$'s, and any compact open subset of $Spec(A)$ equals a finite union of the $D(b)$'s. Hence, sets of the form $Z(a)\cup(\bigcup_{b\in{B}}D(b))$ generate all sets that are closed in terms of $Spec(A)$'s patch topology. Moreover, for any elements $a_1,a_2\in{A}$ and finite subsets $B_1,B_2\subseteq{A}$, the union of $Z(a_1)\cup(\bigcup_{b\in{B_1}}D(b))$ and $Z(a_2)\cup(\bigcup_{b\in{B_2}}D(b))$ is $Z(a_1a_2)\cup(\bigcup_{b\in{B_1\cup{B_2}}}D(b))$. Therefore, sets of the form $Z(a)\cup(\bigcup_{b\in{B}}D(b))$ (where $B$ is finite) indeed form a closed basis for the patch topology on $Spec(A)$.
+
+By \autoref{SpecImPat} (applied to the spectral map $\Phi$, which is spectral by \autoref{lem:SpringEmbedding_isSpectralMap}), $\Phi(X)$ is closed in terms of the patch topology on $Spec(A)$. Because we have assumed that $\Phi(X)\neq{Spec(A)}$, there exists an $a\in{A}$ and a finite $B\subseteq{A}$ such that $\Phi(X)\subseteq{Z}(a)\cup(\bigcup_{b\in{B}}D(b))\subsetneq{Spec(A)}$. We show that $\bigcap_{b\in{B}}z(b)\subseteq{z(a)}$. Recall that in the proof of \autoref{SpringConditions} we have shown that $d(a)=\Phi^{-1}(D(a))$ for any $a\in{A}$. Hence, for any $a\in{A}$, we have $z(a)=X\backslash{d(a)}=\Phi^{-1}(Spec(A)\backslash{D(a)})=\Phi^{-1}(Z(a))$. Now suppose $x\in\bigcap_{b\in{B}}z(b)$. Then $\Phi(x)\in\bigcap_{b\in{B}}Z(b)$ and so $\Phi(x)\notin\bigcup_{b\in{B}}D(b)$. Since $\Phi(X)\subseteq{Z}(a)\cup(\bigcup_{b\in{B}}D(b))$, $\Phi(x)\in{Z(a)}$ and so $x\in{z(a)}$. Because $x$ has been chosen arbitrarily, we have $\bigcap_{b\in{B}}z(b)\subseteq{z(a)}$.
+
+Since we have assumed that the second condition holds, $a$ belongs to the radical of the ideal of $A$ generated by $B$. In other words, for any prime ideal $I$ of ${A}$ such that $B\subseteq{I}$, $a$ belongs to $I$. However, this implies ${Z}(a)\cup(\bigcup_{b\in{B}}D(b))=Spec(A)$. More specifically, given any $I\in{Spec(A)}$, we must have either $a\in{I}$ or $a\notin{I}$. If $a\in{I}$ then $I\in{Z(a)}$. If $a\notin{I}$, then $B\nsubseteq{I}$, so there exists some $b\in{B}$ such that $b\notin{I}$. Then $I\in{D(b)}$ and so $I\in\bigcup_{b\in{B}}D(b)$. Since we have assumed that ${Z}(a)\cup(\bigcup_{b\in{B}}D(b))\neq{Spec(A)}$, we obtain the desired contradiction. Therefore, $\Phi(X)=Spec(A)$ and the spring $(X,\{A_x\},A)$ is affine.
+\end{proof}
+
+% External-label stubs for hyperref. These labels are *imported* from the
+% SectionOne and SectionTwo blueprints via the profile system; the dummy
+% declarations below exist only so that \autoref{} can resolve during local
+% pdflatex compilation. The formalization pipeline ignores this appendix and
+% resolves the labels through the profile.
+\appendix
+\section*{External label stubs (profile-imported from SectionOne / SectionTwo)}\label{sec:external-stubs}
+\phantomsection\label{PatchTop}\textit{See SectionOne, \texttt{patchTopology}.}\\
+\phantomsection\label{PatTopComp}\textit{See SectionOne, \texttt{patch\_topology\_compact}.}\\
+\phantomsection\label{SpecImPat}\textit{See SectionTwo, \texttt{SpecImPat}.}\\
+\phantomsection\label{def:SpectralMap}\textit{See SectionTwo, \texttt{def:SpectralMap} (IsSpectralMap).}
+
+\end{document}

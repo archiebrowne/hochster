@@ -1,0 +1,360 @@
+% Indexed Springs and Extensions (Section 4 of main.tex).
+% Enhanced for Logos formalization pipeline.
+% Source: hochster-chunked/SectionFour.tex (fourth section of main.tex).
+%
+% Profile import: this blueprint follows SectionOne (compactness of the patch
+% topology, blueprint id cd120389-8514-4e9f-97ae-5c713b4d4f6d), SectionTwo
+% (results on spectral spaces, blueprint id 5b6a6341-7563-4bac-96b4-80c5be704fd1)
+% and SectionThree (springs and affine conditions, blueprint id
+% 4bdfc693-2c18-4fcd-8c24-dad7dc805fdd). The following labels are IMPORTED via
+% the profile system and treated as black-box external citations in this file:
+%   PatchTop                       -> SectionOne def patchTopology
+%   PatTopComp                     -> SectionOne theorem patch_topology_compact
+%   SpecImPat                      -> SectionTwo lemma SpecImPat
+%   MemPatCl                       -> SectionTwo lemma MemPatCl
+%   def:Spring                     -> SectionThree definition def:Spring (geometric form (X, A, f))
+%   def:SpringTriple               -> SectionThree definition def:SpringTriple (triple form (X, {A_x}, A))
+%   def:SpringEval                 -> SectionThree definition def:SpringEval (evaluation a(x))
+%   def:dOfA                       -> SectionThree definition def:dOfA (the set d(a))
+%   def:zOfA                       -> SectionThree definition def:zOfA (the set z(c))
+%   def:Phi                        -> SectionThree definition def:Phi (canonical map of a triple)
+%   def:AffineSpring               -> SectionThree definition def:AffineSpring
+%   SpringConditions               -> SectionThree theorem SpringConditions
+%   AffineCondition                -> SectionThree theorem AffineCondition
+%   lem:SpringEmbedding_isSpectralMap -> SectionThree lemma lem:SpringEmbedding_isSpectralMap
+% No \label{} for these names is declared in this file; \autoref{} citations are
+% resolved by the profile system at extraction time, not by pdflatex. To make
+% pdflatex happy during local compilation, dummy \label{}s are placed inside a
+% suppressed appendix at the end of this file.
+
+\documentclass{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,top=3.5cm,bottom=3.5cm,left=3.2cm,right=3.2cm,marginparwidth=1.75cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{amsmath,amsfonts,bm,amsthm,amssymb}
+\usepackage{booktabs}
+% DEVIATION: missing_package | preamble | tikz.sty not used anywhere in this file.
+% \usepackage{tikz} commented out to keep the build self-contained on hosts
+% without the tikz package. Matches the SectionOne / SectionTwo / SectionThree
+% enhancement convention.
+% \usepackage{tikz}
+\usepackage{parskip}
+\usepackage{indentfirst}
+\usepackage{hyperref}
+\providecommand{\uses}[1]{}
+
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{examples}[theorem]{Examples}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remarks}[theorem]{Remarks}
+
+\title{Indexed Springs and Extensions}
+
+\begin{document}
+
+\maketitle
+
+% LIB-FRAMEWORK: indexed-spring / valuation framework; resolved by Mathlib's
+% multiplicative-valuation API: Mathlib.RingTheory.Valuation.Basic.Valuation
+% (the type `Valuation R Γ₀` of multiplicative valuations from a ring R to a
+% LinearOrderedCommMonoidWithZero Γ₀), specialised to a field with target
+% Γ₀ := NNRat. The source's integer-valued additive valuations are represented
+% as dyadic multiplicative valuations: every nonzero value is a power of 1/2.
+% The spring framework and patch topology are imported from SectionOne /
+% SectionTwo / SectionThree.
+%
+% DEVIATION: other | indexed-spring redesign (additive -> multiplicative
+% valuations) | The source defines an "additive valuation" as a function
+% v : F -> Z u {∞} satisfying v(0) = ∞, v(ab) = v(a) + v(b),
+% v(a+b) >= min(v(a), v(b)), and the third axiom of an index gives a uniform
+% upper bound v_p(a(y)) <= N for nonzero values. To match Mathlib's
+% `Valuation R NNRat` (which is multiplicative and avoids infinities), we
+% rewrite every valuation occurrence in this section in MULTIPLICATIVE form via
+% the standard order-reversing exchange v_mult(a) := (1/2)^{v_add(a)} (with the
+% convention (1/2)^∞ = 0). Since the source valuations are Z-valued, we also
+% record the dyadic-image side condition: every nonzero value of v_mult is a
+% power (1/2)^n for some n ∈ Z.
+%
+% Translation dictionary (applied verbatim throughout this section):
+%
+%   ADDITIVE (source)                       MULTIPLICATIVE (enhanced)
+%   ---------------------------------       ---------------------------------------
+%   v(a) = ∞   ⇔  a = 0                     v(a) = 0   ⇔  a = 0
+%   v(ab) = v(a) + v(b)                     v(ab) = v(a) · v(b)
+%   v(a+b) ≥ min(v(a), v(b))                v(a+b) ≤ max(v(a), v(b))
+%   v(a) ≥ 0                                v(a) ≤ 1
+%   v(a) = 0                                v(a) = 1
+%   v(a) > 0                                v(a) < 1
+%   v(a) ≤ N    (uniform upper bound)       v(a) ≥ (1/2)^N for some N ∈ N_{>0}
+%                                           (uniform LOWER bound bounded away
+%                                           from 0, with the SAME integer N)
+%   v(a) ≤ v(b)                             v(a) ≥ v(b)
+%   v(a) < v(b)                             v(a) > v(b)
+%   v(a^k) = k · v(a)                       v(a^k) = v(a)^k
+%
+% In Lean we model an index by `{v_p // ∀ p ∈ σ(X), v_p : Valuation (A_y p)
+% NNRat}` plus the dyadic-image side condition. The third axiom (uniform lower
+% bound) becomes: for any a ∈ A, there exists N ∈ N_{>0} such that for all
+% p = (y,x) ∈ σ(X) with a(y) ≠ 0, v_p(a) ≥ (1/2)^N. This retains the exact
+% integer-boundedness of the source and is the form SectionFive's N+1 power
+% argument needs. Approved by user.
+%
+% DEVIATION: other | notation a#b replaced with a/b (pointwise division in
+% Π_x A_x^*) | The source introduces a bespoke binary operation a#b ∈ Π_x A_x^*
+% defined piecewise as a(x)/b(x) on d(b) and 0 on z(b). In Lean's `Field`
+% (and `DivisionRing`) hierarchy, the convention `x / 0 = 0` makes the
+% coordinatewise quotient `fun x => a(x) / b(x) : Π x, A_x^*` agree exactly
+% with the source's piecewise definition, because each A_x^* is a field
+% (being the field of fractions of the integral domain A_x) and so b(x) = 0
+% (i.e. x ∈ z(b)) forces a(x)/b(x) = 0 by the `div_zero` convention. The
+% hypothesis z(b) ⊆ z(a) is NOT used in the definition of a/b; it appears only
+% downstream, to ensure a = (a/b) · b in Π_x A_x^* (which needs a(x) = 0
+% wherever b(x) = 0, exactly z(b) ⊆ z(a)). Therefore the standalone definition
+% `a#b` is unnecessary in Lean and is removed; we use `a/b` (interpreted as
+% pointwise division in the product field Π_x A_x^*) throughout. The statement
+% of \autoref{InduceExt} becomes "{a/b} induces a v-extension of A iff …",
+% mathematically identical to the source. Approved by user.
+%
+% DEVIATION: step_skipped | source lines 36-43 of SectionFour.tex | The first
+% four paragraphs of the source file (ending with the unmatched
+% `\end{proof}` on line 43) are the second half of the proof of
+% \autoref{AffineCondition} (Theorem 9 of main.tex), which has already been
+% formalised in the SectionThree blueprint. These paragraphs are a chunking
+% artefact, not Section-4 content. They are dropped here, recorded in
+% pruned_content. Approved by user.
+%
+% DEVIATION: step_inserted | source line 45 (free-prose definition of
+% "B extends A") | Promoted to \begin{definition}\label{def:Extension}.
+% Required so the formalization pipeline extracts the predicate
+% "B extends A" as a numbered item. Approved by user.
+%
+% DEVIATION: step_inserted | source line 47 (free-prose definition of A[B]) |
+% Promoted to \begin{definition}\label{def:AdjoinSubring}. The subset B is kept
+% in full generality (an arbitrary B ⊆ Π_x A_x^*), not restricted to a
+% single-element set: SectionFive line 40 explicitly invokes the multi-element
+% form S := {a/b | (a,b) ∈ G(A,v)} and reduces "c ∈ A[S]" to "c ∈ A[B] for some
+% finite B ⊆ S". In Lean: `A[B] := Subring.closure (A ∪ B) ⊆ Π x, A_x^*`.
+% Approved by user.
+%
+% DEVIATION: step_inserted | source line 47 (free-prose definition of
+% "B induces the extension") | Promoted to
+% \begin{definition}\label{def:Induces}, packaging both the existence of the
+% triple-form spring (X, {c(x) | c ∈ A[B]}, A[B]) and the equivalent
+% characterisation "iff d(c) is compact open for all c ∈ A[B]". Approved by
+% user.
+%
+% DEVIATION: step_inserted | source line 49 (free-prose definition of σ(X)) |
+% Promoted to \begin{definition}\label{def:SigmaSpec}. Approved by user.
+%
+% DEVIATION: step_inserted | source line 51 (free-prose definition of additive
+% valuation) | Promoted to \begin{definition}\label{def:MultiplicativeValuation}
+% in MULTIPLICATIVE form (see the indexed-spring redesign deviation above). The
+% three valuation axioms match Mathlib's `Valuation R NNRat` verbatim, with the
+% ultrametric rewritten from min to max; the definition also records the
+% dyadic-image side condition corresponding to the source's Z-valuedness.
+% Approved by user.
+%
+% DEVIATION: step_inserted | source line 58 (free-prose definition of "index on
+% a spring") | Promoted to \begin{definition}\label{def:Index}. The three
+% axioms are stated in MULTIPLICATIVE dyadic form per the redesign. The source's
+% axiom 3 becomes the existence of N ∈ N_{>0} with v_p(a) ≥ (1/2)^N uniformly.
+% Approved by user.
+%
+% DEVIATION: step_inserted | source line 67 (free-prose definition of "indexed
+% spring") | Promoted to \begin{definition}\label{def:IndexedSpring}. Approved
+% by user.
+%
+% DEVIATION: step_inserted | source line 67 (free-prose definition of
+% "v-extension") | Promoted to \begin{definition}\label{def:VExtension}.
+% Approved by user.
+%
+% DEVIATION: other | label policy | The label \label{InduceExt} is preserved
+% verbatim because SectionFive line 49 and SectionFive line 38 cite it by this
+% name. Newly-promoted definitions use the descriptive def:xxx convention.
+% Matches the SectionTwo / SectionThree label-preservation policy. Approved by
+% user.
+%
+% LIB-PIN: multiplicative valuation on a field with target NNRat ->
+% Mathlib.RingTheory.Valuation.Basic.Valuation (target Γ₀ is a
+% LinearOrderedCommMonoidWithZero in full Mathlib generality; here Γ₀ := NNRat).
+% LIB-GAP: dyadic-image side condition for a Valuation F NNRat
+% (leaf; build as the predicate ∀ u ≠ 0, ∃ n : Z, v u = (1/2)^n). This records
+% that the original source valuations are Z-valued rather than arbitrary
+% NNRat-valued valuations.
+% LIB-PIN: subring generated by a subset of a ring -> Mathlib.Algebra.Ring.Subring.Basic.Subring.closure
+% LIB-PIN: product ring on Π_x R_x -> Mathlib.Algebra.Ring.Pi.Pi.commRing
+%   (used for the ambient product Π_x A_x^*; imported via SectionThree)
+% LIB-PIN: field of fractions of an integral domain -> Mathlib.RingTheory.Localization.FractionRing.FractionRing
+% LIB-PIN: division in a DivisionRing/Field satisfies x/0 = 0 -> Mathlib.Algebra.Field.Basic.div_zero
+% LIB-PIN: specialisation relation y ⤳ x -> Mathlib.Topology.Defs.Basic.Specializes (equivalently x ∈ closure {y})
+% LIB-PIN: indexed product preserves DivisionRing pointwise on a Pi-type of fields
+%   -> Mathlib.Algebra.Field.Pi (Pi.commRing applied to fields; coordinatewise
+%   inverses give a CommGroupWithZero structure on Π_x A_x^* whenever each
+%   A_x^* is a field). Universal primitives (Set, Finset, indexed product,
+%   ring homomorphism, polynomial expressions Σ a_i X^i) are unannotated.
+
+\begin{definition}
+\label{def:Extension}
+\uses{def:Spring, def:SpringTriple}
+Let $(X,\{A_x\},A)$ and $(X,\{B_x\},B)$ be springs that have the same underlying spectral space $X$. For any integral domain $R$, we write the field of fractions of $R$ as $R^*$. If for any $x\in{X}$, $A_x\subseteq{B_x}\subseteq{A_{x}^*}$, then we say \underline{$\mathbf{B}$ extends $\mathbf{A}$}, or that \underline{$\mathbf{B}$ is an extension of $\mathbf{A}$}.
+\end{definition}
+
+\begin{definition}
+\label{def:AdjoinSubring}
+\uses{def:Spring, def:SpringTriple}
+Let $(X,\{A_x\},A)$ be a spring and let $B$ be a subset of $\Pi_{x\in{X}}A_x^*$. We let $A[B]$ denote the subring of $\Pi_{x\in{X}}A_x^{*}$ generated by $A\cup{B}$. Then $\{c(x)\mid c\in{A}[B]\}$ is an integral domain for any $x\in{X}$, being the subring of the field $A_x^*$ generated by $A_x\cup\{c(x)\mid c\in B\}$. In Lean, $A[B]$ is $\operatorname{Subring.closure}(A\cup B)$ inside the product ring $\Pi_{x\in{X}}A_x^*$.
+\end{definition}
+
+\begin{definition}
+\label{def:Induces}
+\uses{def:Spring, def:SpringTriple, def:dOfA, def:AdjoinSubring, def:Extension}
+Let $(X,\{A_x\},A)$ be a spring and $B\subseteq\Pi_{x\in{X}}A_x^*$. If the triple $(X,\{\{c(x)\mid c\in{A[B]}\}\mid x\in{X}\},A[B])$ is a spring (in the sense of \autoref{def:SpringTriple}), then we say that \underline{$B$ induces the extension $(X,\{\{c(x)\mid c\in{A[B]}\}\mid x\in{X}\},A[B])$}. Equivalently, $B$ induces such an extension if and only if for every $c\in{A[B]}$ the set $d(c)$ is compact and open in the original topology on $X$: the first condition of \autoref{SpringConditions} holds by construction of $A[B]$ as a subring of $\Pi_{x\in{X}}A_x^*$ (so $\{c(x)\mid c\in A[B]\}$ is automatically a subring of $A_x^*$ containing $A_x$, and in fact equals $A_x[\{c(x)\mid c\in B\}]$ which is an integral domain); the third (basis property) follows from $d(a)\in\{d(c)\mid c\in A[B]\}$ for every $a\in A$.
+\end{definition}
+
+\begin{definition}
+\label{def:SigmaSpec}
+\uses{}
+Let $X$ be a spectral space. Define
+$$\sigma(X):=\{(y,x)\in X\times X\mid x\in\overline{\{y\}}\},$$
+where $\overline{\{y\}}$ denotes the closure of $\{y\}$ in the original topology on $X$. Equivalently, $(y,x)\in\sigma(X)$ if and only if $y$ specialises to $x$ in the original topology on $X$.
+\end{definition}
+
+\begin{definition}
+\label{def:MultiplicativeValuation}
+\uses{}
+Let $F$ be a field. A \underline{multiplicative dyadic valuation} from $F$ to $\mathbb{Q}_{\geq 0}$ is a function $v:F\rightarrow\mathbb{Q}_{\geq 0}$ such that for any $a,b\in F$,
+\begin{enumerate}
+\item $v(a)=0\Leftrightarrow a=0$, and
+\item $v(ab)=v(a)\cdot v(b)$, and
+\item $v(a+b)\leq\max(v(a),v(b))$, and
+\item for every nonzero $u\in F$, there exists an integer $n\in\mathbb{Z}$ such that $v(u)=(1/2)^n$.
+\end{enumerate}
+The first three axioms are exactly Mathlib's \texttt{Valuation $F$ NNRat} (i.e.\ a monoid-with-zero homomorphism $F\to\mathbb{Q}_{\geq 0}$ satisfying the ultrametric inequality). The fourth axiom is the dyadic-image side condition recording that the source valuation was integer-valued. It is not part of Mathlib's general \texttt{Valuation} structure; in Lean it should be a separate predicate attached to the valuation used in an index.
+
+Source-additive valuations $v_{\mathrm{add}}:F\rightarrow\mathbb{Z}\cup\{\infty\}$ correspond bijectively to these multiplicative dyadic valuations via the order-reversing exchange
+$$v_{\mathrm{mult}}(a):=(1/2)^{v_{\mathrm{add}}(a)},$$
+with the convention $(1/2)^{\infty}=0$. Under this exchange, the source-side condition ``$v_{\mathrm{add}}(a)\geq 0$'' becomes ``$v_{\mathrm{mult}}(a)\leq 1$'', ``$v_{\mathrm{add}}(a)=0$'' becomes ``$v_{\mathrm{mult}}(a)=1$'', and ``$v_{\mathrm{add}}(a)\leq N$ uniformly'' becomes ``$v_{\mathrm{mult}}(a)\geq(1/2)^N$ uniformly''.
+\end{definition}
+
+\begin{definition}
+\label{def:Index}
+\uses{def:Spring, def:SpringTriple, def:SpringEval, def:dOfA, def:SigmaSpec, def:MultiplicativeValuation}
+An \underline{index} on a spring $(X,\{A_x\},A)$ is a collection $\{v_p\mid p\in\sigma(X)\}$ such that:
+\begin{enumerate}
+\item for any $p=(y,x)\in\sigma(X)$, $v_p$ is a multiplicative dyadic valuation from $A_y^*$ to $\mathbb{Q}_{\geq 0}$ (in the sense of \autoref{def:MultiplicativeValuation});
+\item for any $p=(y,x)\in\sigma(X)$ and any $a\in{A}$ with $a(y)\neq 0$, we have $v_p(a(y))\leq 1$, with equality if and only if $x\in{d(a)}$;
+\item for any $a\in{A}$, there exists some $N\in\mathbb{N}_{>0}$ such that for any $p=(y,x)\in\sigma(X)$ with $a(y)\neq 0$, $v_p(a(y))\geq(1/2)^N$.
+\end{enumerate}
+Once $p=(y,x)\in\sigma(X)$ is specified, the domain of $v_p$ is $A_y^*$, not $A_x^*$ for $x\neq y$; from now on we abbreviate $v_p(a(y))$ as $v_p(a)$.
+\end{definition}
+
+\begin{definition}
+\label{def:IndexedSpring}
+\uses{def:Spring, def:SpringTriple, def:Index}
+A spring $\mathbf{A}$ together with an index $v$ on it is called an \underline{indexed spring}, denoted $\mathbf{A},v$.
+\end{definition}
+
+\begin{definition}
+\label{def:VExtension}
+\uses{def:Spring, def:SpringTriple, def:Extension, def:Index, def:IndexedSpring}
+Suppose $\mathbf{A}$ and $\mathbf{B}$ are springs such that $\mathbf{B}$ extends $\mathbf{A}$ (in the sense of \autoref{def:Extension}), and $v$ is an index on $\mathbf{A}$. If $v$ is also an index on $\mathbf{B}$ (the same family $\{v_p\mid p\in\sigma(X)\}$, now viewed as valuations of the extended pointwise field-of-fractions structure), then $\mathbf{B}$ is called a \underline{$v$-extension} of $\mathbf{A}$.
+\end{definition}
+
+\begin{theorem}
+\label{InduceExt}
+\uses{def:Spring, def:SpringTriple, def:SpringEval, def:dOfA, def:zOfA, def:SigmaSpec, def:Index, def:IndexedSpring, def:VExtension, def:Induces}
+Let $(X,\{A_x\},A),v$ be an indexed spring (in the sense of \autoref{def:IndexedSpring}). Let $a$ and $b$ be elements of $A$ such that $z(b)\subseteq{z}(a)$, and let $a/b\in\Pi_{x\in{X}}A_x^*$ denote the pointwise quotient (with the convention $a(x)/0=0$ on $z(b)$, exploiting that each $A_x^*$ is a field). Then $\{a/b\}$ induces a $v$-extension of $\mathbf{A}$ (in the sense of \autoref{def:Induces} and \autoref{def:VExtension}) if and only if for any $p=(y,x)\in\sigma(X)$ with $a(y)\neq 0$, the following hold:
+\begin{enumerate}
+\item $v_p(b)\geq v_p(a)$;
+\item if $v_p(b)=v_p(a)$, then $b(x)\neq 0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\uses{def:Spring, def:SpringTriple, def:SpringEval, def:dOfA, def:zOfA, def:SigmaSpec, def:Index, def:IndexedSpring, def:VExtension, def:Induces, def:AdjoinSubring, PatchTop, PatTopComp, MemPatCl, lem:SpringEmbedding_isSpectralMap}
+Suppose $\{a/b\}$ induces a $v$-extension of $\mathbf{A}$. Let $p=(y,x)\in\sigma(X)$ be such that $a(y)\neq 0$. Then $v_p(a/b)\leq 1$ by the second axiom of indices on springs (\autoref{def:Index}) applied to the extended index. Hence
+$$v_p(a)=v_p((a/b)\cdot b)=v_p(a/b)\cdot v_p(b)\leq v_p(b),$$
+where the first equality holds because $z(b)\subseteq z(a)$ ensures that $a=(a/b)\cdot b$ in $\Pi_{x\in{X}}A_x^*$. Now suppose $v_p(a)=v_p(b)$. For a contradiction assume that $b(x)=0$. Then $(a/b)(x)=0$ (the pointwise quotient is $0$ on $z(b)$) and so $v_p(a/b)<1$ by the second axiom of indices on springs. However, then we have $v_p(a)=v_p(a/b)\cdot v_p(b)<v_p(b)$, which contradicts the assumption that $v_p(a)=v_p(b)$. Therefore, $b(x)$ must not equal zero.
+
+Now suppose the two conditions stated in the theorem hold. We prove that $\{a/b\}$ induces a $v$-extension of $\mathbf{A}$. We first show that $(X,\{\{c(x)\mid c\in{C}\}\mid x\in{X}\},C)$ is a spring (in the sense of \autoref{def:SpringTriple}), where $C:=A[\{a/b\}]$ is the subring of $\Pi_{x\in{X}}A_x^*$ generated by $A\cup\{a/b\}$ (\autoref{def:AdjoinSubring}). Any element of $C$ can be written as $p(a/b)$, where $p$ is a univariate polynomial with coefficients in $A$. Hence, it suffices to show that for any $r\in\Pi_{x\in{X}}A_x^*$ such that $r=\sum_{i=0}^{n}a_i(a/b)^{i}$ for some $a_0,\ldots,a_n\in{A}$, $d(r)$ is open and compact in the original topology on $X$.
+
+Define $c:=b^n\cdot r$. Then $c=\sum_{i=0}^{n}a_i a^i b^{n-i}$ and $c\in{A}$. We show that $d(r)=(d(a_0)\cap{z(a)})\cup(d(c)\cap{d(a)})$. Let $x\in{X}$. Then either $x\in{z(a)}$ or $x\in{d(a)}$. If $x\in{z(a)}$, then $(a/b)(x)=0$ (either $x\in z(b)$, in which case $(a/b)(x)=0$ by the pointwise zero convention; or $x\in d(b)$, in which case $(a/b)(x)=a(x)/b(x)=0/b(x)=0$ since $x\in z(a)$ gives $a(x)=0$). Hence $r(x)=a_0(x)$, so $x\in{d(r)}$ if and only if $x\in{d(a_0)}$, which is true if and only if $x\in{d(a_0)\cap{z(a)}}$. On the other hand, assume that $x\in{d(a)}$. Then $x\in{d(b)}$ (since $z(b)\subseteq z(a)$, equivalently $d(a)\subseteq d(b)$) and so $b^n(x)\neq 0$. Since $c(x)=b^n(x)\cdot r(x)$, $x\in{d(r)}$ if and only if $x\in{d(c)}$, which is true if and only if $x\in{d(c)\cap{d(a)}}$. In both of the cases $x\in{z(a)}$ and $x\in{d(a)}$, we have shown that $x\in{d(r)}$ if and only if $x\in(d(a_0)\cap{z(a)})\cup(d(c)\cap{d(a)})$. Hence, $d(r)$ is the same as $(d(a_0)\cap{z(a)})\cup(d(c)\cap{d(a)})$.
+
+Since each of the sets $d(a_0)$, $z(a)$, $d(c)$ and $d(a)$ is closed with respect to $X$'s patch topology, $d(r)$ is a patch in $X$. Hence by \autoref{PatTopComp}, $d(r)$ is compact in terms of the patch topology on $X$. This implies that $d(r)$ is compact in $X$'s original topology, since for any open cover $O$ of $d(r)$, each element of $O$ is also open in the patch topology on $X$.
+
+We still need to prove that $d(r)$ is open in $X$'s original topology. We do this by showing that $z(r)$ is closed. The following hold:
+\begin{equation}
+\label{FirEq}
+z(r)=(z(a_0)\cap{z(b)})\cup(z(c)\cap{d(b)});
+\end{equation}
+\begin{equation}
+\label{SecEq}
+z(r)=(z(a_0)\cap{z(a)})\cup(z(c)\cap{d(a)}).
+\end{equation}
+The first equality is justified by considering the cases $x\in{z(b)}$ and $x\in{d(b)}$ for an arbitrary $x\in{X}$, while the second equality follows by considering the cases $x\in{z(a)}$ and $x\in{d(a)}$. Since the proofs are similar to the argument we used above, the details are omitted here.
+
+In order to show that $z(r)$ is closed in terms of the original topology on $X$, we need to prove that $\overline{z(r)}\subseteq{z(r)}$, where $\overline{z(r)}$ denotes the closure of $z(r)$. The equalities (\autoref{FirEq}) and (\autoref{SecEq}) imply that $z(r)$ is a patch in $X$. Hence, by \autoref{MemPatCl}, it is enough to show that for any $x,y\in{X}$ such that $y\in{z(r)}$ and $x\in\overline{\{y\}}$, $x$ belongs to ${z(r)}$. Now let $x,y\in{X}$ be such elements. If $y\in{z(a_0)\cap{z(a)}}$, then $x\in{z(a_0)\cap{z(a)}}\subseteq{z(r)}$, since $z(a_0)\cap{z(a)}$ is closed in $X$. Hence by (\autoref{SecEq}), we may assume that $y\in{z(c)\cap{d(a)}}$. Moreover, if $x\in{d(b)}$, then $x\in\overline{\{y\}}\cap{d(b)}\subseteq{z(c)\cap{d(b)}}\subseteq{z(r)}$, since $z(c)$ is closed in $X$. Hence we may assume that $x\in{z(b)}$.
+
+Define $p$ as the pair $(y,x)$. Then $p\in\sigma(X)$ (\autoref{def:SigmaSpec}). Since $x\in{z(b)}$ and $z(b)\subseteq z(a)$, we have $x\in{z(a)}$. Hence, by the two conditions stated in the theorem and the assumption $y\in{z(c)\cap{d(a)}}$ (so in particular $a(y)\neq 0$), we have $v_p(b)>v_p(a)$ (the strict version: $v_p(b)\geq v_p(a)$ by condition 1, and equality would force $b(x)\neq 0$ by condition 2, contradicting $x\in z(b)$). As a result, for any $i\in\{1,\ldots,n\}$ such that $(a_i a^i b^{n-i})(y)\neq 0$,
+$$v_p(a_i a^i b^{n-i})=v_p(a_i)\cdot v_p(a)^i\cdot v_p(b)^{n-i}\leq v_p(a)^i\cdot v_p(b)^{n-i}<v_p(b)^n,$$
+where the first inequality holds because $v_p(a_i)\leq 1$ (second axiom of indices on springs, since $a_i(y)\neq 0$) and the strict final inequality holds because $v_p(a)<v_p(b)$ and $i\geq 1$ (so at least one factor of $v_p(b)$ has been replaced by the strictly smaller $v_p(a)$, while the remaining factors are $\leq v_p(b)$; note we also use $v_p(b)>0$, which holds because $b(y)\neq 0$ — and $b(y)\neq 0$ holds because $y\in d(a)\subseteq d(b)$).
+Thus, $v_p(\sum_{i=1}^n a_i a^i b^{n-i})<v_p(b)^n$ by the ultrametric (axiom 3) of the multiplicative valuation $v_p$. Since $y\in{z(r)}$, we have $c(y)=0$ and so $-a_0(y)b^n(y)=\sum_{i=1}^n a_i(y) a^i(y) b^{n-i}(y)$. Hence
+$$v_p\left(\sum_{i=1}^n a_i a^i b^{n-i}\right)=v_p(-a_0 b^n)=v_p(a_0 b^n)=v_p(a_0)\cdot v_p(b)^n,$$
+which combined with $v_p(\sum_{i=1}^n a_i a^i b^{n-i})<v_p(b)^n$ yields $v_p(a_0)<1$. Now we must have $x\in{z(a_0)}$, which can be shown by considering the cases $y\in{z(a_0)}$ and $y\notin{z(a_0)}$. If $y\in{z(a_0)}$, then $x\in{z(a_0)}$ since $x\in\overline{\{y\}}$ and $z(a_0)$ is closed in $X$; if $y\notin{z(a_0)}$, then $v_p(a_0)<1$ together with the second axiom of indices on springs (which gives $v_p(a_0)\leq 1$ with equality iff $x\in d(a_0)$) forces $x\in z(a_0)$. Therefore, $x\in{z(a_0)\cap{z(b)}}\subseteq{z(r)}$ by (\autoref{FirEq}).
+
+We still have to show that $v$ is an index on the spring $(X,\{\{c(x)\mid c\in{C}\}\mid x\in{X}\},C)$. For any $x\in{X}$, $A_x\subseteq\{c(x)\mid c\in{C}\}\subseteq{A_x^*}$ and so $\{c(x)\mid c\in{C}\}^*=A_x^*$. Since the field of fractions has not changed, the first axiom of an index on $C$ is inherited from the first axiom of the index on $(X,\{A_x\},A)$: for any $p=(y,x)\in\sigma(X)$, $v_p$ is still the same multiplicative dyadic valuation from $A_y^*$ to $\mathbb{Q}_{\geq 0}$ (including the dyadic-image side condition). Now let $r$ be an arbitrary element of $C$. Then $r=\sum_{i=0}^{n}a_i(a/b)^{i}$ for some $a_0,\ldots,a_n\in{A}$. Let $p=(y,x)\in\sigma(X)$ be such that $y\in{d(r)}$. We first show that $v_p(r)\leq 1$. By our previous argument, $d(r)=(d(a_0)\cap{z(a)})\cup(d(c)\cap{d(a)})$, where $c:=b^n r$. If $y\in{d(a_0)\cap{z(a)}}$, then $v_p(r)=v_p(a_0)\leq 1$ by the second axiom of indices on springs. Hence, we may assume that $y\in{d(c)\cap{d(a)}}$.
+
+To prove that $v_p(r)\leq 1$, it suffices to show that for any $i\in\{0,\ldots,n\}$, $v_p(a_i(a/b)^i)\leq 1$. We do this by considering the cases $a_i(y)=0$ and $a_i(y)\neq 0$. If $a_i(y)=0$, then $v_p(a_i(a/b)^i)=0\leq 1$ (the product $a_i(a/b)^i$ vanishes at $y$, so its valuation at $p$ is $0$). If $a_i(y)\neq 0$, then by the second axiom of indices on springs we have $v_p(a_i)\leq 1$. Hence,
+$$v_p(a_i(a/b)^i)=v_p(a_i)\cdot v_p(a)^i\cdot v_p(b)^{-i}\leq v_p(a_i)\leq 1,$$
+where the first inequality holds by our assumption that $y\in{d(c)\cap{d(a)}}$ (so $a(y)\neq 0$, $b(y)\neq 0$ since $z(b)\subseteq z(a)$, and the first condition of the theorem gives $v_p(b)\geq v_p(a)$, hence $v_p(a)\cdot v_p(b)^{-1}\leq 1$). Therefore, $v_p(r)\leq 1$.
+
+Next, we prove that $v_p(r)=1$ if and only if $r(x)\neq 0$. We do this by considering the cases $y\in{d(a_0)\cap{z(a)}}$ and $y\in{d(c)\cap{d(a)}}$. Suppose $y\in{d(a_0)\cap{z(a)}}$. Then $r(y)=a_0(y)$ and so $v_p(r)=v_p(a_0)$. Since $x\in\overline{\{y\}}$ and $z(a)$ is closed in $X$, $x$ belongs to ${z(a)}$ and so $r(x)=a_0(x)$. Moreover, $a_0(y)\neq 0$ because $y\in{d(r)}$. By the second axiom of indices on springs, $v_p(a_0)=1$ if and only if $a_0(x)\neq 0$, which implies that $v_p(r)=1$ if and only if $r(x)\neq 0$.
+
+Now suppose $y\in{d(c)\cap{d(a)}}$. Then $y\in{d(b)}$ (since $z(b)\subseteq z(a)$, so $d(a)\subseteq d(b)$) and so $b(y)\neq 0$. We consider the cases $v_p(a)=v_p(b)$ and $v_p(a)\neq v_p(b)$. Assume that $v_p(a)=v_p(b)$. Then by the second condition stated in the theorem, $b(x)\neq 0$; by the second axiom of indices on springs, $v_p(b)=1$. Since $v_p(c)=v_p(r)\cdot v_p(b)^n$, $v_p(r)=1$ if and only if $v_p(c)=1$. By the second axiom of indices on springs, $v_p(c)=1$ if and only if $c(x)\neq 0$, which is true if and only if $r(x)=c(x)/b^n(x)\neq 0$.
+
+Now assume that $v_p(a)\neq v_p(b)$. Then $v_p(a)<v_p(b)\leq 1$. By the second axiom of indices on springs, $a(x)=0$ (since $v_p(a)<1$ implies $x\notin d(a)$, hence $x\in z(a)$, hence $a(x)=0$), and so $r(x)=a_0(x)$. Suppose $v_p(r)=1$. We claim that $v_p(a_0)=1$. For a contradiction assume $v_p(a_0)\neq 1$. Then for any $i\in\{0,\ldots,n\}$, we have $v_p(a_i(a/b)^i)<1$. More specifically, $v_p(a_0)<1$ holds whether $a_0(y)=0$ or not (with $v_p(a_0)=0<1$ in the former case); for any $i\in\{1,\ldots,n\}$ such that $(a_i(a/b)^i)(y)\neq 0$, $v_p(a_i(a/b)^i)=v_p(a_i)\cdot v_p(a)^i\cdot v_p(b)^{-i}<v_p(a_i)\leq 1$ (strictly because $v_p(a)<v_p(b)$ and $i\geq 1$, hence $v_p(a)^i\cdot v_p(b)^{-i}<1$). Then by the ultrametric of multiplicative valuations, $v_p(r)<1$, which contradicts the assumption that $v_p(r)=1$. Hence $v_p(a_0)=1$, so $a_0(x)\neq 0$ by the second axiom of indices on springs. Since we have argued that $r(x)=a_0(x)$, $r(x)\neq 0$.
+
+Now suppose $r(x)\neq 0$. Then $a_0(x)\neq 0$. We claim that $a_0(y)\neq 0$. For a contradiction assume that $a_0(y)=0$. Consider the element $e:=a_0+b^n(r-a_0)$, which belongs to $A$ (because $b^n(r-a_0)=b^n r-b^n a_0=c-b^n a_0\in A$). Then $e(y)=a_0(y)+b^n(y)(r(y)-a_0(y))=b^n(y)r(y)\neq 0$. Also,
+\begin{align*}
+v_p(e)=v_p(b^n r)&=v_p(b)^n\cdot v_p(r)\leq v_p(r)\\
+&\leq \max(\{v_p(a_i(a/b)^i)\mid i=0,\ldots,n\})\\
+&=\max(\{v_p(a_i)\cdot v_p(a)^i\cdot v_p(b)^{-i}\mid i=0,\ldots,n\})<1,
+\end{align*}
+where the first inequality holds because $v_p(b)\leq 1$, the second by the ultrametric of multiplicative valuations applied to $r=\sum_i a_i(a/b)^i$, and the strict final inequality because each $v_p(a_i)\leq 1$, the case $i=0$ gives $v_p(a_0)\cdot 1=v_p(a_0)=0<1$ (under the contradiction-hypothesis $a_0(y)=0$), and for $i\geq 1$ the factor $v_p(a)^i\cdot v_p(b)^{-i}$ is strictly less than $1$ (since $v_p(a)<v_p(b)$). Moreover, since $r(x)=a_0(x)$, we have $e(x)=a_0(x)+b^n(x)(r(x)-a_0(x))=a_0(x)\neq 0$. These imply that $e$ is an element of $A$ that does not satisfy the second axiom of indices on springs: $e(y)\neq 0$ but $v_p(e)<1$ and $e(x)\neq 0$, contradiction with the ``equality iff $x\in d(e)$'' clause. Hence, the assumption that $a_0(y)=0$ is absurd. By the second axiom of an index on a spring, $v_p(a_0)=1$. Since $v_p(a)<v_p(b)$, $v_p(a_i(a/b)^i)=v_p(a_i)\cdot v_p(a)^i\cdot v_p(b)^{-i}<1$ for any $i\in\{1,\ldots,n\}$ (using $v_p(a_i)\leq 1$ and $v_p(a)^i\cdot v_p(b)^{-i}<1$). Hence $v_p(r-a_0)<1$. By the ultrametric of multiplicative valuations, $v_p(r)=v_p(a_0+(r-a_0))=\max(v_p(a_0),v_p(r-a_0))=v_p(a_0)=1$ (using strict inequality $v_p(r-a_0)<1=v_p(a_0)$, which forces the max to be attained at $v_p(a_0)$).
+
+Finally, we show the third axiom of an index on $C$: there exists $N\in\mathbb{N}_{>0}$ such that for any $q=(w,z)\in\sigma(X)$ with $r(w)\neq 0$, $v_q(r)\geq(1/2)^N$. Since $a_0\in{A}$, let $N_1\in\mathbb{N}_{>0}$ be such that for any $q=(w,z)\in\sigma(X)$ with $a_0(w)\neq 0$, $v_q(a_0)\geq(1/2)^{N_1}$. Let $N_2\in\mathbb{N}_{>0}$ be such that for any $q=(w,z)\in\sigma(X)$ with $c(w)\neq 0$, $v_q(c)\geq(1/2)^{N_2}$ (with $c=b^n r\in A$). Define $N:=\max(N_1,N_2)$; we prove that this is the desired integer bound by considering the cases $b(w)=0$ and $b(w)\neq 0$. Let $q=(w,z)\in\sigma(X)$ be such that $r(w)\neq 0$. If $b(w)=0$, then $(a/b)(w)=0$ (by the pointwise zero convention) and so $r(w)=a_0(w)$; the assumption $r(w)\neq 0$ thus gives $a_0(w)\neq 0$, so $v_q(r)=v_q(a_0)\geq(1/2)^{N_1}\geq(1/2)^N$. If $b(w)\neq 0$, then $c(w)=b^n(w)\cdot r(w)\neq 0$, so $v_q(r)=v_q(c)\cdot v_q(b)^{-n}\geq v_q(c)\geq(1/2)^{N_2}\geq(1/2)^N$ (using $v_q(b)^{-n}\geq 1$ because $v_q(b)\leq 1$ by axiom 2 applied to $b\in A$ with $b(w)\neq 0$). Therefore, $v$ is an index on the spring $(X,\{\{c(x)\mid c\in{C}\}\mid x\in{X}\},C)$, and $\{a/b\}$ induces a $v$-extension of $\mathbf{A}$.
+\end{proof}
+
+% External-label stubs for hyperref. These labels are *imported* from the
+% SectionOne, SectionTwo, and SectionThree blueprints via the profile system;
+% the dummy declarations below exist only so that \autoref{} can resolve during
+% local pdflatex compilation. The formalization pipeline ignores this appendix
+% and resolves the labels through the profile.
+\appendix
+\section*{External label stubs (profile-imported from SectionOne / SectionTwo / SectionThree)}\label{sec:external-stubs}
+\phantomsection\label{PatchTop}\textit{See SectionOne, \texttt{patchTopology}.}\\
+\phantomsection\label{PatTopComp}\textit{See SectionOne, \texttt{patch\_topology\_compact}.}\\
+\phantomsection\label{SpecImPat}\textit{See SectionTwo, \texttt{SpecImPat}.}\\
+\phantomsection\label{MemPatCl}\textit{See SectionTwo, \texttt{MemPatCl}.}\\
+\phantomsection\label{def:Spring}\textit{See SectionThree, \texttt{def:Spring}.}\\
+\phantomsection\label{def:SpringTriple}\textit{See SectionThree, \texttt{def:SpringTriple}.}\\
+\phantomsection\label{def:SpringEval}\textit{See SectionThree, \texttt{def:SpringEval}.}\\
+\phantomsection\label{def:dOfA}\textit{See SectionThree, \texttt{def:dOfA}.}\\
+\phantomsection\label{def:zOfA}\textit{See SectionThree, \texttt{def:zOfA}.}\\
+\phantomsection\label{def:Phi}\textit{See SectionThree, \texttt{def:Phi}.}\\
+\phantomsection\label{def:AffineSpring}\textit{See SectionThree, \texttt{def:AffineSpring}.}\\
+\phantomsection\label{SpringConditions}\textit{See SectionThree, \texttt{SpringConditions}.}\\
+\phantomsection\label{AffineCondition}\textit{See SectionThree, \texttt{AffineCondition}.}\\
+\phantomsection\label{lem:SpringEmbedding_isSpectralMap}\textit{See SectionThree, \texttt{lem:SpringEmbedding\_isSpectralMap}.}
+
+\end{document}

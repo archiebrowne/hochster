@@ -1,0 +1,144 @@
+% compactness of the patch topology (up to proposition 3)
+% Enhanced for Logos formalization pipeline.
+% Source: hochster-chunked/SectionOne.tex (first section of main.tex).
+
+\documentclass{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,top=3.5cm,bottom=3.5cm,left=3.2cm,right=3.2cm,marginparwidth=1.75cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{amsmath,amsfonts,bm,amsthm,amssymb}
+\usepackage{booktabs}
+% DEVIATION: missing_package | preamble | tikz.sty not installed on this build host
+% and not used anywhere in this file. The \usepackage{tikz} directive is preserved as
+% a comment so it can be restored if the wider paper relies on it.
+% \usepackage{tikz}
+\usepackage{parskip}
+\usepackage{indentfirst}
+\usepackage{hyperref}
+\providecommand{\uses}[1]{}
+
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{examples}[theorem]{Examples}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remarks}[theorem]{Remarks}
+
+\title{Compactness of the Patch Topology}
+
+\begin{document}
+
+\maketitle
+
+% LIB-FRAMEWORK: spectral spaces; resolved by Mathlib.Topology.Spectral.Basic.SpectralSpace
+% (bundles T0Space, CompactSpace, QuasiSober, QuasiSeparatedSpace, PrespectralSpace).
+% Universal primitives (set union/intersection, complement, Hausdorff, etc.) are unannotated.
+%
+% LIB-PIN: spectral space -> SpectralSpace
+% LIB-PIN: compact open sets form a basis (axiom 4 of spectral spaces) -> PrespectralSpace.isTopologicalBasis
+% LIB-PIN: T0 axiom (axiom 1 of spectral spaces) -> T0Space (axiom: T0Space.t0)
+% LIB-PIN: compact whole space (axiom 2 of spectral spaces) -> CompactSpace (axiom: CompactSpace.isCompact_univ)
+% LIB-PIN: sober (axiom 3 of spectral spaces) -> QuasiSober (and IsGenericPoint, IsIrreducible.genericPoint)
+% LIB-PIN: finite intersections of compact opens are compact (axiom 5 of spectral spaces) -> QuasiSeparatedSpace
+% LIB-PIN: generic point of an irreducible closed set -> IsGenericPoint, IsIrreducible.genericPoint
+% LIB-PIN: irreducibility of a subspace -> IsIrreducible
+% LIB-PIN: compactness via finite-intersection (closed-set) form -> isCompact_iff_finite_subfamily_closed
+% LIB-PIN: compactness via finite subcover -> isCompact_iff_finite_subcover
+
+% DEVIATION: step_inserted | preamble paragraph (source line 38) | The patch-topology
+% definition is given in source as free prose ("The patch topology on X is the smallest
+% topology..."). Promoted into a \begin{definition} block so the formalization pipeline
+% can extract it as an item. Content preserved verbatim; only the wrapping environment
+% and label are added. Approved by user.
+
+% DEVIATION: likely_typo | proofs of PatTopHaus and PatTopComp | The source writes the
+% empty set as the Greek letter \phi rather than \emptyset (7 occurrences). Rewritten
+% globally. Approved by user.
+
+% DEVIATION: other | label policy | Labels PatTopHaus, PatTopComp, FiniteInterSet, Ici,
+% InterInters are preserved verbatim (already descriptive, not numeric). Renaming them
+% would break cross-section references from SectionTwo/Three/Four of the parent paper
+% main.tex.
+
+% LIB-GAP: patch topology (leaf; build on TopologicalSpace.generateFrom and
+% PrespectralSpace.isTopologicalBasis). Mathlib has no PatchTopology / ConstructibleTopology
+% declaration as of this writing; the definition below is the formalization target.
+
+\begin{definition}
+\label{PatchTop}
+\uses{}
+Suppose $X$ is a spectral topological space. The \underline{patch topology} on $X$ is the smallest topology for which all compact open sets in the original topology on $X$, as well as their complements, are open. Equivalently, it is the smallest topology in which every compact open set or closed set in the original topology on $X$ is closed. A \underline{patch} in $X$ is a subset of $X$ that is closed with respect to the patch topology.
+\end{definition}
+
+% LIB-GAP: patch topology is Hausdorff (leaf; build on PatchTop and
+% PrespectralSpace.isTopologicalBasis).
+\begin{theorem}
+\label{PatTopHaus}
+\uses{PatchTop}
+A spectral space is Hausdorff in terms of the patch topology on it.
+\end{theorem}
+\begin{proof}
+\uses{PatchTop}
+Let $X$ be a spectral space and $x$ and $y$ be two different points in $X$. Since $X$ is $T0$, there exists some open set $s\subseteq{X}$ such that either $x\in{s}$ and $y\notin{s}$ or $x\notin{s}$ and $y\in{s}$. Without loss of generality, we assume that $x\in{s}$ and $y\notin{s}$. Since the compact open subsets of $X$ form a basis for the original topology on $X$, we have a compact open set $o$ such that $x\in{o}\subseteq{s}$. Then by definition, both $o$ and $X\backslash{o}$ are open in the patch topology on $X$. Moreover, $o$ and $X\backslash{o}$ are disjoint sets containing $x$ and $y$ respectively, so we are done.
+\end{proof}
+
+% LIB-GAP: patch topology is compact (leaf; this is Hochster's main result for
+% Section 1. Build on PatchTop, isCompact_iff_finite_subfamily_closed, Zorn's lemma,
+% IsGenericPoint, IsIrreducible, QuasiSeparatedSpace, CompactSpace, QuasiSober).
+% LIB-CHAIN: Alexander subbasis theorem (chain ~1: PatchTop -> Alexander-subbasis-closed-form
+% -> PatTopComp; bottoms on isCompact_iff_finite_subfamily_closed). Mathlib does not
+% currently expose an Alexander-subbasis lemma; the proof below inlines the closed-form
+% version (use the basis (\ref{FiniteInterSet})) and applies Zorn's lemma.
+\begin{theorem}
+\label{PatTopComp}
+\uses{PatchTop}
+A spectral space is compact in terms of the patch topology on it.
+\end{theorem}
+\begin{proof}
+\uses{PatchTop, PatTopHaus}
+The Alexander Subbasis Theorem is a classical result in general topology, which states that if a topological space $X$ has a subbasis $S$ for the topology on it, then $X$ is compact if for any open cover $C$ of $X$ such that $C\subseteq{S}$, $C$ has a finite subcover. By taking complements, we know that if a nonempty topological space $X$ has a closed subbasis $C$, then in order to prove that $X$ is compact, it is enough to show that for any $S$ belonging to the set
+\begin{equation}
+\label{FiniteInterSet}
+\{S\subseteq{C}|for\hspace{1mm}any\hspace{1mm}finite\hspace{1mm}U\subseteq{S},\bigcap_{s\in{U}}s\neq\emptyset\},
+\end{equation}
+we have $\bigcap{S}\neq\emptyset$ (where $\bigcap{S}$ denotes $\bigcap_{s\in{S}}s$).
+
+Note that for any $T$ belonging to (\ref{FiniteInterSet}), the set
+\begin{equation}
+\label{Ici}
+\{S\subseteq{C}|S\hspace{1mm}belongs\hspace{1mm}to\hspace{1mm}(\ref{FiniteInterSet})\hspace{1mm}and\hspace{1mm}T\subseteq{S}\}
+\end{equation}
+satisfies the assumption in Zorn's Lemma. Indeed, for any $S_1,S_2,S_3,\ldots$ in (\ref{Ici}) such that $S_1\subseteq{S_2}\subseteq{S_3}\subseteq\cdots$, $\bigcup_{n=1}^\infty{S_n}$ belongs to (\ref{Ici}) and is a superset of all the $S_n$'s. Hence, the set (\ref{Ici}) contains a maximal element $M$, which is clearly also maximal in (\ref{FiniteInterSet}). We conclude that for any $T$ in (\ref{FiniteInterSet}), there exists a maximal element $M$ of (\ref{FiniteInterSet}) such that $T\subseteq{M}$. As a result, for a nonempty topological space $X$ with a closed subbasis $C$, in order to prove that $X$ is compact, it is sufficient to show that $\bigcap{M}\neq\emptyset$ for any maximal element in (\ref{FiniteInterSet}).
+
+Now suppose $X$ is a spectral space. We may assume that $X$ is nonempty, since every empty topological space is compact. Let $C$ be the set
+\begin{equation}
+\{s\subseteq{X}|s\hspace{1mm}is\hspace{1mm}compact\hspace{1mm}and\hspace{1mm}open\hspace{1mm}or\hspace{1mm}s\hspace{1mm}is\hspace{1mm}closed\}.
+\end{equation}
+Then $C$ is a closed subbasis for the patch topology on $X$. With this definition of $C$, we let $M$ be an arbitrary maximal element in the set (\ref{FiniteInterSet}) and aim to show that $\bigcap{M}\neq\emptyset$.
+
+Write $M=M_1\cup{M_2}$, where $M_1$ is the collection of all elements in $M$ that are closed in the original topology on $X$, and $M_2$ is the collection of all elements in $M$ that are compact and open in the original topology on $X$. We show that $\bigcap{M_1}$ is nonempty. If $M_1$ is empty then $\bigcap{M_1}=X$, which is nonempty by assumption, so we may assume that $M_1$ is nonempty. Since $M_1$ is a subset of $M$ and $M$ belongs to (\ref{FiniteInterSet}), for any finite $U\subseteq{M_1}$ we have $\bigcap{U}\neq\emptyset$. Since $X$ is compact in terms of its original topology, $\bigcap{M_1}$ is nonempty.
+
+We now prove that $\bigcap{M_1}\in{M}$. By the maximality of $M$, it suffices to show that $M\cup\{\bigcap{M_1}\}$ belongs to (\ref{FiniteInterSet}). Let $U$ be a finite subset of $M\cup\{\bigcap{M_1}\}$. If $U\subseteq{M}$, then $\bigcap{U}\neq\emptyset$ holds immediately, so we may assume $\bigcap{M_1}\in{U}$. It is obvious that $\bigcap{U}=(\bigcap{M_1})\cap(\bigcap{U_1})$, where $U_1:=U\cap{M_2}$. Because $U_1$ is finite, $\bigcap{U_1}$ is compact by the axioms of spectral spaces. Moreover, since $M$ belongs to (\ref{FiniteInterSet}), any finite intersection of elements in the set
+\begin{equation}
+\label{InterInters}
+\{s\cap(\bigcap{U_1})|s\in{M_1}\}
+\end{equation}
+is nonempty. The compactness of $\bigcap{U_1}$ then implies that the intersection of all elements in (\ref{InterInters}) (which is exactly $\bigcap{U}$) is nonempty. Therefore, $M\cup\{\bigcap{M_1}\}$ belongs to (\ref{FiniteInterSet}) and $\bigcap{M_1}\in{M}$.
+
+We show that $\bigcap{M_1}$ is irreducible. For a contradiction assume that $\bigcap{M_1}=s\cup{t}$ for two closed subsets $s,t\subsetneq\bigcap{M_1}$. We claim that one of $s$ and $t$ intersects all finite intersections of elements in $M_2$. Indeed, for any finite $U\subseteq{M_2}$, $\bigcap{U}$ intersects $\bigcap{M_1}$ and so must intersect one of $s$ and $t$. If each of $s$ and $t$ intersects all finite intersections of elements in $M_2$, then we are done. Hence, we assume without loss of generality that there is some finite $U\subseteq{M_2}$ such that $\bigcap{U}$ intersects $s$ but does not intersect $t$. Then for any finite $V\subseteq{M_2}$, $\bigcap{V}$ must intersect $s$; otherwise $U\cup{V}\cup\{\bigcap{M_1}\}$ would be a finite subset of $M$ with $\bigcap(U\cup{V}\cup\{\bigcap{M_1}\})=(\bigcap{U})\cap(\bigcap{V})\cap(\bigcap{M_1})=\emptyset$.
+
+Without loss of generality, assume that $s$ intersects all finite intersections of elements in $M_2$. Then it is easy to see that $M\cup\{s\}$ belongs to (\ref{FiniteInterSet}). By the maximality of $M$, we have $s\in{M}$. However, since $s$ is closed in the original topology on $X$, $s\in{M_1}$, which is a contradiction because we have assumed that $s\subsetneq\bigcap{M_1}$. Therefore, $\bigcap{M_1}$ is irreducible.
+
+By the axioms of spectral spaces, $\bigcap{M_1}$ has a generic point $p$. We claim that $p\in\bigcap{M}$. Indeed, since $p\in\bigcap{M_1}$, we only need to show that every element of $M_2$ contains $p$. Let $s\in{M_2}$, then $s$ must intersect $\bigcap{M_1}$. If $p\notin{s}$, then $p\in(\bigcap{M_1})\backslash{s}\subsetneq\bigcap{M_1}$, which contradicts the assumption that $p$ is a generic point of $\bigcap{M_1}$. Therefore, $p\in{s}$ for any $s\in{M_2}$ and $\bigcap{M}\neq\emptyset$.
+\end{proof}
+
+\end{document}

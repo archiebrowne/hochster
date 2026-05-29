@@ -1,0 +1,430 @@
+% Spaces with Indeterminates and Hochster's Theorem (Section 6 of the chunked Hochster paper).
+% Enhanced for the Logos formalization pipeline.
+% Source: hochster-chunked/SectionSix.tex.
+%
+% Profile import: this blueprint follows SectionOne (compactness of the patch
+% topology, blueprint id cd120389-8514-4e9f-97ae-5c713b4d4f6d), SectionTwo
+% (results on spectral spaces, blueprint id 5b6a6341-7563-4bac-96b4-80c5be704fd1),
+% SectionThree (springs and affine conditions, blueprint id
+% 4bdfc693-2c18-4fcd-8c24-dad7dc805fdd), SectionFour (indexed springs and
+% the InduceExt theorem, blueprint id e5e596c4-d5ed-4354-b9f6-4d93863974ea),
+% and SectionFive (the M-construction, blueprint id
+% 0bb5df29-9f74-4f83-8a5a-31202eec8d78).
+%
+% The following labels are IMPORTED via the profile system and treated as
+% black-box external citations in this file:
+%   SpectralSpace                  -> Mathlib pin (SectionOne / SectionTwo).
+%   def:Spring                     -> SectionThree def:Spring (geometric form)
+%   def:SpringTriple               -> SectionThree def:SpringTriple
+%   def:SpringEval                 -> SectionThree def:SpringEval (evaluation a(x))
+%   def:dOfA                       -> SectionThree def:dOfA (d(a))
+%   def:zOfA                       -> SectionThree def:zOfA (z(a))
+%   def:Phi                        -> SectionThree def:Phi
+%   def:AffineSpring               -> SectionThree def:AffineSpring (Phi surjective)
+%   SpringConditions               -> SectionThree theorem SpringConditions
+%   AffineCondition                -> SectionThree theorem AffineCondition
+%   def:SigmaSpec                  -> SectionFour def:SigmaSpec
+%   def:MultiplicativeValuation    -> SectionFour def:MultiplicativeValuation
+%   def:Index                      -> SectionFour def:Index
+%   def:IndexedSpring              -> SectionFour def:IndexedSpring
+%   def:M                          -> SectionFive def:M
+%   MAffine                        -> SectionFive corollary MAffine
+% No \label{} for these names is declared in this file; \autoref{} citations
+% are resolved by the profile system at extraction time, not by pdflatex.
+% Dummy \phantomsection \label{}'s are placed inside a suppressed appendix at
+% the end of this file so local pdflatex compilation succeeds. The
+% formalization pipeline ignores this appendix and resolves the labels
+% through the profile.
+%
+% Inherited conventions from SectionFour (carried verbatim):
+%
+%   ADDITIVE (paper)                   MULTIPLICATIVE DYADIC (this enhancement)
+%   ---------------------------------  -----------------------------------------
+%   v(a) = \infty  <=>  a = 0          v(a) = 0  <=>  a = 0
+%   v(ab) = v(a) + v(b)                v(ab) = v(a) \cdot v(b)
+%   v(a+b) \geq \min(v(a),v(b))        v(a+b) \leq \max(v(a),v(b))
+%   v(a) \geq 0                        v(a) \leq 1
+%   v(a) = 0                           v(a) = 1
+%   v(a) > 0                           v(a) < 1
+%   v(a) \leq N   (uniform upper bd)   v(a) \geq (1/2)^N   (uniform lower bd)
+%
+% The paper's additive valuation v_p in this section (taking values in
+% Z u {infinity}) is rewritten throughout in the multiplicative-dyadic
+% encoding as a Valuation F NNRat satisfying the dyadic-image side
+% condition of \autoref{def:MultiplicativeValuation}. In particular the
+% paper's "v_p(t_e) = 0 if x in g(e), 1 otherwise" becomes
+% "v_p(t_e) = 1 if x in g(e), 1/2 otherwise".
+
+\documentclass{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,top=3.5cm,bottom=3.5cm,left=3.2cm,right=3.2cm,marginparwidth=1.75cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{amsmath,amsfonts,bm,amsthm,amssymb}
+\usepackage{booktabs}
+% DEVIATION: missing_package | preamble | tikz.sty not used. Commented out
+% to keep the build self-contained, matching prior sections.
+% \usepackage{tikz}
+\usepackage{parskip}
+\usepackage{indentfirst}
+\usepackage{hyperref}
+\providecommand{\uses}[1]{}
+
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{examples}[theorem]{Examples}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remarks}[theorem]{Remarks}
+
+\title{Hochster's Theorem and Spaces With Indeterminates}
+
+\begin{document}
+
+\maketitle
+
+% LIB-FRAMEWORK: H-construction over a space with indeterminates; resolved by
+% Mathlib's MvPolynomial framework (Mathlib.RingTheory.MvPolynomial.Basic)
+% combined with the Spring / IndexedSpring infrastructure imported via the
+% profile from SectionThree and SectionFour, and the M-construction imported
+% from SectionFive. The ambient product ring for the construction is
+% \prod_{x \in X} k[t_e]_{e \in E}, encoded in Lean as the constant Pi-type
+% \forall x : X, MvPolynomial E k.
+%
+% Pin index for this section (Mathlib):
+% LIB-PIN: polynomial ring in E-many indeterminates over k -> Mathlib.RingTheory.MvPolynomial.Basic MvPolynomial
+% LIB-PIN: variable X_e in a multivariate polynomial ring -> Mathlib.RingTheory.MvPolynomial.Basic MvPolynomial.X
+% LIB-PIN: constant embedding k -> MvPolynomial E k -> Mathlib.RingTheory.MvPolynomial.Basic MvPolynomial.C
+% LIB-PIN: subring generated by a set -> Mathlib.Algebra.Ring.Subring.Basic Subring.closure
+% LIB-PIN: evaluation of a Pi-function at a point as a ring hom -> Mathlib.Algebra.Ring.Pi Pi.evalRingHom
+% LIB-PIN: prime spectrum of a commutative ring -> Mathlib.RingTheory.Spectrum.Prime.Basic PrimeSpectrum
+% LIB-PIN: spectral space typeclass -> Mathlib.Topology.Spectral.Basic SpectralSpace
+% LIB-PIN: continuous bijective embedding is a homeomorphism -> Mathlib.Topology.Maps.Basic Topology.IsEmbedding.toHomeomorph
+% LIB-PIN: homeomorphism type -> Mathlib.Topology.Homeomorph.Defs Homeomorph
+% LIB-PIN: range of a function -> Mathlib.Data.Set.Image Set.range
+% LIB-PIN: finite intersection of compact open sets in a spectral space ->
+%          SectionOne aux:isCompact_finset_biInter_compactOpens
+% LIB-GAP: dyadic-image side condition for a Valuation F NNRat (leaf;
+%   inherited from SectionFour; constructed concretely in \autoref{def:WI_Index})
+
+%-----------------------------------------------------------------------
+% DEVIATION: step_inserted | source para 1 (line 38 of source) | The
+% free-prose definition of a "space with indeterminates" is promoted to
+% \begin{definition}\label{def:SpaceWithIndeterminates}. Required so the
+% formalization pipeline extracts (X,E,g) as a numbered item; cited
+% pervasively below. Approved by user.
+%-----------------------------------------------------------------------
+\begin{definition}
+\label{def:SpaceWithIndeterminates}
+\uses{SpectralSpace}
+A \underline{space with indeterminates} is a triple $(X,E,g)$ consisting of
+a spectral space $X$, a set $E$, and a map $g : E \to Q(X)$ from $E$ to the
+collection $Q(X)$ of compact open subsets of $X$, such that the image
+$g(E) \subseteq Q(X)$ is a subbasis for the open subsets of $X$.
+\end{definition}
+
+%-----------------------------------------------------------------------
+% From here on we fix a base field $k$ and a space with indeterminates
+% (X,E,g). The H-construction associates to (X,E,g) a simple indexed
+% spring H((X,E,g)) = ((X, {A_x}, A), v). The pieces -- T_e, A, A_x, v --
+% are promoted to their own definitions below, and the verification that
+% (X,{A_x},A) is a spring (currently free prose) is promoted to a lemma.
+%-----------------------------------------------------------------------
+
+% DEVIATION: step_inserted | source para 2 (line 40 of source) | The
+% free-prose definition of T_e is promoted to
+% \begin{definition}\label{def:WI_Te}. Approved by user.
+\begin{definition}
+\label{def:WI_Te}
+\uses{def:SpaceWithIndeterminates}
+Let $k$ be a field and $(X,E,g)$ a space with indeterminates. For each
+$e \in E$, define $T_e \in \prod_{x \in X} k[t_{e'}]_{e' \in E}$ pointwise by
+\[
+  T_e(x) \;:=\; \begin{cases} t_e & \text{if } x \in g(e), \\ 0 & \text{otherwise.} \end{cases}
+\]
+In Lean: the ambient product ring is the constant Pi-type
+$\forall x : X,\, \mathrm{MvPolynomial}\,E\,k$; the variable $t_e$ at position
+$x$ is $\mathrm{MvPolynomial.X}\,e$, and $T_e$ is the function
+$x \mapsto \mathrm{if}\,x \in g(e)\,\mathrm{then}\,\mathrm{MvPolynomial.X}\,e\,\mathrm{else}\,0$.
+\end{definition}
+
+% DEVIATION: step_inserted | source para 2 (line 40 of source) | The
+% free-prose definition of the underlying ring A is promoted to
+% \begin{definition}\label{def:WI_A}. Approved by user.
+\begin{definition}
+\label{def:WI_A}
+\uses{def:SpaceWithIndeterminates, def:WI_Te}
+Let $k$ be a field and $(X,E,g)$ a space with indeterminates. Let
+$\iota_k : k \to \prod_{x \in X} k[t_{e'}]_{e' \in E}$ denote the diagonal
+embedding $r \mapsto (r,r,\ldots,r)$ realising $k$ as a subring of the
+ambient product (in Lean: the composition of $\mathrm{MvPolynomial.C}$ with
+the constant Pi-function). We define
+\[
+  A \;:=\; \mathrm{Subring.closure}\bigl(\iota_k(k) \;\cup\; \{T_e \mid e \in E\}\bigr)
+  \;\subseteq\; \prod_{x \in X} k[t_{e'}]_{e' \in E}.
+\]
+\end{definition}
+
+% DEVIATION: step_inserted | source para 2 (line 40 of source) | The
+% free-prose definition of the fibre ring A_x = k[t_e]_{e in E & x in g(e)}
+% is promoted to \begin{definition}\label{def:WI_Ax}. The claim
+% "A_x = {a(x) | a in A}" (an essential identification) is recorded as a
+% standalone lemma \autoref{lem:WI_Ax_eq_image} below. Approved by user.
+\begin{definition}
+\label{def:WI_Ax}
+\uses{def:SpaceWithIndeterminates}
+Let $k$ be a field and $(X,E,g)$ a space with indeterminates. For each
+$x \in X$, define
+\[
+  A_x \;:=\; k\bigl[t_e\bigr]_{e \in E,\,x \in g(e)}
+  \;\cong\; \mathrm{MvPolynomial}\,\{e \in E \mid x \in g(e)\}\,k.
+\]
+\end{definition}
+
+\begin{lemma}
+\label{lem:WI_Ax_eq_image}
+\uses{def:WI_A, def:WI_Ax, def:WI_Te, def:SpringEval}
+Let $k$ be a field and $(X,E,g)$ a space with indeterminates. For every
+$x \in X$, the evaluation $a \mapsto a(x)$ (the ring homomorphism
+$\mathrm{Pi.evalRingHom}\,x$ restricted to $A$, in the sense of
+\autoref{def:SpringEval}) has image equal to $A_x$:
+\[
+  \{a(x) \mid a \in A\} \;=\; A_x \;\subseteq\; k[t_{e'}]_{e' \in E}.
+\]
+\end{lemma}
+\begin{proof}
+\uses{def:WI_A, def:WI_Ax, def:WI_Te}
+The image is a subring (image of a ring hom) containing $k$ (via the
+constants) and each $t_e$ for which $x \in g(e)$ (image of $T_e$, which by
+\autoref{def:WI_Te} is $t_e$ at $x$); it does not contain $t_e$ for
+$x \notin g(e)$ (image of $T_e$ is $0$ there). Hence the image is exactly
+the subring of $k[t_{e'}]_{e' \in E}$ generated by $k$ and
+$\{t_e \mid x \in g(e)\}$, which is $A_x$.
+\end{proof}
+
+%-----------------------------------------------------------------------
+% DEVIATION: step_inserted | source para 3 (line 42 of source) | The
+% free-prose verification that (X,{A_x},A) satisfies the three conditions
+% of \autoref{SpringConditions}, and hence is a spring, is promoted to a
+% standalone lemma \autoref{lem:WI_isSpring}. The promoted proof body is
+% character-for-character the source prose (no expansion or polishing).
+% This is the natural Lean unit: a SpringTriple is constructed from these
+% three conditions plus the pointwise-surjectivity given by
+% \autoref{lem:WI_Ax_eq_image}. Approved by user.
+%-----------------------------------------------------------------------
+\begin{lemma}
+\label{lem:WI_isSpring}
+\uses{def:SpaceWithIndeterminates, def:WI_A, def:WI_Ax, def:WI_Te, def:SpringTriple, def:dOfA, SpringConditions}
+Let $k$ be a field and $(X,E,g)$ a space with indeterminates. Then
+$(X, \{A_x\}_{x \in X}, A)$ carries the structure of a spring triple in the
+sense of \autoref{def:SpringTriple}; equivalently it satisfies the three
+conditions of \autoref{SpringConditions}.
+\end{lemma}
+\begin{proof}
+\uses{def:WI_A, def:WI_Ax, def:WI_Te, SpringConditions, lem:WI_Ax_eq_image}
+We check the three conditions of \autoref{SpringConditions}. The first
+condition (pointwise surjectivity, $\{a(x) \mid a \in A\} = A_x$) is
+\autoref{lem:WI_Ax_eq_image}. For the second condition, consider any
+product $\prod_{i=1}^{m} T_{e_i}^{n_i}$, where $e_1,\ldots,e_m \in E$ are
+pairwise different and $n_1,\ldots,n_m$ are positive integers. Then
+$d(\prod_{i=1}^{m} T_{e_i}^{n_i}) = \bigcap_{i=1}^{m} d(T_{e_i})$. By
+assumption (\autoref{def:SpaceWithIndeterminates}), each
+$d(T_{e_i}) = g(e_i)$ is compact and open in $X$, so
+$d(\prod_{i=1}^{m} T_{e_i}^{n_i})$ is compact and open (any finite
+intersection of compact open subsets of a spectral space is compact open,
+see SectionOne \texttt{isCompact\_finset\_biInter\_compactOpens}). Given
+any nonzero $a \in A$, $a$ can be written as $\sum_{j=1}^{l} r_j P_j$,
+where $r_1,\ldots,r_l \in k$ are nonzero and $P_1,\ldots,P_l$ are pairwise
+distinct products of the form $\prod_{i=1}^{m} T_{e_i}^{n_i}$; and one
+checks that $d(a) = \bigcup_{j=1}^{l} d(P_j)$, so $d(a)$ is compact open.
+Hence the second condition holds. For the third condition, the family
+$\{d(a) \mid a \in A\}$ contains all finite intersections of elements in
+$\{g(e) \mid e \in E\}$ (each such intersection is itself $d$ of a product
+of $T_e$'s), and $\{g(e) \mid e \in E\}$ is an open subbasis of $X$, so
+$\{d(a) \mid a \in A\}$ is an open basis for $X$.
+\end{proof}
+
+% DEVIATION: step_inserted | source para 4 (line 44 of source) | The
+% free-prose observation that (X,{A_x},A) is simple is promoted to a
+% standalone lemma \autoref{lem:WI_isSimple}, citing the imported
+% def:Simple from SectionFive. Approved by user.
+\begin{lemma}
+\label{lem:WI_isSimple}
+\uses{def:WI_A, def:WI_Ax, def:WI_Te, def:Simple, lem:WI_isSpring}
+Let $k$ be a field and $(X,E,g)$ a space with indeterminates. Then the
+spring $(X, \{A_x\}_{x \in X}, A)$ is simple (in the sense of
+\autoref{def:Simple}), with witness integral domain
+$R := k[t_e]_{e \in E}$.
+\end{lemma}
+\begin{proof}
+\uses{def:WI_A, def:WI_Te, def:Simple}
+Take $R := k[t_e]_{e \in E}$. Then each $A_x \subseteq R$ by
+\autoref{def:WI_Ax}. Every element of $A$ is a linear combination of
+finitely many products of the form $\prod_{i=1}^{m} T_{e_i}^{n_i}$, and
+for each $e \in E$ the value-set $\{T_e(x) \mid x \in X\}$ has size at
+most $2$ (it is $\{0, t_e\}$ by \autoref{def:WI_Te}). Hence
+$\{a(x) \mid x \in X\} \subseteq R$ is finite for every $a \in A$.
+\end{proof}
+
+%-----------------------------------------------------------------------
+% DEVIATION: step_inserted | source para 4 (lines 44-49 of source) | The
+% free-prose definition of the family v = {v_p} of additive valuations on
+% the spring (X,{A_x},A) is promoted to \begin{definition}\label{def:WI_Index}.
+% Per the global SectionFour convention, the additive valuation v_p with
+% target Z u {infinity} is rewritten in the multiplicative-dyadic encoding
+% as v_p : (A_y)^* -> NNRat (taking values in the dyadic image
+% {(1/2)^n | n in N} \cup {0}), satisfying the four axioms of
+% \autoref{def:MultiplicativeValuation}. The translation rule:
+%   additive v_p(r) = 0       <-> multiplicative v_p(r) = 1
+%   additive v_p(t_e) = 0     <-> multiplicative v_p(t_e) = 1
+%   additive v_p(t_e) = 1     <-> multiplicative v_p(t_e) = 1/2
+%   additive v_p(0) = infty   <-> multiplicative v_p(0) = 0
+%   additive "min"            <-> multiplicative "max" (ultrametric)
+% Approved by user.
+%-----------------------------------------------------------------------
+\begin{definition}
+\label{def:WI_Index}
+\uses{def:SpaceWithIndeterminates, def:WI_A, def:WI_Ax, def:WI_Te, def:SigmaSpec, def:MultiplicativeValuation, def:Index, lem:WI_isSpring}
+Let $k$ be a field and $(X,E,g)$ a space with indeterminates. For each
+$p = (y,x) \in \sigma(X)$ (\autoref{def:SigmaSpec}, the specialisation
+graph of $X$), we define a multiplicative dyadic valuation
+$v_p : (A_y)^{\times} \to \mathbb{Q}_{\geq 0}$ (extended by $v_p(0) := 0$
+to a $\mathrm{Valuation}\, F_y\, \mathbb{Q}_{\geq 0}$ on
+$F_y := \mathrm{Frac}(A_y) = k(t_e)_{e \in E,\, y \in g(e)}$) by the
+following rules:
+\begin{enumerate}
+\item $v_p(r) = 1$ for every $r \in k \setminus \{0\}$;
+\item for each $e \in E$ with $y \in g(e)$,
+\[
+  v_p(t_e) \;=\; \begin{cases} 1 & \text{if } x \in g(e), \\ 1/2 & \text{otherwise;} \end{cases}
+\]
+\item $v_p$ is multiplicative on monomials, i.e.\ $v_p(t_{e_1}^{n_1} \cdots t_{e_m}^{n_m}) = v_p(t_{e_1})^{n_1} \cdots v_p(t_{e_m})^{n_m}$;
+\item for any monomials $m_1,\ldots,m_l \in A_y$, no two of which are like terms,
+\[
+  v_p\!\left(\sum_{j=1}^{l} m_j\right) \;=\; \max\bigl\{ v_p(m_j) \;\bigm|\; j = 1,\ldots,l \bigr\}.
+\]
+\end{enumerate}
+Axioms 1, 3 and the ultrametric form of 4 (with $\max$ in place of $\min$
+in the source's additive presentation) are exactly the
+$\mathrm{Valuation}\,F_y\,\mathbb{Q}_{\geq 0}$ axioms; axiom 2 fixes the
+dyadic image, so the predicate of \autoref{def:MultiplicativeValuation}
+holds. Setting $v := \{v_p \mid p \in \sigma(X)\}$, the family $v$ is an
+\autoref{def:Index} on the spring $(X, \{A_x\}, A)$ (the index axioms
+follow from the dyadic image: $v_p(a) \leq 1$ for every $a \in A_y$ by
+axiom 4 since every monomial has $v_p \leq 1$; the equality-with-1 clause
+of axiom 2 of \autoref{def:Index} follows from the explicit case split
+in (2) above; the uniform lower bound of axiom 3 of \autoref{def:Index}
+holds with $N := 1$ for every nonzero $a \in A$, since every nonzero
+monomial summand $m_j$ has $v_p(m_j) \geq 1/2$, hence
+$v_p(a) \geq 1/2 = (1/2)^1$).
+\end{definition}
+
+\begin{definition}
+\label{def:H}
+\uses{def:SpaceWithIndeterminates, def:WI_A, def:WI_Ax, def:WI_Index, def:IndexedSpring, lem:WI_isSpring, lem:WI_isSimple}
+Let $k$ be a field and $(X,E,g)$ a space with indeterminates. We define
+\[
+  H((X,E,g)) \;:=\; \bigl((X, \{A_x\}_{x \in X}, A),\, v\bigr),
+\]
+the simple indexed spring (\autoref{def:IndexedSpring}) consisting of the
+spring constructed in \autoref{lem:WI_isSpring} together with the index
+$v$ of \autoref{def:WI_Index}.
+\end{definition}
+
+%-----------------------------------------------------------------------
+% DEVIATION: step_inserted | source closing paragraph (lines 52-53 of
+% source) | The main theorem of the paper -- that every spectral space is
+% homeomorphic to the prime spectrum of a commutative ring -- is currently
+% free prose. It is promoted to \begin{theorem}\label{thm:HochsterMain}.
+% This is the root of the entire formalisation project. The proof routes
+% through \autoref{MAffine} applied to H((X,Q(X),id_{Q(X)})) and the
+% bridge lemma \autoref{lem:AffineSpring_homeo} below. Approved by user.
+%
+% DEVIATION: step_inserted | (bridging API) | The implication
+% "AffineSpring s ==> Phi : X -> PrimeSpectrum A is a homeomorphism" is
+% not stated as a separate item in SectionThree's API surface but is
+% needed to conclude the main theorem. It is promoted to
+% \autoref{lem:AffineSpring_homeo} as an auxiliary item local to this
+% section, citing the SectionThree imports def:Spring / def:Phi /
+% def:AffineSpring. Approved by user.
+%-----------------------------------------------------------------------
+\begin{lemma}
+\label{lem:AffineSpring_homeo}
+\uses{def:Spring, def:Phi, def:AffineSpring}
+Let $X$ be a spectral space, $A$ a reduced commutative ring, and $s$ a
+spring on $(X,A)$ (\autoref{def:Spring}) which is affine
+(\autoref{def:AffineSpring}). Then the underlying map $\Phi := s.\mathrm{toFun} : X \to \mathrm{PrimeSpectrum}\,A$ (\autoref{def:Phi}) is a homeomorphism.
+\end{lemma}
+\begin{proof}
+\uses{def:Spring, def:Phi, def:AffineSpring}
+By \autoref{def:Spring}, $\Phi$ is a topological embedding (the
+\texttt{isEmbedding} field). By \autoref{def:AffineSpring}, $\Phi$ is
+surjective. A surjective topological embedding is a homeomorphism (Mathlib's
+$\mathrm{Topology.IsEmbedding.toHomeomorph}$ applied with the bijection
+witnessed by the embedding's injectivity and the surjectivity hypothesis).
+\end{proof}
+
+\begin{theorem}
+\label{thm:HochsterMain}
+\uses{SpectralSpace, def:Spring, def:Phi, def:AffineSpring, def:SpaceWithIndeterminates, def:H, def:M, MAffine, lem:AffineSpring_homeo}
+Every spectral space is homeomorphic to the prime spectrum of some
+commutative ring. Explicitly: for every spectral space $X$ there exists a
+commutative ring $R$ and a homeomorphism $X \simeq_{\!\mathrm{Top}} \mathrm{PrimeSpectrum}\,R$.
+\end{theorem}
+\begin{proof}
+\uses{def:SpaceWithIndeterminates, def:WI_A, def:H, def:M, def:Spring, def:Phi, def:AffineSpring, MAffine, lem:WI_isSpring, lem:WI_isSimple, lem:AffineSpring_homeo}
+Let $X$ be a spectral space. Let $\mathrm{id}_{Q(X)} : Q(X) \to Q(X)$ be
+the identity function on the collection of compact open subsets of $X$;
+since $Q(X)$ is itself an open subbasis for $X$ (a defining property of a
+spectral space), the triple
+$(X, Q(X), \mathrm{id}_{Q(X)})$ is a space with indeterminates
+(\autoref{def:SpaceWithIndeterminates}). Fix any field $k$ (e.g.\
+$k := \mathbb{Q}$ or $k := \mathbb{F}_2$; the choice is immaterial). By
+\autoref{def:H} applied to $(X, Q(X), \mathrm{id}_{Q(X)})$ with base field
+$k$, $H((X, Q(X), \mathrm{id}_{Q(X)}))$ is a simple indexed spring (using
+\autoref{lem:WI_isSpring}, \autoref{lem:WI_isSimple}, and
+\autoref{def:WI_Index}). By \autoref{MAffine} applied to this simple
+indexed spring, the spring $M(H((X, Q(X), \mathrm{id}_{Q(X)})))$ is
+affine; let $R$ denote its underlying ring. The underlying spectral space
+of $M(H((X, Q(X), \mathrm{id}_{Q(X)})))$ is $X$ (this is preserved through
+the H- and M-constructions, both of which leave the spectral space
+component fixed and only enlarge the ring of functions). By
+\autoref{lem:AffineSpring_homeo} applied to the affine spring
+$M(H((X, Q(X), \mathrm{id}_{Q(X)})))$, the map $\Phi : X \to \mathrm{PrimeSpectrum}\,R$ is a homeomorphism. Hence $X$ is homeomorphic to $\mathrm{PrimeSpectrum}\,R$.
+\end{proof}
+
+% External-label stubs for hyperref. These labels are *imported* from the
+% SectionOne, SectionTwo, SectionThree, SectionFour and SectionFive
+% blueprints via the profile system; the dummy declarations below exist
+% only so that \autoref{} can resolve during local pdflatex compilation.
+% The formalization pipeline ignores this appendix and resolves the
+% labels through the profile.
+\appendix
+\section*{External label stubs (profile-imported from SectionOne / SectionTwo / SectionThree / SectionFour / SectionFive)}\label{sec:external-stubs}
+\phantomsection\label{SpectralSpace}\textit{See SectionOne / SectionTwo, \texttt{SpectralSpace}.}\\
+\phantomsection\label{def:Spring}\textit{See SectionThree, \texttt{def:Spring}.}\\
+\phantomsection\label{def:SpringTriple}\textit{See SectionThree, \texttt{def:SpringTriple}.}\\
+\phantomsection\label{def:SpringEval}\textit{See SectionThree, \texttt{def:SpringEval}.}\\
+\phantomsection\label{def:dOfA}\textit{See SectionThree, \texttt{def:dOfA}.}\\
+\phantomsection\label{def:zOfA}\textit{See SectionThree, \texttt{def:zOfA}.}\\
+\phantomsection\label{def:Phi}\textit{See SectionThree, \texttt{def:Phi}.}\\
+\phantomsection\label{def:AffineSpring}\textit{See SectionThree, \texttt{def:AffineSpring}.}\\
+\phantomsection\label{SpringConditions}\textit{See SectionThree, \texttt{SpringConditions}.}\\
+\phantomsection\label{AffineCondition}\textit{See SectionThree, \texttt{AffineCondition}.}\\
+\phantomsection\label{def:SigmaSpec}\textit{See SectionFour, \texttt{def:SigmaSpec}.}\\
+\phantomsection\label{def:MultiplicativeValuation}\textit{See SectionFour, \texttt{def:MultiplicativeValuation}.}\\
+\phantomsection\label{def:Index}\textit{See SectionFour, \texttt{def:Index}.}\\
+\phantomsection\label{def:IndexedSpring}\textit{See SectionFour, \texttt{def:IndexedSpring}.}\\
+\phantomsection\label{def:M}\textit{See SectionFive, \texttt{def:M}.}\\
+\phantomsection\label{def:Simple}\textit{See SectionFive, \texttt{def:Simple}.}\\
+\phantomsection\label{MAffine}\textit{See SectionFive, \texttt{MAffine}.}
+
+\end{document}
