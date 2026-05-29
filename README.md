@@ -1,3 +1,3 @@
 # Hochster
 
-This repository contains various different `.tex` files useful for the proof of Hochster's theorem. The file `Main.tex` contains the full proof as written by Fangming Li. The folder `hochster-decomposed` breaks that file down into subsections, each dependent on the previous one. The file `CompactnessUsingUltrafilters.tex`, also written by Fangming Li, contains an original, alternative proof of the compactness of the patch topology usig ultrafilters.
+This repository contains an autoformalised proof of Hochster's theorem. The folder `Hochster/` contains the `.lean` files whilst `tex/` contains the original informal source corresponding to each section. The informal text was written by Fangming Li, whilst the "enhanced" versions in `tex-enhanced/` were written by the agent. 
