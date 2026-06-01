@@ -15,3 +15,92 @@ Sections 1-6 contain the proof for the inverse map on objects. Section 7 goes be
 | §6 SectionSix | 3h 42m | 3h 42m | 47 | 11 | 36 | 17 | 29 | 1 | 3000 | 1917 |
 | §7 SectionSeven | 3h 50m | 3h 50m | 48 | 13 | 35 | 15 | 31 | 2 | 2273 | 1311 |
 | **Total** | **48h 21m** | **22h 21m** | **285** | **63** | **222** | **88** | **184** | **13** | **16655** | **10467** |
+
+
+# Overview
+
+Here we give a list of the key theorems and definitions made in each file and their relation to the original paper by Hochster.
+
+
+### `SectionOne`
+
+This section introduces the patch topology and proves that it is both compact and Hausdorff.
+
+`patchTopology`: definition of the patch topology - the smallest topology on a space containing all compact open sets and their complements. 
+`patch_topology_hausdorff` + `patch_topology_compact`: Theorem 1 of the original paper. The patch topology on a spectral space is Hausdorff and compact.
+
+### `SectionTwo`
+
+This section contains some general results about spectral spaces and the patch topology.
+
+`SpecMapIff`: A map `f` is spectral if and only if it is continuous in both the original and patch topologies.
+`SpecImPat`: If `f` is a spectral map, then its image is a patch.
+`isPatch_isSpectralSpace`: patches of spectral spaecs are themselves spectral spaces.
+`spectral_subspace_isCompact_isOpen_iff_trace`: the first corollary in the original paper stating that 
+`PatTopEqInd`: If `X` is a spectral subspace of `Y`, then the patch topology on `X` is the same as that induced on `X` by the patch topology on `Y`.
+`MemPatCl`: For `X` a spectral space with a patch `Y`, a point `x` lies in the closure of `Y` if and only if there is come `y` in `Y` which has `x` in its closure.
+
+
+### `Sectionthree`
+
+Here springs, affine springs and Theorem 2 of the original paper are introcuced.
+
+`Spring`: The definition of a spring. In the original text, no inclusion map of `X` into `Spec A` is explicitely stated. Here however, `Spring.toFun` encodes this and asserts `IsEmbedding` for this map.
+`zOfA`, `dOfA`: these are the `z(a)`, `d(a)` of the original paper. 
+`SpringTriple`: An alternative formulation of a spring as a triple `(A, {A_x}_x, X)`. 
+`TripleOfSpring`: Go from a `Spring` to a `SpringTriple`.
+`springConditions_Phi`: Given a `SpringTriple`, this is the embedding of `X` into `Spec A`, in order that we can get a `Spring`...
+`SpringOfTriple`: given a `SpringTriple`, the corresponding `Spring`.
+`AffineSpring`: propositoin that a `Spring` is affine - the embedding is surjective.
+`AffineCondition`: This is theorem 2 of the original paper and gives an equivalence condition for a spring being affine.
+
+
+### `SectionFour`
+
+This section introduces indexed springs, extensions, the hash mmap `a # b` and index connditions upon which `a # b` induces an extension on a spring. 
+
+`SigmaSpec`: This is `\sigma(X)` from the paper.
+`DyadicImage`: The assertion that a multiplicative `NNRat` valued valuation has all values equal to `1 / (2 ^ n)` for some `n`.
+`Index`: The definition of an index with `I_1, I_2` from the paper, except that mulriplicative valuations are used. Mathemtically this is the same but the statements must be reformulated.
+`IndexedSpring`: A spring together with an index.
+`Extension`: Assertion that one `SpringTriple` extends another.
+`VExtension`: Assersion that one `IndexedSpring` extends another as springs and that the valuation is additionally an extension.
+`AdjoinSubring`: The ring `A[B]` in the paper.
+`Induces`: The proposition that a `SpringTriple` induces an extension of another.
+
+After this, there are many lemmas introduced for the main theorem of this section, which is:
+
+`InduceExt`: Theorem 3 of the original paper stating index conditions on which `a # b` induces a spring extension.
+
+
+### `SectionFive`
+
+Here, the `M` ocnstruction is introduced. This functor takes an indexed spring and attaches `a # b` wherever possible. The main theorem here gives cditions on `A` under which `M(A)` is affine.
+
+`Simple`: assertion tat a `SpringTriple` is simple. That is, we can find some integral domain `R` and a map `A_x -> R`, injective for each `x`, with finite image.
+`GofIndexedSpring`: The `G(A, v)` construction from the paper.
+`IteratedExtension`: The `A^n` obtained by adjoining `a # b` for each `(a, b)` in `G(A^{n-1}, v)`.
+`M`: The `M` functor defined as a supremum over `n` of the `IteratedExtension n`'s.
+`MAffine`: Theorem 4 of the original paper. If `A, v` is simple, then `M(A), v` is affine.
+
+### `SectionSix`
+
+This file proves the main theorem on objects.
+
+`SpaceWithIndeterminates`: A space with indeterminates.
+`WI_Te`: The element `T_e` of the paper.
+`WI_A`: The ambient ring of the `H` construction.
+
+Many lemmas follow showing how, given a `SpaceWithIndeterminates`, we can satisfy the axioms of an `IndexedSpring` which is additionally `Simple`. Using these, `H` is defined. Finally:
+
+`HochsterMain`: For every spectral space `X`, we may find a commutative ring `A` with `Spec A ≃ X`.
+
+### `SectionSeven`
+
+This section is an extension of the original `.tex` files and proves Hochster's theorem for morphisms.
+
+`H_morphism`: The `H` construction but for morphisms.
+`SpringMorphism`: A morphism of `SpringTriple`'s.
+`mInducedHom_maps_iteratedExtension`: Given `SpringMorphism`'s, we can form morphisms on their `IteradedExtension`'s.
+`M_morphism`: The `M` construction but for morphisms.
+`MorphismInversion`: Given a morphism `f : X -> Y` of spectral spaces, we can find reduced commutative rings `A`, `B` with `α X ≃ Spec A`, `β : Y ≃ Spec B` and a map `h : A -> B` such that `Spec h ∘ α = β ∘ f`.
