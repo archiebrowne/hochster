@@ -1,0 +1,569 @@
+% Inverting Spec on Morphisms (Section 7 of Hochster's paper, Theorem 6 --
+% the morphism half). Enhanced for the Logos formalization pipeline.
+%
+% This document is SYNTHESIZED, not transcribed: the chunked Hochster project
+% (SectionOne ... SectionSix) formalized the OBJECT inversion (every spectral
+% space is homeomorphic to Spec of a ring, thm:HochsterMain in SectionSix).
+% SectionSeven extends the project to the MORPHISM inversion: every spectral
+% map of spectral spaces is, up to the homeomorphisms supplied by the object
+% inversion, of the form Spec(h) for a ring homomorphism h. The mathematical
+% content is the first statement of Hochster, Theorem 6 (Section 7), together
+% with the G_0 construction in its proof and the morphism-level behaviour of
+% the H- and M-constructions (Hochster, Section 6 H-on-morphisms paragraph,
+% and Proposition 2 for M-on-morphisms).
+%
+% Per the project convention (and the user's explicit instruction), NO
+% categorical "functor" object is introduced. The H- and M-constructions are
+% given purely as operations on morphisms: H sends a morphism of spaces with
+% indeterminates to a morphism of springs, and M sends a morphism of springs
+% to the induced ring homomorphism on the M-rings. The two-object subcategory
+% {X, Y, f} of the paper's proof is replaced by the bare G_0 data: the second
+% indeterminate structure on Y and the indeterminate-morphism attached to f.
+%
+% Profile import: this blueprint follows
+%   SectionOne   (compactness of the patch topology,
+%                 blueprint id cd120389-8514-4e9f-97ae-5c713b4d4f6d),
+%   SectionTwo   (results on spectral spaces,
+%                 blueprint id 5b6a6341-7563-4bac-96b4-80c5be704fd1),
+%   SectionThree (springs and affine conditions,
+%                 blueprint id 4bdfc693-2c18-4fcd-8c24-dad7dc805fdd),
+%   SectionFour  (indexed springs and the InduceExt theorem,
+%                 blueprint id e5e596c4-d5ed-4354-b9f6-4d93863974ea),
+%   SectionFive  (the M-construction,
+%                 blueprint id 0bb5df29-9f74-4f83-8a5a-31202eec8d78), and
+%   SectionSix   (spaces with indeterminates and Hochster's main theorem,
+%                 blueprint id 5d1f25b0-92fd-44e6-820e-347270326e3a).
+%
+% The following labels are IMPORTED via the profile system and treated as
+% black-box external citations in this file. No \label{} for these names is
+% declared here; \autoref{} citations are resolved by the profile system at
+% extraction time, not by pdflatex. Dummy \phantomsection \label{}'s are
+% placed inside a suppressed appendix at the end of this file so that local
+% pdflatex compilation succeeds; the formalization pipeline ignores this
+% appendix and resolves the labels through the profile.
+%
+%   SpectralSpace                  -> Mathlib pin (SectionOne / SectionTwo).
+%   def:SpectralMap                -> SectionTwo IsSpectralMap (unbundled predicate).
+%   SpecMapIff                     -> SectionTwo lemma SpecMapIff.
+%   def:Spring                     -> SectionThree def:Spring (geometric form).
+%   def:SpringTriple               -> SectionThree def:SpringTriple.
+%   def:Phi                        -> SectionThree def:Phi.
+%   def:AffineSpring               -> SectionThree def:AffineSpring.
+%   def:dOfA                       -> SectionThree def:dOfA (d(a)).
+%   def:Extension                  -> SectionFour def:Extension.
+%   def:IndexedSpring              -> SectionFour def:IndexedSpring.
+%   def:M                          -> SectionFive def:M.
+%   def:SpaceWithIndeterminates    -> SectionSix def:SpaceWithIndeterminates.
+%   def:WI_A                       -> SectionSix def:WI_A (ambient ring of H).
+%   def:WI_Ax                      -> SectionSix def:WI_Ax (fibre rings of H).
+%   def:WI_springTriple            -> SectionSix def:WI_springTriple.
+%   def:H                          -> SectionSix def:H (the H-construction).
+%   MAffine                        -> SectionFive corollary MAffine.
+%   lem:AffineSpring_homeo         -> SectionSix lem:AffineSpring_homeo.
+%   thm:HochsterMain               -> SectionSix thm:HochsterMain (object inversion).
+
+\documentclass{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,top=3.5cm,bottom=3.5cm,left=3.2cm,right=3.2cm,marginparwidth=1.75cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{amsmath,amsfonts,bm,amsthm,amssymb}
+\usepackage{booktabs}
+% DEVIATION: missing_package | preamble | tikz.sty not used and unavailable on
+% this TeX installation. Commented out to keep the build self-contained,
+% matching SectionOne ... SectionSix.
+% \usepackage{tikz}
+\usepackage{parskip}
+\usepackage{indentfirst}
+\usepackage{hyperref}
+\providecommand{\uses}[1]{}
+
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{examples}[theorem]{Examples}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remarks}[theorem]{Remarks}
+
+\title{Inverting Spec on Morphisms}
+
+\begin{document}
+
+\maketitle
+
+% LIB-FRAMEWORK: morphism-level inversion of Spec via the morphism behaviour of
+% the H- and M-constructions over a two-object configuration {X, Y, f};
+% resolved by the Spring / IndexedSpring / M infrastructure imported through
+% the profile (SectionThree, SectionFour, SectionFive, SectionSix), together
+% with Mathlib's PrimeSpectrum.comap as the realisation of "Spec h". The
+% ambient product rings remain the constant Pi-types of the prior sections.
+%
+% Pin index for this section (Mathlib):
+% LIB-PIN: prime spectrum of a commutative ring -> Mathlib.RingTheory.Spectrum.Prime.Basic PrimeSpectrum
+% LIB-PIN: Spec h, the continuous map Spec A -> Spec B induced by a ring hom h : B -> A -> Mathlib.RingTheory.Spectrum.Prime.RingHom PrimeSpectrum.comap
+% LIB-PIN: continuity of Spec h -> Mathlib.RingTheory.Spectrum.Prime.RingHom PrimeSpectrum.continuous_comap
+% LIB-PIN: Spec of a composite, (g . f) -> Spec f . Spec g (contravariant functoriality on the underlying map) -> Mathlib.RingTheory.Spectrum.Prime.RingHom PrimeSpectrum.comap_comp
+% LIB-PIN: identity ring hom induces identity on Spec -> Mathlib.RingTheory.Spectrum.Prime.RingHom PrimeSpectrum.comap_id
+% LIB-PIN: homeomorphism type -> Mathlib.Topology.Homeomorph.Defs Homeomorph
+% LIB-PIN: polynomial ring in E-many indeterminates over k -> Mathlib.RingTheory.MvPolynomial.Basic MvPolynomial
+% LIB-PIN: induced k-algebra hom from a variable assignment -> Mathlib.RingTheory.MvPolynomial.Basic MvPolynomial.aeval
+% LIB-PIN: subring generated by a set -> Mathlib.Algebra.Ring.Subring.Basic Subring.closure
+% LIB-PIN: evaluation of a Pi-function at a point as a ring hom -> Mathlib.Algebra.Ring.Pi Pi.evalRingHom
+% LIB-PIN: compact open subsets of a spectral space -> SectionOne aux:isCompact_finset_biInter_compactOpens
+
+%=======================================================================
+% 0. Preliminaries on Spec of a ring homomorphism.
+%
+% We fix once and for all the realisation of "Spec h". Hochster regards Spec
+% as a contravariant functor: a ring homomorphism h : B -> A induces a
+% continuous map Spec h : Spec A -> Spec B. In Lean this is
+% PrimeSpectrum.comap h : PrimeSpectrum A -> PrimeSpectrum B. Throughout this
+% section the ring map underlying a morphism points OPPOSITE to the spectral
+% map it realises.
+%
+% DEVIATION: other | global (direction convention) | The user's informal
+% phrasing "there is some morphism of commutative rings h : A -> B with
+% Spec h = f" inverts the contravariance: with Spec A = X, Spec B = Y, and
+% f : X -> Y, the map Spec h = comap h points in the same direction as f only
+% when h : B -> A (so that comap h : Spec A -> Spec B, i.e. X -> Y). We
+% therefore formalize the ring homomorphism as h : B -> A. The mathematical
+% content (f is realised by Spec of a ring map under the object-inversion
+% homeomorphisms) is unchanged. Confirmed by user.
+%=======================================================================
+
+%-----------------------------------------------------------------------
+% DEVIATION: step_inserted | Hochster Sec 7, Thm 6, first statement (morphism
+% half) | The paper states "Every object and morphism in the category of
+% spectral spaces and spectral maps is isomorphic to one in the image of
+% Spec." The object half is thm:HochsterMain (SectionSix). The morphism half
+% is promoted to the root theorem thm:MorphismInversion below. Confirmed by
+% user.
+%
+% DEVIATION: step_inserted | Hochster Sec 7, G_0 construction in the proof of
+% Thm 6 | The intermediate constructions (the second indeterminate structure
+% on Y; the morphism of spaces with indeterminates attached to f; H and M on
+% morphisms) are promoted to their own numbered items so the proof of the
+% root theorem assembles named lemmas. Confirmed by user (strategy 2B: define
+% what H and M DO to morphisms, never a categorical functor object).
+%-----------------------------------------------------------------------
+
+\section{Morphisms of spaces with indeterminates}
+\label{sec:jmorphisms}
+
+We work over a fixed field $k$. Throughout, $X$ and $Y$ are spectral spaces,
+$Q(X)$ and $Q(Y)$ denote their collections of compact open subsets, and a
+\emph{spectral map} is a map in the sense of \autoref{def:SpectralMap} (a
+continuous map whose inverse image of every compact open set is compact).
+
+% DEVIATION: step_inserted | Hochster Sec 6 (definition of a morphism in the
+% category J of spaces with indeterminates) | The paper defines a morphism of
+% spaces with indeterminates (f, r) inside the category J. Stated here purely
+% as a structure on the underlying objects (no category J object). Confirmed
+% by user.
+\begin{definition}
+\label{def:JMorphism}
+\uses{def:SpaceWithIndeterminates, def:SpectralMap}
+Let $(X, E, g)$ and $(X', E', g')$ be spaces with indeterminates
+(\autoref{def:SpaceWithIndeterminates}). A \underline{morphism of spaces with
+indeterminates} from $(X, E, g)$ to $(X', E', g')$ is a pair $(f, r)$ where
+\begin{enumerate}
+\item $f : X \to X'$ is a spectral map (\autoref{def:SpectralMap}), and
+\item $r : E' \to E$ is an injective function,
+\end{enumerate}
+such that the compatibility condition
+\[
+  g\bigl(r(e')\bigr) \;=\; f^{-1}\bigl(g'(e')\bigr) \qquad \text{for every } e' \in E'
+\]
+holds. (In the notation of the paper, $g r = Q(f) g'$, where $Q(f)$ sends a
+compact open set $U \subseteq X'$ to $f^{-1}(U) \subseteq X$.)
+\end{definition}
+
+%-----------------------------------------------------------------------
+% The G_0 data of Hochster, Section 7. Given a spectral map f : X -> Y, the
+% paper inverts Spec on the two-object configuration {X, Y, f} by equipping X
+% with its tautological indeterminate structure (X, Q(X), id) -- exactly the
+% structure used in thm:HochsterMain -- and Y with the DIFFERENT structure
+% (Y, Q(X) x Q(Y), (U,V) |-> V), then attaching to f the indeterminate
+% morphism. We promote each piece to its own item.
+%-----------------------------------------------------------------------
+
+% DEVIATION: step_inserted | Hochster Sec 7, G_0 domain structure | The H-construction
+% on morphisms substitutes T_{e'} |-> T_{r(e')}, which is support-faithful ONLY for an
+% INJECTIVE index map r (a non-injective r collapses a difference T_{e'1}-T_{e'2} with
+% r e'1 = r e'2 to 0, breaking the d-identity f^{-1}(d a) = d(h a) -- proven by
+% counterexample). Hochster's injective section s_f(U) = (U, f^{-1}(U)) : Q(Y) -> Q(Y)xQ(X)
+% (the contravariant index map r : E' -> E of def:JMorphism) forces the index structures:
+% the DOMAIN X carries index Q(Y)xQ(X), the CODOMAIN Y carries the tautological Q(Y).
+% This transposes the earlier (unsound) assignment. Confirmed by user.
+\begin{definition}
+\label{def:G0_dom}
+\uses{def:SpaceWithIndeterminates, def:SpectralMap}
+Let $f : X \to Y$ be a spectral map of spectral spaces. The
+\underline{$Q(Y)$-indexed indeterminate structure} on the domain $X$ is the
+triple $(X, Q(Y) \times Q(X), \pi)$ whose index set is the product
+$Q(Y) \times Q(X)$ and whose indexing map is the second projection
+$\pi : (U, U') \mapsto U'$. (Each value $U'$ is a compact open subset of $X$,
+and the range $\{\pi(U,U') \mid (U,U') \in Q(Y) \times Q(X)\} = Q(X)$ is an
+open subbasis for $X$ because $X$ is spectral.)
+\end{definition}
+
+% DEVIATION: step_inserted | Hochster Sec 7, G_0 codomain structure | The codomain Y
+% carries the tautological indeterminate structure (Y, Q(Y), id), so that the injective
+% section s_f : Q(Y) -> Q(Y)xQ(X) of def:G0_morphism is a genuine (injective) index map
+% into the domain index set. Confirmed by user.
+\begin{definition}
+\label{def:G0_cod}
+\uses{def:SpaceWithIndeterminates}
+Let $Y$ be a spectral space. The \underline{tautological indeterminate
+structure} on the codomain $Y$ is the space with indeterminates
+$(Y, Q(Y), \mathrm{id}_{Q(Y)})$, whose index set is $Q(Y)$ and whose indexing
+map is the identity. (Its range is $Q(Y)$, an open subbasis for $Y$ because
+$Y$ is spectral.)
+\end{definition}
+
+\begin{lemma}
+\label{lem:G0_cod_isSWI}
+\uses{def:G0_cod, def:SpaceWithIndeterminates}
+Let $Y$ be a spectral space. The triple $(Y, Q(Y), \mathrm{id}_{Q(Y)})$ of
+\autoref{def:G0_cod} is a space with indeterminates: each value
+$\mathrm{id}_{Q(Y)}(V) = V$ is a compact open subset of $Y$, and the range
+$\{\mathrm{id}_{Q(Y)}(V) \mid V \in Q(Y)\} = Q(Y)$ is an open subbasis for $Y$.
+\end{lemma}
+\begin{proof}
+\uses{def:G0_cod, def:SpaceWithIndeterminates}
+Each value $\mathrm{id}_{Q(Y)}(V) = V$ is a compact open subset of $Y$ by
+definition of $Q(Y)$. The range of the identity map on $Q(Y)$ is exactly
+$Q(Y)$. The collection $Q(Y)$ of all compact open subsets of the spectral
+space $Y$ is an open subbasis for $Y$ (indeed an open basis), so the subbasis
+condition of \autoref{def:SpaceWithIndeterminates} holds.
+\end{proof}
+
+% DEVIATION: step_inserted | Hochster Sec 7, "G_0(f) = (f, U |-> (U, f^{-1}(U)))"
+% | The indeterminate-morphism attached to f, a GENUINE morphism of spaces with
+% indeterminates (def:JMorphism) whose index map is Hochster's INJECTIVE section
+% s_f(U) = (U, f^{-1}(U)) : Q(Y) -> Q(Y) x Q(X). Injectivity is ESSENTIAL (not
+% vestigial): the H-construction on morphisms substitutes T_{e'} |-> T_{r(e')},
+% which is support-faithful only for injective r (a non-injective r collapses a
+% difference T_{e'1} - T_{e'2} with r e'1 = r e'2 to 0, breaking the d-identity
+% f^{-1}(d a) = d(h a)). Hochster's section is injective because its first
+% coordinate is the identity. Replaces the earlier non-injective pre-morphism,
+% which was mathematically unsound (proven by counterexample). Confirmed by user.
+\begin{definition}
+\label{def:G0_morphism}
+\uses{def:JMorphism, def:G0_dom, def:G0_cod, def:SpectralMap}
+Let $f : X \to Y$ be a spectral map of spectral spaces. The
+\underline{$G_0$-morphism of $f$} is the morphism of spaces with indeterminates
+(\autoref{def:JMorphism})
+\[
+  (f, s_f) \;:\; (X, Q(Y) \times Q(X), \pi) \;\longrightarrow\; (Y, Q(Y), \mathrm{id}_{Q(Y)}),
+\]
+whose injective index map $s_f : Q(Y) \to Q(Y) \times Q(X)$ is Hochster's
+section $s_f(U) = (U, f^{-1}(U))$, sending a compact open $U \subseteq Y$ to the
+pair of $U$ and its compact-open preimage $f^{-1}(U) \subseteq X$. The map $s_f$
+is injective because its first coordinate is the identity on $Q(Y)$ (a left
+inverse is the first projection). The compatibility condition of a morphism of
+spaces with indeterminates, $\pi(s_f(U)) = f^{-1}(\mathrm{id}_{Q(Y)}(U))$, i.e.\
+$f^{-1}(U) = f^{-1}(U)$, holds by construction.
+\end{definition}
+
+\section{The H- and M-constructions on morphisms}
+\label{sec:hm-morphisms}
+
+% DEVIATION: step_inserted | Hochster Sec 3 / Sec 6 (a morphism of springs is a
+% pair (f, h)) | The paper defines a spring morphism as a pair (f, h) with f a
+% spectral map of the underlying spectral spaces (same direction) and h a ring
+% homomorphism (opposite direction) satisfying f^{-1}(d(a)) = d(h(a)) for all
+% a. Stated here on the bare spring triples (no category). Confirmed by user.
+\begin{definition}
+\label{def:SpringMorphism}
+\uses{def:SpringTriple, def:dOfA, def:SpectralMap}
+Let $(X, \{A_x\}, A)$ and $(X', \{A'_{x'}\}, A')$ be spring triples
+(\autoref{def:SpringTriple}). A \underline{morphism of springs} from
+$(X, \{A_x\}, A)$ to $(X', \{A'_{x'}\}, A')$ is a pair $(f, h)$ where
+\begin{enumerate}
+\item $f : X \to X'$ is a spectral map (\autoref{def:SpectralMap}), and
+\item $h : A' \to A$ is a ring homomorphism (pointing opposite to $f$),
+\end{enumerate}
+such that for every $a \in A'$,
+\[
+  f^{-1}\bigl(d(a)\bigr) \;=\; d\bigl(h(a)\bigr),
+\]
+where $d(\cdot)$ is as in \autoref{def:dOfA}.
+\end{definition}
+
+%-----------------------------------------------------------------------
+% H on morphisms (Hochster, Section 6, H-on-morphisms paragraph). Given a
+% morphism (f, r) of spaces with indeterminates, the paper builds a k-hom
+% h_0 : k[t_{E'}] -> k[t_E] by t(e') |-> t(r(e')), then the unique k-hom
+% h : A_{I'} -> A_I with h . eta = eta . h_0, and shows (f, h) is a spring
+% morphism H(I) -> H(I'). We promote the construction of h to a definition and
+% the spring-morphism property to a lemma.
+%-----------------------------------------------------------------------
+
+% DEVIATION: step_inserted | Hochster Sec 6, H-on-morphisms paragraph (the
+% k-hom h_0 : t(e') |-> t(r(e'))) | Confirmed by user.
+\begin{definition}
+\label{def:H_morphism_h0}
+\uses{def:JMorphism}
+Let $(f, r) : (X, E, g) \to (X', E', g')$ be a morphism of spaces with
+indeterminates. Let $K_I := k[t_e]_{e \in E}$ and $K_{I'} := k[t_{e'}]_{e' \in E'}$
+be the corresponding polynomial rings. The
+\underline{indeterminate-substitution homomorphism} of $(f, r)$ is the unique
+$k$-algebra homomorphism
+\[
+  h_0 \;:\; K_{I'} \longrightarrow K_I, \qquad h_0(t_{e'}) = t_{r(e')} \quad (e' \in E'),
+\]
+i.e.\ in Lean the map $\mathrm{MvPolynomial.aeval}\,(\lambda\, e' .\ \mathrm{MvPolynomial.X}\,(r\,e'))$.
+\end{definition}
+
+% DEVIATION: step_inserted | Hochster Sec 6, H-on-morphisms paragraph (the
+% induced ring hom h : A_{I'} -> A_I) | Confirmed by user.
+\begin{definition}
+\label{def:H_morphism}
+\uses{def:H_morphism_h0, def:WI_A, def:H}
+Let $(f, r) : (X, E, g) \to (X', E', g')$ be a morphism of spaces with
+indeterminates, and let $A := \mathrm{WI\_A}(k, (X,E,g))$,
+$A' := \mathrm{WI\_A}(k, (X',E',g'))$ be the ambient rings of the
+H-construction (\autoref{def:WI_A}). The \underline{H-construction on the
+morphism $(f, r)$} is the pair
+\[
+  H(f, r) \;:=\; (f, h),
+\]
+where $h : A' \to A$ is the unique ring homomorphism such that
+$h \circ \eta' = \eta \circ h_0$; here $\eta : K_I \to A$ and
+$\eta' : K_{I'} \to A'$ are the canonical surjections $t_e \mapsto T_e$ of the
+H-construction and $h_0$ is the indeterminate-substitution homomorphism of
+\autoref{def:H_morphism_h0}. (Concretely, $h$ restricts the pointwise
+substitution $h_0$ to the subring $A' \subseteq \prod_{x'} k[t_{e'}]_{e' \in E'}$,
+landing in $A$ by the injectivity of $r$.)
+\end{definition}
+
+\begin{lemma}
+\label{lem:H_morphism_isSpringMorphism}
+\uses{def:H_morphism, def:SpringMorphism, def:WI_springTriple, def:H}
+Let $(f, r) : (X, E, g) \to (X', E', g')$ be a morphism of spaces with
+indeterminates and $H(f, r) = (f, h)$ as in \autoref{def:H_morphism}. Then
+$(f, h)$ is a morphism of springs (\autoref{def:SpringMorphism}) from the
+spring triple $\mathrm{WI\_springTriple}(k, (X,E,g))$ of $H((X,E,g))$ to the
+spring triple $\mathrm{WI\_springTriple}(k, (X',E',g'))$ of $H((X',E',g'))$:
+for every $a \in A'$,
+\[
+  f^{-1}\bigl(d(a)\bigr) \;=\; d\bigl(h(a)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+\uses{def:H_morphism, def:JMorphism, def:WI_springTriple}
+It suffices, by the linearity and multiplicativity of $h$ and of evaluation,
+to verify the identity on the generators $T_{e'}$ of $A'$, where it follows
+from the compatibility condition $g(r(e')) = f^{-1}(g'(e'))$ of
+\autoref{def:JMorphism}: $d(T_{e'}) = g'(e')$ and $d(h(T_{e'})) = d(T_{r(e')})
+= g(r(e'))$, so $f^{-1}(d(T_{e'})) = f^{-1}(g'(e')) = g(r(e')) = d(h(T_{e'}))$.
+The general case reduces to monomials, then to generators, because $h_0$ takes
+distinct monomials to distinct monomials (here the injectivity of $r$ is used)
+and both sides convert products to intersections and sums to unions of the
+$d$-sets; one reduces to looking only at the generators $T_{e'}$, for which the
+identity has just been verified.
+\end{proof}
+
+%-----------------------------------------------------------------------
+% M on morphisms (Hochster, Proposition 2 and the paragraph after it). An
+% indexed-spring morphism (f, h) : A,v -> A',v' extends uniquely through each
+% A^n -> A'^n to a ring homomorphism M(h) : M(A') -> M(A), with f unchanged.
+% We promote M-on-morphisms to a definition and record the spring-morphism
+% property.
+%-----------------------------------------------------------------------
+
+% DEVIATION: step_inserted | Hochster Prop 2 and following paragraph (M on a
+% morphism) | The unique ring hom M(h) : M(A') -> M(A) induced by a spring
+% morphism. Confirmed by user.
+\begin{definition}
+\label{def:M_morphism}
+\uses{def:SpringMorphism, def:Extension, def:M, def:IndexedSpring}
+Let $(f, h)$ be a morphism of springs (\autoref{def:SpringMorphism}) between
+the underlying springs of two indexed springs $\mathbf{A}, v$ and
+$\mathbf{A'}, v'$, compatible with the indices in the sense that
+$v_p(h(a)) = v_{f(p)}(a)$ for all relevant $a$ and $p \in \sigma(X)$. The
+\underline{M-construction on the morphism $(f, h)$} is the pair
+\[
+  M(f, h) \;:=\; (f, M(h)),
+\]
+where $M(h) : M(\mathbf{A'}) \to M(\mathbf{A})$ is the unique ring
+homomorphism agreeing with $h$ on $A'$ and commuting with the adjunction of
+pointwise quotients $a \# b$ at every stage of the iterated extension
+(\autoref{def:M}); equivalently, $M(h)$ is obtained by extending $h$ inductively
+through each $A'^{n} \to A^{n}$ as in Hochster's Proposition 2. The spectral
+map component $f$ is unchanged.
+\end{definition}
+
+\begin{lemma}
+\label{lem:M_morphism_isSpringMorphism}
+\uses{def:M_morphism, def:SpringMorphism, def:M}
+With notation as in \autoref{def:M_morphism}, the pair $(f, M(h))$ is a
+morphism of springs from the spring of $M(\mathbf{A'})$ to the spring of
+$M(\mathbf{A})$: for every $a$ in the underlying ring of $M(\mathbf{A'})$,
+\[
+  f^{-1}\bigl(d(a)\bigr) \;=\; d\bigl(M(h)(a)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+\uses{def:M_morphism, def:SpringMorphism}
+The underlying ring of $M(\mathbf{A'})$ is the union $\bigcup_n A'^n$, and
+$M(h)$ agrees with $h$ on $A'$ and is built compatibly through each stage
+$A'^n \to A^n$. The identity $f^{-1}(d(a)) = d(M(h)(a))$ holds on $A'$ by
+\autoref{lem:H_morphism_isSpringMorphism}-style reasoning (it is the
+spring-morphism hypothesis on $(f, h)$), and propagates through each adjoined
+pointwise quotient $a \# b$ because $M(h)$ commutes with the adjunction and
+both $d(\cdot)$ and $f^{-1}$ commute with the relevant ring operations. Taking
+the union over $n$ gives the identity for every $a \in \bigcup_n A'^n$.
+\end{proof}
+
+\section{Naturality of $\Phi$ and the morphism inversion}
+\label{sec:inversion}
+
+% DEVIATION: step_inserted | bridging API (naturality of Phi) | The square
+% relating the canonical maps Phi of two springs to a spring morphism (f, h)
+% via Spec h = comap h. Not present in SectionThree's API surface but required
+% to conclude the morphism inversion. Confirmed by user.
+\begin{lemma}
+\label{lem:Phi_naturality}
+\uses{def:SpringMorphism, def:Phi, def:WI_springTriple}
+Let $(f, h)$ be a morphism of springs from $(X, \{A_x\}, A)$ to
+$(X', \{A'_{x'}\}, A')$ (\autoref{def:SpringMorphism}), with canonical maps
+$\Phi : X \to \mathrm{Spec}\,A$ and $\Phi' : X' \to \mathrm{Spec}\,A'$
+(\autoref{def:Phi}). Then the square
+\[
+  \mathrm{Spec}\,h \circ \Phi \;=\; \Phi' \circ f
+\]
+commutes, where $\mathrm{Spec}\,h := \mathrm{comap}\,h : \mathrm{Spec}\,A \to \mathrm{Spec}\,A'$
+is the continuous map induced by $h : A' \to A$.
+\end{lemma}
+\begin{proof}
+\uses{def:SpringMorphism, def:Phi}
+For $x \in X$, both sides are prime ideals of $A'$. By
+\autoref{def:Phi}, $(\Phi\,x).\mathrm{asIdeal} = \{a \in A \mid a(x) = 0\}$,
+and $(\mathrm{comap}\,h)(\Phi\,x).\mathrm{asIdeal} = h^{-1}(\{a \in A \mid a(x) = 0\})
+= \{a' \in A' \mid h(a')(x) = 0\}$. On the other side,
+$(\Phi'\,(f\,x)).\mathrm{asIdeal} = \{a' \in A' \mid a'(f\,x) = 0\}$. These two
+ideals coincide because the spring-morphism identity
+$f^{-1}(d(a')) = d(h(a'))$ of \autoref{def:SpringMorphism} says exactly that,
+for every $a' \in A'$ and every $x \in X$, $h(a')(x) = 0 \iff a'(f\,x) = 0$.
+Hence the underlying maps agree pointwise, and the square commutes.
+\end{proof}
+
+%-----------------------------------------------------------------------
+% The root theorem. Given a spectral map f : X -> Y, equip X with its
+% tautological indeterminate structure and Y with the X-indexed structure;
+% apply H and M to the G_0-morphism of f to obtain a ring hom on the M-rings;
+% the object inversion (thm:HochsterMain / MAffine / lem:AffineSpring_homeo)
+% gives the homeomorphisms; lem:Phi_naturality transports f to Spec h.
+%-----------------------------------------------------------------------
+
+% DEVIATION: step_inserted | Hochster Sec 7, Theorem 6, first statement
+% (morphism half) | The root theorem of this section. Confirmed by user.
+\begin{theorem}
+\label{thm:MorphismInversion}
+\uses{def:SpectralMap, def:G0_dom, def:G0_cod, def:G0_morphism, def:H,
+  def:H_morphism, def:M, def:M_morphism, lem:Phi_naturality,
+  lem:AffineSpring_homeo, MAffine, thm:HochsterMain, lem:G0_cod_isSWI}
+Let $X$ and $Y$ be spectral spaces and $f : X \to Y$ a spectral map
+(\autoref{def:SpectralMap}). Then there exist reduced commutative rings $A$
+and $B$, homeomorphisms
+\[
+  \alpha : X \xrightarrow{\ \simeq\ } \mathrm{Spec}\,A,
+  \qquad
+  \beta : Y \xrightarrow{\ \simeq\ } \mathrm{Spec}\,B,
+\]
+and a ring homomorphism $h : B \to A$, such that $f$ is realised by
+$\mathrm{Spec}\,h$ under these identifications:
+\[
+  \mathrm{Spec}\,h \circ \alpha \;=\; \beta \circ f,
+\]
+where $\mathrm{Spec}\,h := \mathrm{comap}\,h : \mathrm{Spec}\,A \to \mathrm{Spec}\,B$.
+\end{theorem}
+\begin{proof}
+\uses{def:G0_dom, def:G0_cod, def:G0_morphism, def:H, def:H_morphism, def:M,
+  def:M_morphism, lem:H_morphism_isSpringMorphism, lem:M_morphism_isSpringMorphism,
+  lem:Phi_naturality, lem:AffineSpring_homeo, MAffine, lem:G0_cod_isSWI}
+Fix any field $k$. Equip $X$ with its tautological indeterminate structure
+$I := (X, Q(X), \mathrm{id}_{Q(X)})$ (\autoref{def:G0_dom}) and $Y$ with the
+$X$-indexed indeterminate structure $I' := (Y, Q(X) \times Q(Y), \pi)$
+(\autoref{def:G0_cod}); the latter is a space with indeterminates by
+\autoref{lem:G0_cod_isSWI}. Let $(f, \rho) : I \to I'$ be the $G_0$-morphism
+of $f$ (\autoref{def:G0_morphism}).
+
+Apply the H-construction to $I$ and $I'$: by \autoref{def:H} these are simple
+indexed springs $H(I)$ and $H(I')$, and by \autoref{def:H_morphism} the
+$G_0$-morphism induces $H(f, \rho) = (f, h_H)$, a morphism of springs by
+\autoref{lem:H_morphism_isSpringMorphism}. Apply the M-construction: by
+\autoref{def:M_morphism} we obtain $M(f, h_H) = (f, h)$ where
+$h := M(h_H) : M(H(I')) \to M(H(I))$, a morphism of springs by
+\autoref{lem:M_morphism_isSpringMorphism}.
+
+Let $A$ be the underlying ring of $M(H(I))$ and $B$ the underlying ring of
+$M(H(I'))$; both are reduced. By \autoref{MAffine}, $M(H(I))$ and $M(H(I'))$
+are affine springs over $X$ and $Y$ respectively, so by
+\autoref{lem:AffineSpring_homeo} their canonical maps are homeomorphisms
+\[
+  \alpha := \Phi : X \xrightarrow{\ \simeq\ } \mathrm{Spec}\,A,
+  \qquad
+  \beta := \Phi' : Y \xrightarrow{\ \simeq\ } \mathrm{Spec}\,B.
+\]
+Finally, $(f, h)$ is a morphism of springs, so by \autoref{lem:Phi_naturality}
+$\mathrm{Spec}\,h \circ \Phi = \Phi' \circ f$, i.e.\
+$\mathrm{Spec}\,h \circ \alpha = \beta \circ f$, with
+$\mathrm{Spec}\,h = \mathrm{comap}\,h : \mathrm{Spec}\,A \to \mathrm{Spec}\,B$.
+This exhibits $f$ as $\mathrm{Spec}\,h$ under $\alpha, \beta$, as required.
+\end{proof}
+
+% BLUEPRINT-REF: thm:MorphismInversion -> 5d1f25b0-92fd-44e6-820e-347270326e3a:thm:HochsterMain
+% BLUEPRINT-REF: thm:MorphismInversion -> 5d1f25b0-92fd-44e6-820e-347270326e3a:lem:AffineSpring_homeo
+% BLUEPRINT-REF: thm:MorphismInversion -> 0bb5df29-9f74-4f83-8a5a-31202eec8d78:MAffine
+% BLUEPRINT-REF: def:H_morphism -> 5d1f25b0-92fd-44e6-820e-347270326e3a:def:H
+% BLUEPRINT-REF: def:H_morphism -> 5d1f25b0-92fd-44e6-820e-347270326e3a:def:WI_A
+% BLUEPRINT-REF: lem:H_morphism_isSpringMorphism -> 5d1f25b0-92fd-44e6-820e-347270326e3a:def:WI_springTriple
+% BLUEPRINT-REF: def:M_morphism -> 0bb5df29-9f74-4f83-8a5a-31202eec8d78:def:M
+% BLUEPRINT-REF: def:M_morphism -> e5e596c4-d5ed-4354-b9f6-4d93863974ea:def:Extension
+% BLUEPRINT-REF: def:M_morphism -> e5e596c4-d5ed-4354-b9f6-4d93863974ea:def:IndexedSpring
+% BLUEPRINT-REF: def:SpringMorphism -> 4bdfc693-2c18-4fcd-8c24-dad7dc805fdd:def:SpringTriple
+% BLUEPRINT-REF: def:SpringMorphism -> 4bdfc693-2c18-4fcd-8c24-dad7dc805fdd:def:dOfA
+% BLUEPRINT-REF: lem:Phi_naturality -> 4bdfc693-2c18-4fcd-8c24-dad7dc805fdd:def:Phi
+% BLUEPRINT-REF: def:JMorphism -> 5d1f25b0-92fd-44e6-820e-347270326e3a:def:SpaceWithIndeterminates
+% BLUEPRINT-REF: def:JMorphism -> 5b6a6341-7563-4bac-96b4-80c5be704fd1:def:SpectralMap
+% BLUEPRINT-REF: thm:MorphismInversion -> 5b6a6341-7563-4bac-96b4-80c5be704fd1:lem:SpecMapIff
+
+% External-label stubs for hyperref. These labels are *imported* from the
+% SectionOne ... SectionSix blueprints via the profile system; the dummy
+% declarations below exist only so that \autoref{} can resolve during local
+% pdflatex compilation. The formalization pipeline ignores this appendix and
+% resolves the labels through the profile.
+\appendix
+\section*{External label stubs (profile-imported from SectionOne / SectionTwo / SectionThree / SectionFour / SectionFive / SectionSix)}\label{sec:external-stubs}
+\phantomsection\label{SpectralSpace}\textit{See SectionOne / SectionTwo, \texttt{SpectralSpace}.}\\
+\phantomsection\label{def:SpectralMap}\textit{See SectionTwo, \texttt{IsSpectralMap}.}\\
+\phantomsection\label{SpecMapIff}\textit{See SectionTwo, \texttt{SpecMapIff}.}\\
+\phantomsection\label{def:Spring}\textit{See SectionThree, \texttt{def:Spring}.}\\
+\phantomsection\label{def:SpringTriple}\textit{See SectionThree, \texttt{def:SpringTriple}.}\\
+\phantomsection\label{def:Phi}\textit{See SectionThree, \texttt{def:Phi}.}\\
+\phantomsection\label{def:AffineSpring}\textit{See SectionThree, \texttt{def:AffineSpring}.}\\
+\phantomsection\label{def:dOfA}\textit{See SectionThree, \texttt{def:dOfA}.}\\
+\phantomsection\label{def:Extension}\textit{See SectionFour, \texttt{def:Extension}.}\\
+\phantomsection\label{def:IndexedSpring}\textit{See SectionFour, \texttt{def:IndexedSpring}.}\\
+\phantomsection\label{def:M}\textit{See SectionFive, \texttt{def:M}.}\\
+\phantomsection\label{MAffine}\textit{See SectionFive, \texttt{MAffine}.}\\
+\phantomsection\label{def:SpaceWithIndeterminates}\textit{See SectionSix, \texttt{def:SpaceWithIndeterminates}.}\\
+\phantomsection\label{def:WI_A}\textit{See SectionSix, \texttt{def:WI\_A}.}\\
+\phantomsection\label{def:WI_Ax}\textit{See SectionSix, \texttt{def:WI\_Ax}.}\\
+\phantomsection\label{def:WI_springTriple}\textit{See SectionSix, \texttt{def:WI\_springTriple}.}\\
+\phantomsection\label{def:H}\textit{See SectionSix, \texttt{def:H}.}\\
+\phantomsection\label{lem:AffineSpring_homeo}\textit{See SectionSix, \texttt{lem:AffineSpring\_homeo}.}\\
+\phantomsection\label{thm:HochsterMain}\textit{See SectionSix, \texttt{thm:HochsterMain}.}
+
+\end{document}
