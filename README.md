@@ -1,8 +1,8 @@
 # Hochster
 
-This repository contains an autoformalised proof of Hochster's theorem. The folder `Hochster/` contains the `.lean` files whilst `tex/` contains the original informal source corresponding to each section. The informal text was written by Fangming Li, whilst the "enhanced" versions in `tex-enhanced/` were written by the agent. 
+This repository contains an autoformalised proof of Hochster's theorem. The folder `Hochster/` contains the `.lean` files whilst `tex/` contains the original informal source corresponding to each section. The informal text was written by Fangming Li, whilst the "enhanced" versions in `tex-enhanced/` were written by the agent.
 
-Sections 1-6 contain the proof for the inverse map on objects. Section 7 goes beyond the content of `1tex/` and proves the inverse on morphisms.
+Sections 1-6 contain the proof for the inverse map on objects. Section 7 goes beyond the content of `tex/` and proves the inverse on morphisms.
 
 | Section | Wall | Active | Total | Orig | Aux | Defs | Lems | Thms | LoC | LoC (no comments) |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -23,7 +23,7 @@ Here we give a list of the key theorems and definitions made in each file and th
 
 This section introduces the patch topology and proves that it is both compact and Hausdorff.
 
-- `patchTopology`: definition of the patch topology - the smallest topology on a space containing all compact open sets and their complements. 
+- `patchTopology`: definition of the patch topology - the smallest topology on a space containing all compact open sets and their complements.
 - `patch_topology_hausdorff` + `patch_topology_compact`: Theorem 1 of the original paper. The patch topology on a spectral space is Hausdorff and compact.
 
 This section contains some general results about spectral spaces and the patch topology.
