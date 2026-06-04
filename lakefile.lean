@@ -10,3 +10,9 @@ require "mathlib" from
 @[default_target]
 lean_lib Hochster where
   globs := #[.one `Hochster, .submodules `Hochster]
+
+lean_lib Challenge where
+  globs := #[.one `Challenge]
+
+lean_lib Solution where
+  globs := #[.one `Solution]
