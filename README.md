@@ -96,3 +96,21 @@ This section is an extension of the original `.tex` files and proves Hochster's 
 - `mInducedHom_maps_iteratedExtension`: Given `SpringMorphism`'s, we can form morphisms on their `IteradedExtension`'s.
 - `M_morphism`: The `M` construction but for morphisms.
 - `MorphismInversion`: Given a morphism `f : X -> Y` of spectral spaces, we can find reduced commutative rings `A`, `B` with `α X ≃ Spec A`, `β : Y ≃ Spec B` and a map `h : A -> B` such that `Spec h ∘ α = β ∘ f`.
+
+## Comparator
+
+The project has been verified by the [comparator](https://github.com/leanprover/comparator) tool. Running:
+
+```bash
+scripts/comparator.sh path/to/comparator
+```
+
+produces the following accepted output:
+
+```
+Build completed successfully (8035 jobs).
+Exporting #[Objects, Morphisms, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from Solution
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!
+```
