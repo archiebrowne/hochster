@@ -31,7 +31,7 @@ This section contains some general results about spectral spaces and the patch t
 - `SpecMapIff`: A map `f` is spectral if and only if it is continuous in both the original and patch topologies.
 - `SpecImPat`: If `f` is a spectral map, then its image is a patch.
 - `isPatch_isSpectralSpace`: patches of spectral spaecs are themselves spectral spaces.
-- `spectral_subspace_isCompact_isOpen_iff_trace`: the first corollary in the original paper stating that 
+- `spectral_subspace_isCompact_isOpen_iff_trace`: the first corollary in the original paper stating that.
 - `PatTopEqInd`: If `X` is a spectral subspace of `Y`, then the patch topology on `X` is the same as that induced on `X` by the patch topology on `Y`.
 - `MemPatCl`: For `X` a spectral space with a patch `Y`, a point `x` lies in the closure of `Y` if and only if there is come `y` in `Y` which has `x` in its closure.
 
@@ -40,8 +40,8 @@ This section contains some general results about spectral spaces and the patch t
 Here springs, affine springs and Theorem 2 of the original paper are introcuced.
 
 - `Spring`: The definition of a spring. In the original text, no inclusion map of `X` into `Spec A` is explicitely stated. Here however, `Spring.toFun` encodes this and asserts `IsEmbedding` for this map.
-- `zOfA`, `dOfA`: these are the `z(a)`, `d(a)` of the original paper. 
-- `SpringTriple`: An alternative formulation of a spring as a triple `(A, {A_x}_x, X)`. 
+- `zOfA`, `dOfA`: these are the `z(a)`, `d(a)` of the original paper.
+- `SpringTriple`: An alternative formulation of a spring as a triple `(A, {A_x}_x, X)`.
 - `TripleOfSpring`: Go from a `Spring` to a `SpringTriple`.
 - `springConditions_Phi`: Given a `SpringTriple`, this is the embedding of `X` into `Spec A`, in order that we can get a `Spring`...
 - `SpringOfTriple`: given a `SpringTriple`, the corresponding `Spring`.
@@ -50,7 +50,7 @@ Here springs, affine springs and Theorem 2 of the original paper are introcuced.
 
 ### `SectionFour`
 
-This section introduces indexed springs, extensions, the hash mmap `a # b` and index connditions upon which `a # b` induces an extension on a spring. 
+This section introduces indexed springs, extensions, the hash mmap `a # b` and index connditions upon which `a # b` induces an extension on a spring.
 
 - `SigmaSpec`: This is `\sigma(X)` from the paper.
 - `DyadicImage`: The assertion that a multiplicative `NNRat` valued valuation has all values equal to `1 / (2 ^ n)` for some `n`.
