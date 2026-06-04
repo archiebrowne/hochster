@@ -1,8 +1,15 @@
-# Hochster
+# Hochster's theorem
+
+A Lean 4 / Mathlib formalization of the main result of
+
+> M. Hochster, *Prime ideal structure in commutative rings*,
+> Transactions of the American Mathematical Society **142** (1969), 43–60.
 
 This repository contains an autoformalised proof of Hochster's theorem. The folder `Hochster/` contains the `.lean` files whilst `tex/` contains the original informal source corresponding to each section. The informal text was written by Fangming Li, whilst the "enhanced" versions in `tex-enhanced/` were written by the agent.
 
 Sections 1-6 contain the proof for the inverse map on objects. Section 7 goes beyond the content of `tex/` and proves the inverse on morphisms.
+
+## Statistics
 
 | Section | Wall | Active | Total | Orig | Aux | Defs | Lems | Thms | LoC | LoC (no comments) |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -97,15 +104,25 @@ This section is an extension of the original `.tex` files and proves Hochster's 
 - `M_morphism`: The `M` construction but for morphisms.
 - `MorphismInversion`: Given a morphism `f : X -> Y` of spectral spaces, we can find reduced commutative rings `A`, `B` with `α X ≃ Spec A`, `β : Y ≃ Spec B` and a map `h : A -> B` such that `Spec h ∘ α = β ∘ f`.
 
-## Comparator
+## Comparator verification
 
-The project has been verified by the [comparator](https://github.com/leanprover/comparator) tool. Running:
+The repository includes comparator-facing wrapper files for the headline theorems:
 
-```bash
-scripts/comparator.sh path/to/comparator
+* trusted challenge file/module: [`Challenge.lean`](Challenge.lean) / `Challenge` (imports only Mathlib) — also viewable in the [live Lean playground](https://live.lean-lang.org/#codez=PQWgUAwg9gDgngJwJYHMAWAXABACgMYCUWATAAzEBsWAggnmkgEYCGANgCZYBCCUA7gDsApgDoarVlmToMAZylDZQhADch7EWABKQ1kOZLOAVwHtlNGM3pCSI0llZI8QgUqwGsZ2XmSN1WJAEsDDQbADMkPSwAGQBJCABRADkAZQTNEGAwJABbGCgEbABZZhDHRjAwUABCMABiLGg85gRSgqx6Nj0BFHD2gAkoelkMZQByeRChAqEcyoAVBnkkSdCOtC6XXqwIqLD2gAM9ZgEYXjUEYDwoZtaMAoOxLFjsXPzC+SgBVjgsErKmAAadymLAjUqKMCMKAhYJrKCMABWQjw2BOnByBRgSxyAQEF1kSC+cOmCFmsgyWTAJiQBJsRkqoEaN0sd3anQkWxs4NGORcGAAXFgEhdfrIYCiMK1JOKrDYVlg0DdppiEGgYE5glASVgzrluRLUQgjHMoGEwcqOjcjBhSrSbMgemJMmApjNcQB5JGS+Q4AAaWCF8zgEqwRiIAG15rAoKwoCgnGwUpZnFg/QBdLAR5OS6XJuVpzMCsBYUtYQDARLgtIGsMHQ+HcAB9GtNHJaQIoLBaAjApJfWYwDC/f1YQDCRIAcgiwAAVkHyc0aTV2iAKALwWhAIOCMkDM25tBDrTY9bm23n8oUi5Riw1SthYHLMGBYPwYPhCFxgm/Sz9y+TXDeKPkpiTNqzBgI6nZKpiqrYisuIvm+H5TO4siyEMSAQpw1w5DkNp2moUgdhSWAum6ZK4kUWI4vIADeAZBiG9IAL5YDRACaNZ1sxJZllGMZxgmeBJimNgZlm863qw+apmJfH5AJiZSSJWBsZm2ZfsJBaqTxpY4OaQoBoASYQqUQOBoPpzyyBJ0olE+YTLjpFa4NQnGMWGplcK59amc2Qqtu2PQ0D5LY3G2HbcAQjm6b5lk6OwRjOJw1DBUKsSyHFCX+FwkVlmWOCAI3ANYBhO06zkI1mLsluCAE3ANYcSVM76hVuLZbgaA1p5hkANQAFRBYCUVlo1c5fiaIjYY+ipYIAGERYIVa61bN+lrmhG5bkAA)
+* solution wrapper file/module: [`Solution.lean`](Solution.lean) / `Solution`
+* config: [`comparator/hochster.json`](comparator/hochster.json)
+
+Use a `leanprover/comparator` checkout whose toolchain matches this project (currently the
+`v4.28.0` tag), plus `landrun` on `PATH`:
+
+```sh
+COMPARATOR_DIR=$(mktemp -d /tmp/comparator.XXXXXX)
+git clone https://github.com/leanprover/comparator "$COMPARATOR_DIR"
+git -C "$COMPARATOR_DIR" checkout v4.28.0
+scripts/comparator.sh "$COMPARATOR_DIR"
 ```
 
-produces the following accepted output:
+Output:
 
 ```
 Build completed successfully (8035 jobs).
