@@ -1,0 +1,131 @@
+# formalization.yaml (v0.1): repo-root metadata for formalization projects.
+# Schema: https://github.com/mathlib-initiative/formalization.yaml
+
+version: "v0.1"
+
+# project - the formalization itself (not the source).
+project:
+  name: "Hochster's theorem (Lean 4 / Mathlib formalization)"
+  authors:
+    - "Archibald Browne"
+  license: "Apache-2.0"
+
+# sources - what was formalized.
+sources:
+  - title: "Prime ideal structure in commutative rings"
+    authors: ["Melvin Hochster"]
+    id: "doi:10.1090/S0002-9947-1969-0251026-X"
+    type: "article"
+    license: "all-rights-reserved"
+    author_contacted: "no"
+    prior_work: ""
+
+# project status
+status:
+  scope: >-
+    The headline result (paper Theorem 6, `HochsterMain`): every spectral space is homeomorphic
+    to the prime spectrum of a commutative ring. Additionally, the morphism inversion theorem
+    (`MorphismInversion`): every spectral map between spectral spaces is induced by a ring
+    homomorphism between the associated commutative rings. Sections 1–6 prove the inverse on
+    objects; Section 7 extends the result to morphisms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  # `#print axioms Objects` / `#print axioms Morphisms`
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "HochsterMain"
+      file: "Hochster/SectionSix.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator/hochster.json"
+    - declaration: "MorphismInversion"
+      file: "Hochster/SectionSeven.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator/hochster.json"
+
+# how it was produced
+automation: *TODO*
+
+# fidelity
+fidelity:
+  divergences: >-
+    Scope: the formalization covers Hochster's characterization of spectral spaces as prime
+    spectra of commutative rings (paper Theorem 6) and the morphism inversion (Section 7,
+    extending beyond the original paper). Modeling choices: multiplicative NNRat-valued
+    valuations are used in place of the paper's additive valuations (mathematically equivalent
+    but requiring reformulated statements). The `Spring` definition includes an explicit
+    embedding map `Spring.toFun` with `IsEmbedding`, whereas the original text leaves the
+    inclusion implicit. Section 7 (morphisms) goes beyond the content of the original `.tex`
+    source.
+
+# review status
+review:
+  status: "self-assessed"
+  reviewers: ["Archibald Browne"]
+  notes: >-
+    Verified by the leanprover/comparator tool (Lean's independent type-checking kernel
+    accepts the solution). `lake build` is clean. `#print axioms` reports only Lean's
+    standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+
+# alignment - how source statements map to formal declarations.
+alignment:
+  statements:
+    - source: "Theorem 1 (patch topology is compact Hausdorff)"
+      lean: "patch_topology_hausdorff, patch_topology_compact"
+      module: "Hochster.SectionOne"
+      status: "proved"
+    - source: "Corollary (spectral subspace compact open sets are traces)"
+      lean: "spectral_subspace_isCompact_isOpen_iff_trace"
+      module: "Hochster.SectionOne"
+      status: "proved"
+    - source: "Spectral map iff continuous in both topologies"
+      lean: "SpecMapIff"
+      module: "Hochster.SectionOne"
+      status: "proved"
+    - source: "Spectral image is a patch"
+      lean: "SpecImPat"
+      module: "Hochster.SectionOne"
+      status: "proved"
+    - source: "Patches of spectral spaces are spectral"
+      lean: "isPatch_isSpectralSpace"
+      module: "Hochster.SectionOne"
+      status: "proved"
+    - source: "Patch topology on subspace equals induced patch topology"
+      lean: "PatTopEqInd"
+      module: "Hochster.SectionOne"
+      status: "proved"
+    - source: "Membership in patch closure characterization"
+      lean: "MemPatCl"
+      module: "Hochster.SectionOne"
+      status: "proved"
+    - source: "Theorem 2 (affine condition for springs)"
+      lean: "AffineCondition"
+      module: "Hochster.SectionThree"
+      status: "proved"
+    - source: "Theorem 3 (index conditions for a # b inducing an extension)"
+      lean: "InduceExt"
+      module: "Hochster.SectionFour"
+      status: "proved"
+    - source: "Theorem 4 (M(A) is affine if A is simple)"
+      lean: "MAffine"
+      module: "Hochster.SectionFive"
+      status: "proved"
+    - source: "Theorem 6 (every spectral space is Spec of a commutative ring)"
+      lean: "HochsterMain"
+      module: "Hochster.SectionSix"
+      status: "proved"
+    - source: "Morphism inversion (every spectral map is induced by a ring homomorphism)"
+      lean: "MorphismInversion"
+      module: "Hochster.SectionSeven"
+      status: "proved"
+      note: "Extends beyond the original paper's content."
