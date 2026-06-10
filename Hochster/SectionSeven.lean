@@ -1200,9 +1200,7 @@ theorem hMorphism_d_eq_on_generators.{u, v} {X : Type u} {X' : Type u}
                (WI_springTriple k W).incl
                    (h ⟨WI_Te k W' e', Subring.subset_closure (Set.mem_union_right _ ⟨e', rfl⟩)⟩) x
                  = (WI_springTriple k W).incl ⟨WI_Te k W (m.r e'), hmemR⟩ x := by
-             rw [WI_springTriple_incl_apply, WI_springTriple_incl_apply]
-             congr 1
-             rw [hh e']
+             grind
            rw [hincl_eq]
            -- now: incl_W' ⟨T_{e'},_⟩ (m.f x) ≠ 0 ↔ incl_W ⟨T_{r e'},_⟩ x ≠ 0
            rw [deep_incl_WI_Te_ne_zero_iff, deep_incl_WI_Te_ne_zero_iff]

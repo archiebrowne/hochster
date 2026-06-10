@@ -877,10 +877,7 @@ theorem PatTopEqInd
                     IsCompact ((Subtype.val : X → Y) ⁻¹' V)) :=
         (spectral_subspace_isCompact_isOpen_iff_trace hi
           ((Subtype.val : X → Y) ⁻¹' V)).mpr ⟨V, hVO, hVC, rfl⟩
-      refine Or.inr ⟨(Subtype.val : X → Y) ⁻¹' V, hVpre.1, hVpre.2, ?_⟩
-      rw [← ht_eq, htV]
-      ext z
-      simp
+      grind
 
 
 end

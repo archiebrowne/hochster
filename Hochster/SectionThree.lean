@@ -554,10 +554,7 @@ lemma springConditions_Phi_isEmbedding {X A : Type*} {Ax : X → Type*}
 
   set Φ : X → PrimeSpectrum A := springConditions_Phi t with hΦ_def
   have hΦ_asIdeal : ∀ x : X, ((Φ x).asIdeal : Set A) = { a : A | t.incl a x = 0 } := by
-    intro x
-    rw [hΦ_def, springConditions_Phi_asIdeal t x]
-    ext a
-    simp [springConditions_kernelIdeal, RingHom.mem_ker]
+    grind
   have hd : ∀ a : A,
       { x : X | t.incl a x ≠ 0 } = Φ ⁻¹' (PrimeSpectrum.basicOpen a : Set (PrimeSpectrum A)) := by
     intro a
@@ -652,10 +649,7 @@ lemma springConditions_Phi_isPatch {X A : Type*} {Ax : X → Type*}
 
   set Φ : X → PrimeSpectrum A := springConditions_Phi t with hΦ_def
   have hΦ_asIdeal : ∀ x : X, ((Φ x).asIdeal : Set A) = { a : A | t.incl a x = 0 } := by
-    intro x
-    rw [hΦ_def, springConditions_Phi_asIdeal t x]
-    ext a
-    simp [springConditions_kernelIdeal, RingHom.mem_ker]
+    grind
   have hd : ∀ a : A,
       { x : X | t.incl a x ≠ 0 } = Φ ⁻¹' (PrimeSpectrum.basicOpen a : Set (PrimeSpectrum A)) := by
     intro a
@@ -722,10 +716,7 @@ lemma springConditions_Phi_isDense {X A : Type*} {Ax : X → Type*}
 
   set Φ : X → PrimeSpectrum A := springConditions_Phi t with hΦ_def
   have hΦ_asIdeal : ∀ x : X, ((Φ x).asIdeal : Set A) = { a : A | t.incl a x = 0 } := by
-    intro x
-    rw [hΦ_def, springConditions_Phi_asIdeal t x]
-    ext a
-    simp [springConditions_kernelIdeal, RingHom.mem_ker]
+    grind
   rw [(PrimeSpectrum.isTopologicalBasis_basic_opens).dense_iff]
   rintro U ⟨a, rfl⟩ hUne
   -- Goal: (↑(D a) ∩ Set.range Φ).Nonempty.
@@ -886,9 +877,7 @@ lemma springConditions_Phi_carrier {X A : Type*} {Ax : X → Type*}
     (t : SpringTriple X A Ax) (x : X) :
     ((springConditions_Phi t x).asIdeal : Set A) = { a : A | t.incl a x = 0 } := by
 
-  rw [springConditions_Phi_asIdeal]
-  ext a
-  simp [springConditions_kernelIdeal, RingHom.mem_ker]
+  grind
 
 
 end
@@ -1278,9 +1267,7 @@ theorem SpringConditions {X A : Type*} {Ax : X → Type*}
   -- The kernel-ideal carrier characterisation is `rfl`-shaped.
   have h_kernel_carrier :
       ∀ x : X, (springConditions_kernelIdeal t x : Set A) = { a : A | incl a x = 0 } := by
-    intro x
-    ext a
-    simp [springConditions_kernelIdeal, RingHom.mem_ker, t]
+    grind
   refine ⟨?_, ?_, ?_, ?_⟩
   · -- (1) Prime ideal at each x.
     intro x

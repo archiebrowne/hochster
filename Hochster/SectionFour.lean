@@ -911,22 +911,7 @@ lemma induceExt_dOfR_eq
         rw [hax_zero, zero_div, zero_pow hi, mul_zero]
       rw [Finset.sum_eq_single 0 h_only_zero (by intro h; simp at h)]
       simp [hax_zero]
-    constructor
-    · -- r x ≠ 0 → (coeff 0 ≠ 0 ∧ a x = 0) ∨ (c x ≠ 0 ∧ a x ≠ 0)
-      intro hr_ne
-      left
-      refine ⟨?_, ha⟩
-      rw [hrx_eq] at hr_ne
-      intro hc0
-      apply hr_ne
-      rw [hc0, map_zero]
-    · -- Reverse direction.
-      rintro (⟨hcoeff0, _⟩ | ⟨_, ha'⟩)
-      · rw [hrx_eq]
-        intro hcontra
-        apply hcoeff0
-        exact (hφ_eq_zero x _).mp hcontra
-      · exact absurd ha ha'
+    grind
   · -- Case: t.incl a x ≠ 0.
     -- Then t.incl b x ≠ 0 (contrapositive of h_zb_sub_za).
     have hb : t.incl b x ≠ 0 := fun hbz => ha (h_zb_sub_za x hbz)
@@ -956,22 +941,7 @@ lemma induceExt_dOfR_eq
       rw [this]
       field_simp
     -- Now: r x ≠ 0 ↔ φ x (t.incl c x) ≠ 0 ↔ t.incl c x ≠ 0.
-    constructor
-    · intro hr_ne
-      right
-      refine ⟨?_, ha⟩
-      intro hcz
-      apply hr_ne
-      have : φ x (t.incl c x) = 0 := by rw [hcz, map_zero]
-      rw [← hkey] at this
-      exact (mul_eq_zero.mp this).resolve_right hφb_pow_ne
-    · rintro (⟨_, ha'⟩ | ⟨hc_ne, _⟩)
-      · exact absurd ha' ha
-      · intro hr_zero
-        apply hc_ne
-        have : r x * (φ x (t.incl b x)) ^ n = 0 := by rw [hr_zero, zero_mul]
-        rw [hkey] at this
-        exact (hφ_eq_zero x _).mp this
+    grind
 
 
 end
@@ -1051,17 +1021,7 @@ lemma induceExt_zOfR_eq_a
         rw [hax_zero, zero_div, zero_pow hi, mul_zero]
       rw [Finset.sum_eq_single 0 h_only_zero (by intro h; simp at h)]
       simp [hax_zero]
-    constructor
-    · -- r x = 0 → (coeff 0 = 0 ∧ a x = 0) ∨ (c x = 0 ∧ a x ≠ 0)
-      intro hr_zero
-      left
-      refine ⟨?_, ha⟩
-      rw [hrx_eq] at hr_zero
-      exact (hφ_eq_zero x _).mp hr_zero
-    · -- Reverse direction.
-      rintro (⟨hcoeff0, _⟩ | ⟨_, ha'⟩)
-      · rw [hrx_eq, hcoeff0, map_zero]
-      · exact absurd ha ha'
+    grind
   · -- Case: t.incl a x ≠ 0.
     -- Then t.incl b x ≠ 0 (contrapositive of h_zb_sub_za).
     have hb : t.incl b x ≠ 0 := fun hbz => ha (h_zb_sub_za x hbz)
@@ -1088,19 +1048,7 @@ lemma induceExt_zOfR_eq_a
       rw [this]
       field_simp
     -- Now: r x = 0 ↔ φ x (t.incl c x) = 0 ↔ t.incl c x = 0.
-    constructor
-    · intro hr_zero
-      right
-      refine ⟨?_, ha⟩
-      have : r x * (φ x (t.incl b x)) ^ n = 0 := by rw [hr_zero, zero_mul]
-      rw [hkey] at this
-      exact (hφ_eq_zero x _).mp this
-    · rintro (⟨_, ha'⟩ | ⟨hc_zero, _⟩)
-      · exact absurd ha' ha
-      · -- c x = 0, want r x = 0
-        have hφc : φ x (t.incl c x) = 0 := by rw [hc_zero, map_zero]
-        rw [← hkey] at hφc
-        exact (mul_eq_zero.mp hφc).resolve_right hφb_pow_ne
+    grind
 
 
 end
@@ -1181,17 +1129,7 @@ lemma induceExt_zOfR_eq_b
         rw [hax_zero, zero_div, zero_pow hi, mul_zero]
       rw [Finset.sum_eq_single 0 h_only_zero (by intro h; simp at h)]
       simp [hax_zero]
-    constructor
-    · -- r x = 0 → (coeff 0 = 0 ∧ b x = 0) ∨ (c x = 0 ∧ b x ≠ 0)
-      intro hr_zero
-      left
-      refine ⟨?_, hb⟩
-      rw [hrx_eq] at hr_zero
-      exact (hφ_eq_zero x _).mp hr_zero
-    · -- Reverse direction.
-      rintro (⟨hcoeff0, _⟩ | ⟨_, hb'⟩)
-      · rw [hrx_eq, hcoeff0, map_zero]
-      · exact absurd hb hb'
+    grind
   · -- Case: t.incl b x ≠ 0.
     have hφb_ne : φ x (t.incl b x) ≠ 0 := fun h => hb ((hφ_eq_zero x _).mp h)
     have hφb_pow_ne : (φ x (t.incl b x)) ^ n ≠ 0 := pow_ne_zero n hφb_ne
@@ -1216,19 +1154,7 @@ lemma induceExt_zOfR_eq_b
       rw [this]
       field_simp
     -- Now: r x = 0 ↔ φ x (t.incl c x) = 0 ↔ t.incl c x = 0.
-    constructor
-    · intro hr_zero
-      right
-      refine ⟨?_, hb⟩
-      have : r x * (φ x (t.incl b x)) ^ n = 0 := by rw [hr_zero, zero_mul]
-      rw [hkey] at this
-      exact (hφ_eq_zero x _).mp this
-    · rintro (⟨_, hb'⟩ | ⟨hc_zero, _⟩)
-      · exact absurd hb' hb
-      · -- c x = 0, want r x = 0
-        have hφc : φ x (t.incl c x) = 0 := by rw [hc_zero, map_zero]
-        rw [← hkey] at hφc
-        exact (mul_eq_zero.mp hφc).resolve_right hφb_pow_ne
+    grind
 
 
 end
@@ -1656,12 +1582,7 @@ lemma induceExt_zOfR_specClosed
             exact (mul_lt_iff_lt_one_left hVby_pow_pos).mp h_final
           -- From axiom2, V (φ coeff(0)y) = 1 ↔ coeff(0)x ≠ 0.
           -- We have V (φ coeff(0)y) < 1, so V (φ coeff(0)y) ≠ 1.
-          have hV_ne_one : V (φ (t.incl (coeff 0) y)) ≠ 1 := ne_of_lt hV_c0_lt
-          -- So ¬(coeff(0)x ≠ 0), i.e., coeff(0)x = 0.
-          have : ¬ (t.incl (coeff 0) x ≠ 0) := by
-            intro hne
-            exact hV_ne_one (hax2_c0.2.mpr hne)
-          exact Classical.byContradiction this
+          grind
       -- Conclude x ∈ z(coeff 0) ∩ z(b) ⊆ z(r) via h_eq_b.
       show r x = 0
       have : x ∈ { x : X | r x = 0 } := by

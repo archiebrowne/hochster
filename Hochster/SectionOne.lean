@@ -706,10 +706,7 @@ lemma maximalFip_inter_closedPart_mem {X : Type*} [TopologicalSpace X]
         · simp at hs_W'
           exfalso; apply hW_in_U; rw [← hs_W']; exact hs
       exact hM_fip U hU_sub_M
-  have hM'_eq_M : M' = M := hM_max M' hM'_sub hM'_fip hM_sub_M'
-  have hW_M' : W ∈ M' := Or.inr rfl
-  rw [hM'_eq_M] at hW_M'
-  exact hW_M'
+  grind
 
 
 end

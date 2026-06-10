@@ -2713,11 +2713,11 @@ section
 /-- For a field `k` and a space with indeterminates `(X, E, g)`, the concrete spring
 `(X, {A_x}, A)` is simple (in the sense of `Simple`), with witness integral domain
 `R := k[t_e]_{e ∈ E}`. -/
-theorem WI_isSimple {X : Type*} [TopologicalSpace X] [SpectralSpace X]
+theorem WI_isSimple.{u} {X : Type u} [TopologicalSpace X] [SpectralSpace X]
     (k : Type*) [Field k] (W : SpaceWithIndeterminates X) :
     Simple (WI_springTriple k W) := by
                                       classical
-                                      haveI hdom : IsDomain (ULift.{u_1} (MvPolynomial W.E k)) :=
+                                      haveI hdom : IsDomain (ULift.{u} (MvPolynomial W.E k)) :=
                                         (ULift.ringEquiv (R := MvPolynomial W.E k)).isDomain
                                       -- the restriction algebra hom ρ_x
                                       set ρ : (x : X) → MvPolynomial W.E k →ₐ[k] WI_Ax k W x :=
@@ -2733,7 +2733,7 @@ theorem WI_isSimple {X : Type*} [TopologicalSpace X] [SpectralSpace X]
                                         simp only [hρ, AlgHom.comp_apply,
                                           MvPolynomial.aeval_X, AlgHom.id_apply, MvPolynomial.rename_X]
                                         rw [dif_pos he]
-                                      refine ⟨ULift.{u_1} (MvPolynomial W.E k), inferInstance, hdom,
+                                      refine ⟨ULift.{_} (MvPolynomial W.E k), inferInstance, hdom,
                                         (fun x => (ULift.ringEquiv (R := MvPolynomial W.E k)).symm.toRingHom.comp
                                           (MvPolynomial.rename (R := k) (Subtype.val : {e : W.E // x ∈ W.g e} → W.E)).toRingHom),
                                         ?_, ?_⟩

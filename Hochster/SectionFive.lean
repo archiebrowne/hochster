@@ -1520,10 +1520,7 @@ lemma iteratedExtension_succ_closure {X : Type*} {A : Type*} {Ax : X → Type*}
                                                                             obtain ⟨Sx, hSx, hx⟩ := ihx
                                                                             obtain ⟨Sy, hSy, hy⟩ := ihy
                                                                             refine ⟨Sx ∪ Sy, ?_, ?_⟩
-                                                                            · intro p hp
-                                                                              rcases Finset.mem_union.mp hp with h | h
-                                                                              · exact hSx p h
-                                                                              · exact hSy p h
+                                                                            · grind
                                                                             · exact add_mem (hmono Sx (Sx ∪ Sy) Finset.subset_union_left hx)
                                                                                             (hmono Sy (Sx ∪ Sy) Finset.subset_union_right hy)
                                                                           | neg x _ ihx =>
@@ -1533,10 +1530,7 @@ lemma iteratedExtension_succ_closure {X : Type*} {A : Type*} {Ax : X → Type*}
                                                                             obtain ⟨Sx, hSx, hx⟩ := ihx
                                                                             obtain ⟨Sy, hSy, hy⟩ := ihy
                                                                             refine ⟨Sx ∪ Sy, ?_, ?_⟩
-                                                                            · intro p hp
-                                                                              rcases Finset.mem_union.mp hp with h | h
-                                                                              · exact hSx p h
-                                                                              · exact hSy p h
+                                                                            · grind
                                                                             · exact mul_mem (hmono Sx (Sx ∪ Sy) Finset.subset_union_left hx)
                                                                                             (hmono Sy (Sx ∪ Sy) Finset.subset_union_right hy)
 
@@ -1705,7 +1699,7 @@ lemma springTriple_ulift.{u, v}
                                                                                  rw [hsetEq b]
                                                                                  exact t.d_isOpen_isCompact b.down
                                                                                · -- d_isTopologicalBasis
-                                                                                 have hbasis : {U | ∃ b : ULift.{v} A, U = {x | inclRH b x ≠ 0}}
+                                                                                 have hbasis : {U | ∃ b : ULift.{_} A, U = {x | inclRH b x ≠ 0}}
                                                                                              = {U | ∃ a : A, U = {x | t.incl a x ≠ 0}} := by
                                                                                    ext U
                                                                                    constructor
@@ -2480,10 +2474,7 @@ lemma iteratedExtension_succ_closure_finset {X : Type*} {A : Type*} {Ax : X → 
                                                                               obtain ⟨Gx, Sx, hGx, hSx, hxC⟩ := ihx
                                                                               obtain ⟨Gy, Sy, hGy, hSy, hyC⟩ := ihy
                                                                               refine ⟨Gx ∪ Gy, Sx ∪ Sy, ?_, ?_, ?_⟩
-                                                                              · intro g hg
-                                                                                rcases Finset.mem_union.mp hg with h | h
-                                                                                · exact hGx g h
-                                                                                · exact hGy g h
+                                                                              · grind
                                                                               · intro p hp
                                                                                 rcases Finset.mem_union.mp hp with h | h
                                                                                 · exact hSx p h
@@ -2500,10 +2491,7 @@ lemma iteratedExtension_succ_closure_finset {X : Type*} {A : Type*} {Ax : X → 
                                                                               obtain ⟨Gx, Sx, hGx, hSx, hxC⟩ := ihx
                                                                               obtain ⟨Gy, Sy, hGy, hSy, hyC⟩ := ihy
                                                                               refine ⟨Gx ∪ Gy, Sx ∪ Sy, ?_, ?_, ?_⟩
-                                                                              · intro g hg
-                                                                                rcases Finset.mem_union.mp hg with h | h
-                                                                                · exact hGx g h
-                                                                                · exact hGy g h
+                                                                              · grind
                                                                               · intro p hp
                                                                                 rcases Finset.mem_union.mp hp with h | h
                                                                                 · exact hSx p h
