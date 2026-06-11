@@ -8,7 +8,10 @@ require "mathlib" from
   git "https://github.com/leanprover-community/mathlib4" @ "v4.28.0"
 
 abbrev hochsterOptions : Array LeanOption := #[
-  ⟨`linter.tacticAnalysis.terminalToGrind, true⟩,
+  --⟨`linter.tacticAnalysis.terminalToGrind, true⟩,
+  --⟨`linter.tacticAnalysis.rwMerge, true⟩,
+  ⟨`linter.tacticAnalysis.introMerge, true⟩,
+  ⟨`linter.unusedSimpArgs, false⟩,
 ]
 
 @[default_target]
