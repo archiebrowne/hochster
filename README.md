@@ -11,16 +11,16 @@ Sections 1-6 contain the proof for the inverse map on objects. Section 7 goes be
 
 ## Graphs
 
-Interactive dependency graphs for each section are available in the [html/](html/) folder:
+Interactive dependency graphs for each section are available in the [html/](html/) folder. The links below render them live via htmlpreview.github.io:
 
-- [§1 SectionOne](html/SectionOne.html)
-- [§2 SectionTwo](html/SectionTwo.html)
-- [§3 SectionThree](html/SectionThree.html)
-- [§4 SectionFour](html/SectionFour.html)
-- [§5 SectionFive](html/SectionFive.html)
-- [§6 SectionSix](html/SectionSix.html)
-- [§7 SectionSeven](html/SectionSeven.html)
-- [§8 SectionSeven'](html/SectionSeven'.html)
+- [§1 SectionOne](https://htmlpreview.github.io/?https://github.com/archiebrowne/hochster/blob/html-grpah/html/SectionOne.html)
+- [§2 SectionTwo](https://htmlpreview.github.io/?https://github.com/archiebrowne/hochster/blob/html-grpah/html/SectionTwo.html)
+- [§3 SectionThree](https://htmlpreview.github.io/?https://github.com/archiebrowne/hochster/blob/html-grpah/html/SectionThree.html)
+- [§4 SectionFour](https://htmlpreview.github.io/?https://github.com/archiebrowne/hochster/blob/html-grpah/html/SectionFour.html)
+- [§5 SectionFive](https://htmlpreview.github.io/?https://github.com/archiebrowne/hochster/blob/html-grpah/html/SectionFive.html)
+- [§6 SectionSix](https://htmlpreview.github.io/?https://github.com/archiebrowne/hochster/blob/html-grpah/html/SectionSix.html)
+- [§7 SectionSeven](https://htmlpreview.github.io/?https://github.com/archiebrowne/hochster/blob/html-grpah/html/SectionSeven.html)
+- [§8 SectionSeven'](https://htmlpreview.github.io/?https://github.com/archiebrowne/hochster/blob/html-grpah/html/SectionSeven%27.html)
 
 ## Statistics
 
