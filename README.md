@@ -9,6 +9,19 @@ This repository contains an autoformalised proof of Hochster's theorem. The fold
 
 Sections 1-6 contain the proof for the inverse map on objects. Section 7 goes beyond the content of `tex/` and proves the inverse on morphisms.
 
+## Graphs
+
+Interactive dependency graphs for each section are available in the [html/](html/) folder:
+
+- [§1 SectionOne](html/SectionOne.html)
+- [§2 SectionTwo](html/SectionTwo.html)
+- [§3 SectionThree](html/SectionThree.html)
+- [§4 SectionFour](html/SectionFour.html)
+- [§5 SectionFive](html/SectionFive.html)
+- [§6 SectionSix](html/SectionSix.html)
+- [§7 SectionSeven](html/SectionSeven.html)
+- [§8 SectionSeven'](html/SectionSeven'.html)
+
 ## Statistics
 
 | Section | Wall | Active | Total | Orig | Aux | Defs | Lems | Thms | LoC | LoC (no comments) |
