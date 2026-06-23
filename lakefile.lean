@@ -11,6 +11,9 @@ require "mathlib" from
 lean_lib Hochster where
   globs := #[.one `Hochster, .submodules `Hochster]
 
+lean_lib HalfHumanCode where
+  globs := #[.submodules `HalfHumanCode]
+
 lean_lib Challenge where
   globs := #[.one `Challenge]
 
