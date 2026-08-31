@@ -27,7 +27,7 @@ related_formalizations:
   - "https://github.com/FMLJohn/Hochster"
 
 classification:
-  arxiv: ["math.AC"]
+  arxiv: ["math.AC", "math.GN"]
 
 status:
   scope: >-
@@ -76,21 +76,9 @@ automation:
     The repository includes the formal Lean files in Hochster/, the original TeX notes in tex/, and
     enhanced draft notes in tex-enhanced/.
 
-fidelity:
-  divergences: >-
-    The formalization follows the same underlying mathematics as Hochster's construction, but it uses
-    multiplicative NNRat-valued valuations instead of the additive valuations in the paper. This is a
-    mathematically equivalent reformulation required by the Lean development. The definition of a spring
-    also makes the embedding map explicit as `Spring.toFun` with an `IsEmbedding` witness, whereas the
-    original informal presentation leaves the inclusion implicit. Section 7 proves the morphism inversion
-    result, which extends beyond the content of the original paper's main object-theoretic statement.
-
 review:
   status: "self-assessed"
   reviewers: ["Archibald Browne"]
-  notes: >-
-    The metadata was reconstructed from the repository's Lean files and README. The project includes
-    comparator-facing challenge and solution wrappers and a formalized object/morphism verification setup.
 
 alignment:
   namespace: ""
@@ -137,5 +125,6 @@ alignment:
       note: "The morphism-level inverse theorem; this extends beyond the paper's object-level statement."
 
 acknowledgements: >-
-  This project depends on Lean 4, Mathlib, the formalization.yaml schema, and the informal source notes
-  prepared as part of the repository. The project also benefits from the comparator verification workflow.
+  This project depends on Lean 4, Mathlib, and the informal source notes prepared as part of the
+  repository prepared by Fangming Li. The autoformalisaiton effort was made possible by those at 
+  Logos Research. We would also like to thank Kevin Buzzard for suggesting the project.
