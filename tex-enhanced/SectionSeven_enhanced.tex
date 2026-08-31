@@ -1,66 +1,4 @@
-% Inverting Spec on Morphisms (Section 7 of Hochster's paper, Theorem 6 --
-% the morphism half). Enhanced for the Logos formalization pipeline.
-%
-% This document is SYNTHESIZED, not transcribed: the chunked Hochster project
-% (SectionOne ... SectionSix) formalized the OBJECT inversion (every spectral
-% space is homeomorphic to Spec of a ring, thm:HochsterMain in SectionSix).
-% SectionSeven extends the project to the MORPHISM inversion: every spectral
-% map of spectral spaces is, up to the homeomorphisms supplied by the object
-% inversion, of the form Spec(h) for a ring homomorphism h. The mathematical
-% content is the first statement of Hochster, Theorem 6 (Section 7), together
-% with the G_0 construction in its proof and the morphism-level behaviour of
-% the H- and M-constructions (Hochster, Section 6 H-on-morphisms paragraph,
-% and Proposition 2 for M-on-morphisms).
-%
-% Per the project convention (and the user's explicit instruction), NO
-% categorical "functor" object is introduced. The H- and M-constructions are
-% given purely as operations on morphisms: H sends a morphism of spaces with
-% indeterminates to a morphism of springs, and M sends a morphism of springs
-% to the induced ring homomorphism on the M-rings. The two-object subcategory
-% {X, Y, f} of the paper's proof is replaced by the bare G_0 data: the second
-% indeterminate structure on Y and the indeterminate-morphism attached to f.
-%
-% Profile import: this blueprint follows
-%   SectionOne   (compactness of the patch topology,
-%                 blueprint id cd120389-8514-4e9f-97ae-5c713b4d4f6d),
-%   SectionTwo   (results on spectral spaces,
-%                 blueprint id 5b6a6341-7563-4bac-96b4-80c5be704fd1),
-%   SectionThree (springs and affine conditions,
-%                 blueprint id 4bdfc693-2c18-4fcd-8c24-dad7dc805fdd),
-%   SectionFour  (indexed springs and the InduceExt theorem,
-%                 blueprint id e5e596c4-d5ed-4354-b9f6-4d93863974ea),
-%   SectionFive  (the M-construction,
-%                 blueprint id 0bb5df29-9f74-4f83-8a5a-31202eec8d78), and
-%   SectionSix   (spaces with indeterminates and Hochster's main theorem,
-%                 blueprint id 5d1f25b0-92fd-44e6-820e-347270326e3a).
-%
-% The following labels are IMPORTED via the profile system and treated as
-% black-box external citations in this file. No \label{} for these names is
-% declared here; \autoref{} citations are resolved by the profile system at
-% extraction time, not by pdflatex. Dummy \phantomsection \label{}'s are
-% placed inside a suppressed appendix at the end of this file so that local
-% pdflatex compilation succeeds; the formalization pipeline ignores this
-% appendix and resolves the labels through the profile.
-%
-%   SpectralSpace                  -> Mathlib pin (SectionOne / SectionTwo).
-%   def:SpectralMap                -> SectionTwo IsSpectralMap (unbundled predicate).
-%   SpecMapIff                     -> SectionTwo lemma SpecMapIff.
-%   def:Spring                     -> SectionThree def:Spring (geometric form).
-%   def:SpringTriple               -> SectionThree def:SpringTriple.
-%   def:Phi                        -> SectionThree def:Phi.
-%   def:AffineSpring               -> SectionThree def:AffineSpring.
-%   def:dOfA                       -> SectionThree def:dOfA (d(a)).
-%   def:Extension                  -> SectionFour def:Extension.
-%   def:IndexedSpring              -> SectionFour def:IndexedSpring.
-%   def:M                          -> SectionFive def:M.
-%   def:SpaceWithIndeterminates    -> SectionSix def:SpaceWithIndeterminates.
-%   def:WI_A                       -> SectionSix def:WI_A (ambient ring of H).
-%   def:WI_Ax                      -> SectionSix def:WI_Ax (fibre rings of H).
-%   def:WI_springTriple            -> SectionSix def:WI_springTriple.
-%   def:H                          -> SectionSix def:H (the H-construction).
-%   MAffine                        -> SectionFive corollary MAffine.
-%   lem:AffineSpring_homeo         -> SectionSix lem:AffineSpring_homeo.
-%   thm:HochsterMain               -> SectionSix thm:HochsterMain (object inversion).
+% Source: SectionSeven of the Hochster manuscript.
 
 \documentclass{article}
 
@@ -99,25 +37,7 @@
 
 \maketitle
 
-% LIB-FRAMEWORK: morphism-level inversion of Spec via the morphism behaviour of
-% the H- and M-constructions over a two-object configuration {X, Y, f};
-% resolved by the Spring / IndexedSpring / M infrastructure imported through
-% the profile (SectionThree, SectionFour, SectionFive, SectionSix), together
-% with Mathlib's PrimeSpectrum.comap as the realisation of "Spec h". The
-% ambient product rings remain the constant Pi-types of the prior sections.
-%
-% Pin index for this section (Mathlib):
-% LIB-PIN: prime spectrum of a commutative ring -> Mathlib.RingTheory.Spectrum.Prime.Basic PrimeSpectrum
-% LIB-PIN: Spec h, the continuous map Spec A -> Spec B induced by a ring hom h : B -> A -> Mathlib.RingTheory.Spectrum.Prime.RingHom PrimeSpectrum.comap
-% LIB-PIN: continuity of Spec h -> Mathlib.RingTheory.Spectrum.Prime.RingHom PrimeSpectrum.continuous_comap
-% LIB-PIN: Spec of a composite, (g . f) -> Spec f . Spec g (contravariant functoriality on the underlying map) -> Mathlib.RingTheory.Spectrum.Prime.RingHom PrimeSpectrum.comap_comp
-% LIB-PIN: identity ring hom induces identity on Spec -> Mathlib.RingTheory.Spectrum.Prime.RingHom PrimeSpectrum.comap_id
-% LIB-PIN: homeomorphism type -> Mathlib.Topology.Homeomorph.Defs Homeomorph
-% LIB-PIN: polynomial ring in E-many indeterminates over k -> Mathlib.RingTheory.MvPolynomial.Basic MvPolynomial
-% LIB-PIN: induced k-algebra hom from a variable assignment -> Mathlib.RingTheory.MvPolynomial.Basic MvPolynomial.aeval
-% LIB-PIN: subring generated by a set -> Mathlib.Algebra.Ring.Subring.Basic Subring.closure
-% LIB-PIN: evaluation of a Pi-function at a point as a ring hom -> Mathlib.Algebra.Ring.Pi Pi.evalRingHom
-% LIB-PIN: compact open subsets of a spectral space -> SectionOne aux:isCompact_finset_biInter_compactOpens
+% This section treats the morphism-level inversion statement.
 
 %=======================================================================
 % 0. Preliminaries on Spec of a ring homomorphism.
@@ -523,43 +443,6 @@ $\mathrm{Spec}\,h = \mathrm{comap}\,h : \mathrm{Spec}\,A \to \mathrm{Spec}\,B$.
 This exhibits $f$ as $\mathrm{Spec}\,h$ under $\alpha, \beta$, as required.
 \end{proof}
 
-% BLUEPRINT-REF: thm:MorphismInversion -> 5d1f25b0-92fd-44e6-820e-347270326e3a:thm:HochsterMain
-% BLUEPRINT-REF: thm:MorphismInversion -> 5d1f25b0-92fd-44e6-820e-347270326e3a:lem:AffineSpring_homeo
-% BLUEPRINT-REF: thm:MorphismInversion -> 0bb5df29-9f74-4f83-8a5a-31202eec8d78:MAffine
-% BLUEPRINT-REF: def:H_morphism -> 5d1f25b0-92fd-44e6-820e-347270326e3a:def:H
-% BLUEPRINT-REF: def:H_morphism -> 5d1f25b0-92fd-44e6-820e-347270326e3a:def:WI_A
-% BLUEPRINT-REF: lem:H_morphism_isSpringMorphism -> 5d1f25b0-92fd-44e6-820e-347270326e3a:def:WI_springTriple
-% BLUEPRINT-REF: def:M_morphism -> 0bb5df29-9f74-4f83-8a5a-31202eec8d78:def:M
-% BLUEPRINT-REF: def:M_morphism -> e5e596c4-d5ed-4354-b9f6-4d93863974ea:def:Extension
-% BLUEPRINT-REF: def:M_morphism -> e5e596c4-d5ed-4354-b9f6-4d93863974ea:def:IndexedSpring
-% BLUEPRINT-REF: def:SpringMorphism -> 4bdfc693-2c18-4fcd-8c24-dad7dc805fdd:def:SpringTriple
-% BLUEPRINT-REF: def:SpringMorphism -> 4bdfc693-2c18-4fcd-8c24-dad7dc805fdd:def:dOfA
-% BLUEPRINT-REF: lem:Phi_naturality -> 4bdfc693-2c18-4fcd-8c24-dad7dc805fdd:def:Phi
-% BLUEPRINT-REF: def:JMorphism -> 5d1f25b0-92fd-44e6-820e-347270326e3a:def:SpaceWithIndeterminates
-% BLUEPRINT-REF: def:JMorphism -> 5b6a6341-7563-4bac-96b4-80c5be704fd1:def:SpectralMap
-% BLUEPRINT-REF: thm:MorphismInversion -> 5b6a6341-7563-4bac-96b4-80c5be704fd1:lem:SpecMapIff
-
-% External-label stubs for hyperref. These labels are *imported* from the
-% SectionOne ... SectionSix blueprints via the profile system; the dummy
-% declarations below exist only so that \autoref{} can resolve during local
-% pdflatex compilation. The formalization pipeline ignores this appendix and
-% resolves the labels through the profile.
-\appendix
-\section*{External label stubs (profile-imported from SectionOne / SectionTwo / SectionThree / SectionFour / SectionFive / SectionSix)}\label{sec:external-stubs}
-\phantomsection\label{SpectralSpace}\textit{See SectionOne / SectionTwo, \texttt{SpectralSpace}.}\\
-\phantomsection\label{def:SpectralMap}\textit{See SectionTwo, \texttt{IsSpectralMap}.}\\
-\phantomsection\label{SpecMapIff}\textit{See SectionTwo, \texttt{SpecMapIff}.}\\
-\phantomsection\label{def:Spring}\textit{See SectionThree, \texttt{def:Spring}.}\\
-\phantomsection\label{def:SpringTriple}\textit{See SectionThree, \texttt{def:SpringTriple}.}\\
-\phantomsection\label{def:Phi}\textit{See SectionThree, \texttt{def:Phi}.}\\
-\phantomsection\label{def:AffineSpring}\textit{See SectionThree, \texttt{def:AffineSpring}.}\\
-\phantomsection\label{def:dOfA}\textit{See SectionThree, \texttt{def:dOfA}.}\\
-\phantomsection\label{def:Extension}\textit{See SectionFour, \texttt{def:Extension}.}\\
-\phantomsection\label{def:IndexedSpring}\textit{See SectionFour, \texttt{def:IndexedSpring}.}\\
-\phantomsection\label{def:M}\textit{See SectionFive, \texttt{def:M}.}\\
-\phantomsection\label{MAffine}\textit{See SectionFive, \texttt{MAffine}.}\\
-\phantomsection\label{def:SpaceWithIndeterminates}\textit{See SectionSix, \texttt{def:SpaceWithIndeterminates}.}\\
-\phantomsection\label{def:WI_A}\textit{See SectionSix, \texttt{def:WI\_A}.}\\
 \phantomsection\label{def:WI_Ax}\textit{See SectionSix, \texttt{def:WI\_Ax}.}\\
 \phantomsection\label{def:WI_springTriple}\textit{See SectionSix, \texttt{def:WI\_springTriple}.}\\
 \phantomsection\label{def:H}\textit{See SectionSix, \texttt{def:H}.}\\

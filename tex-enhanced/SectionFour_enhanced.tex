@@ -1,31 +1,4 @@
-% Indexed Springs and Extensions (Section 4 of main.tex).
-% Enhanced for Logos formalization pipeline.
-% Source: hochster-chunked/SectionFour.tex (fourth section of main.tex).
-%
-% Profile import: this blueprint follows SectionOne (compactness of the patch
-% topology, blueprint id cd120389-8514-4e9f-97ae-5c713b4d4f6d), SectionTwo
-% (results on spectral spaces, blueprint id 5b6a6341-7563-4bac-96b4-80c5be704fd1)
-% and SectionThree (springs and affine conditions, blueprint id
-% 4bdfc693-2c18-4fcd-8c24-dad7dc805fdd). The following labels are IMPORTED via
-% the profile system and treated as black-box external citations in this file:
-%   PatchTop                       -> SectionOne def patchTopology
-%   PatTopComp                     -> SectionOne theorem patch_topology_compact
-%   SpecImPat                      -> SectionTwo lemma SpecImPat
-%   MemPatCl                       -> SectionTwo lemma MemPatCl
-%   def:Spring                     -> SectionThree definition def:Spring (geometric form (X, A, f))
-%   def:SpringTriple               -> SectionThree definition def:SpringTriple (triple form (X, {A_x}, A))
-%   def:SpringEval                 -> SectionThree definition def:SpringEval (evaluation a(x))
-%   def:dOfA                       -> SectionThree definition def:dOfA (the set d(a))
-%   def:zOfA                       -> SectionThree definition def:zOfA (the set z(c))
-%   def:Phi                        -> SectionThree definition def:Phi (canonical map of a triple)
-%   def:AffineSpring               -> SectionThree definition def:AffineSpring
-%   SpringConditions               -> SectionThree theorem SpringConditions
-%   AffineCondition                -> SectionThree theorem AffineCondition
-%   lem:SpringEmbedding_isSpectralMap -> SectionThree lemma lem:SpringEmbedding_isSpectralMap
-% No \label{} for these names is declared in this file; \autoref{} citations are
-% resolved by the profile system at extraction time, not by pdflatex. To make
-% pdflatex happy during local compilation, dummy \label{}s are placed inside a
-% suppressed appendix at the end of this file.
+% Source: SectionFour of the Hochster manuscript.
 
 \documentclass{article}
 
@@ -65,89 +38,7 @@
 
 \maketitle
 
-% LIB-FRAMEWORK: indexed-spring / valuation framework; resolved by Mathlib's
-% multiplicative-valuation API: Mathlib.RingTheory.Valuation.Basic.Valuation
-% (the type `Valuation R Γ₀` of multiplicative valuations from a ring R to a
-% LinearOrderedCommMonoidWithZero Γ₀), specialised to a field with target
-% Γ₀ := NNRat. The source's integer-valued additive valuations are represented
-% as dyadic multiplicative valuations: every nonzero value is a power of 1/2.
-% The spring framework and patch topology are imported from SectionOne /
-% SectionTwo / SectionThree.
-%
-% DEVIATION: other | indexed-spring redesign (additive -> multiplicative
-% valuations) | The source defines an "additive valuation" as a function
-% v : F -> Z u {∞} satisfying v(0) = ∞, v(ab) = v(a) + v(b),
-% v(a+b) >= min(v(a), v(b)), and the third axiom of an index gives a uniform
-% upper bound v_p(a(y)) <= N for nonzero values. To match Mathlib's
-% `Valuation R NNRat` (which is multiplicative and avoids infinities), we
-% rewrite every valuation occurrence in this section in MULTIPLICATIVE form via
-% the standard order-reversing exchange v_mult(a) := (1/2)^{v_add(a)} (with the
-% convention (1/2)^∞ = 0). Since the source valuations are Z-valued, we also
-% record the dyadic-image side condition: every nonzero value of v_mult is a
-% power (1/2)^n for some n ∈ Z.
-%
-% Translation dictionary (applied verbatim throughout this section):
-%
-%   ADDITIVE (source)                       MULTIPLICATIVE (enhanced)
-%   ---------------------------------       ---------------------------------------
-%   v(a) = ∞   ⇔  a = 0                     v(a) = 0   ⇔  a = 0
-%   v(ab) = v(a) + v(b)                     v(ab) = v(a) · v(b)
-%   v(a+b) ≥ min(v(a), v(b))                v(a+b) ≤ max(v(a), v(b))
-%   v(a) ≥ 0                                v(a) ≤ 1
-%   v(a) = 0                                v(a) = 1
-%   v(a) > 0                                v(a) < 1
-%   v(a) ≤ N    (uniform upper bound)       v(a) ≥ (1/2)^N for some N ∈ N_{>0}
-%                                           (uniform LOWER bound bounded away
-%                                           from 0, with the SAME integer N)
-%   v(a) ≤ v(b)                             v(a) ≥ v(b)
-%   v(a) < v(b)                             v(a) > v(b)
-%   v(a^k) = k · v(a)                       v(a^k) = v(a)^k
-%
-% In Lean we model an index by `{v_p // ∀ p ∈ σ(X), v_p : Valuation (A_y p)
-% NNRat}` plus the dyadic-image side condition. The third axiom (uniform lower
-% bound) becomes: for any a ∈ A, there exists N ∈ N_{>0} such that for all
-% p = (y,x) ∈ σ(X) with a(y) ≠ 0, v_p(a) ≥ (1/2)^N. This retains the exact
-% integer-boundedness of the source and is the form SectionFive's N+1 power
-% argument needs. Approved by user.
-%
-% DEVIATION: other | notation a#b replaced with a/b (pointwise division in
-% Π_x A_x^*) | The source introduces a bespoke binary operation a#b ∈ Π_x A_x^*
-% defined piecewise as a(x)/b(x) on d(b) and 0 on z(b). In Lean's `Field`
-% (and `DivisionRing`) hierarchy, the convention `x / 0 = 0` makes the
-% coordinatewise quotient `fun x => a(x) / b(x) : Π x, A_x^*` agree exactly
-% with the source's piecewise definition, because each A_x^* is a field
-% (being the field of fractions of the integral domain A_x) and so b(x) = 0
-% (i.e. x ∈ z(b)) forces a(x)/b(x) = 0 by the `div_zero` convention. The
-% hypothesis z(b) ⊆ z(a) is NOT used in the definition of a/b; it appears only
-% downstream, to ensure a = (a/b) · b in Π_x A_x^* (which needs a(x) = 0
-% wherever b(x) = 0, exactly z(b) ⊆ z(a)). Therefore the standalone definition
-% `a#b` is unnecessary in Lean and is removed; we use `a/b` (interpreted as
-% pointwise division in the product field Π_x A_x^*) throughout. The statement
-% of \autoref{InduceExt} becomes "{a/b} induces a v-extension of A iff …",
-% mathematically identical to the source. Approved by user.
-%
-% DEVIATION: step_skipped | source lines 36-43 of SectionFour.tex | The first
-% four paragraphs of the source file (ending with the unmatched
-% `\end{proof}` on line 43) are the second half of the proof of
-% \autoref{AffineCondition} (Theorem 9 of main.tex), which has already been
-% formalised in the SectionThree blueprint. These paragraphs are a chunking
-% artefact, not Section-4 content. They are dropped here, recorded in
-% pruned_content. Approved by user.
-%
-% DEVIATION: step_inserted | source line 45 (free-prose definition of
-% "B extends A") | Promoted to \begin{definition}\label{def:Extension}.
-% Required so the formalization pipeline extracts the predicate
-% "B extends A" as a numbered item. Approved by user.
-%
-% DEVIATION: step_inserted | source line 47 (free-prose definition of A[B]) |
-% Promoted to \begin{definition}\label{def:AdjoinSubring}. The subset B is kept
-% in full generality (an arbitrary B ⊆ Π_x A_x^*), not restricted to a
-% single-element set: SectionFive line 40 explicitly invokes the multi-element
-% form S := {a/b | (a,b) ∈ G(A,v)} and reduces "c ∈ A[S]" to "c ∈ A[B] for some
-% finite B ⊆ S". In Lean: `A[B] := Subring.closure (A ∪ B) ⊆ Π x, A_x^*`.
-% Approved by user.
-%
-% DEVIATION: step_inserted | source line 47 (free-prose definition of
+% This section treats indexed springs, valuations, and the extension mechanism.
 % "B induces the extension") | Promoted to
 % \begin{definition}\label{def:Induces}, packaging both the existence of the
 % triple-form spring (X, {c(x) | c ∈ A[B]}, A[B]) and the equivalent
@@ -334,27 +225,5 @@ where the first inequality holds because $v_p(b)\leq 1$, the second by the ultra
 
 Finally, we show the third axiom of an index on $C$: there exists $N\in\mathbb{N}_{>0}$ such that for any $q=(w,z)\in\sigma(X)$ with $r(w)\neq 0$, $v_q(r)\geq(1/2)^N$. Since $a_0\in{A}$, let $N_1\in\mathbb{N}_{>0}$ be such that for any $q=(w,z)\in\sigma(X)$ with $a_0(w)\neq 0$, $v_q(a_0)\geq(1/2)^{N_1}$. Let $N_2\in\mathbb{N}_{>0}$ be such that for any $q=(w,z)\in\sigma(X)$ with $c(w)\neq 0$, $v_q(c)\geq(1/2)^{N_2}$ (with $c=b^n r\in A$). Define $N:=\max(N_1,N_2)$; we prove that this is the desired integer bound by considering the cases $b(w)=0$ and $b(w)\neq 0$. Let $q=(w,z)\in\sigma(X)$ be such that $r(w)\neq 0$. If $b(w)=0$, then $(a/b)(w)=0$ (by the pointwise zero convention) and so $r(w)=a_0(w)$; the assumption $r(w)\neq 0$ thus gives $a_0(w)\neq 0$, so $v_q(r)=v_q(a_0)\geq(1/2)^{N_1}\geq(1/2)^N$. If $b(w)\neq 0$, then $c(w)=b^n(w)\cdot r(w)\neq 0$, so $v_q(r)=v_q(c)\cdot v_q(b)^{-n}\geq v_q(c)\geq(1/2)^{N_2}\geq(1/2)^N$ (using $v_q(b)^{-n}\geq 1$ because $v_q(b)\leq 1$ by axiom 2 applied to $b\in A$ with $b(w)\neq 0$). Therefore, $v$ is an index on the spring $(X,\{\{c(x)\mid c\in{C}\}\mid x\in{X}\},C)$, and $\{a/b\}$ induces a $v$-extension of $\mathbf{A}$.
 \end{proof}
-
-% External-label stubs for hyperref. These labels are *imported* from the
-% SectionOne, SectionTwo, and SectionThree blueprints via the profile system;
-% the dummy declarations below exist only so that \autoref{} can resolve during
-% local pdflatex compilation. The formalization pipeline ignores this appendix
-% and resolves the labels through the profile.
-\appendix
-\section*{External label stubs (profile-imported from SectionOne / SectionTwo / SectionThree)}\label{sec:external-stubs}
-\phantomsection\label{PatchTop}\textit{See SectionOne, \texttt{patchTopology}.}\\
-\phantomsection\label{PatTopComp}\textit{See SectionOne, \texttt{patch\_topology\_compact}.}\\
-\phantomsection\label{SpecImPat}\textit{See SectionTwo, \texttt{SpecImPat}.}\\
-\phantomsection\label{MemPatCl}\textit{See SectionTwo, \texttt{MemPatCl}.}\\
-\phantomsection\label{def:Spring}\textit{See SectionThree, \texttt{def:Spring}.}\\
-\phantomsection\label{def:SpringTriple}\textit{See SectionThree, \texttt{def:SpringTriple}.}\\
-\phantomsection\label{def:SpringEval}\textit{See SectionThree, \texttt{def:SpringEval}.}\\
-\phantomsection\label{def:dOfA}\textit{See SectionThree, \texttt{def:dOfA}.}\\
-\phantomsection\label{def:zOfA}\textit{See SectionThree, \texttt{def:zOfA}.}\\
-\phantomsection\label{def:Phi}\textit{See SectionThree, \texttt{def:Phi}.}\\
-\phantomsection\label{def:AffineSpring}\textit{See SectionThree, \texttt{def:AffineSpring}.}\\
-\phantomsection\label{SpringConditions}\textit{See SectionThree, \texttt{SpringConditions}.}\\
-\phantomsection\label{AffineCondition}\textit{See SectionThree, \texttt{AffineCondition}.}\\
-\phantomsection\label{lem:SpringEmbedding_isSpectralMap}\textit{See SectionThree, \texttt{lem:SpringEmbedding\_isSpectralMap}.}
 
 \end{document}

@@ -1,20 +1,4 @@
-% Spring definition, affine equivalence (start of section 2 - theorem 10)
-% Enhanced for Logos formalization pipeline.
-% Source: hochster-chunked/SectionThree.tex (third section of main.tex).
-%
-% Profile import: this blueprint follows SectionOne (compactness of the patch topology,
-% blueprint id cd120389-8514-4e9f-97ae-5c713b4d4f6d) and SectionTwo (results on
-% spectral spaces, blueprint id 5b6a6341-7563-4bac-96b4-80c5be704fd1). The following
-% labels are IMPORTED via the profile system and treated as black-box external
-% citations in this file:
-%   PatchTop      -> SectionOne def patchTopology
-%   PatTopComp    -> SectionOne theorem patch_topology_compact
-%   SpecImPat     -> SectionTwo lemma SpecImPat (spectral image is patch)
-%   def:SpectralMap -> SectionTwo def of IsSpectralMap (unbundled)
-% No \label{} for these names is declared in this file; \autoref{} citations are
-% resolved by the profile system at extraction time, not by pdflatex. To make
-% pdflatex happy during local compilation, dummy \label{}s are placed inside a
-% suppressed appendix at the end of this file.
+% Source: SectionThree of the Hochster manuscript.
 
 \documentclass{article}
 
@@ -53,71 +37,7 @@
 
 \maketitle
 
-% LIB-FRAMEWORK: spring concept is not in Mathlib; resolved by bespoke definitions
-% def:Spring and def:SpringTriple below. The ambient algebraic objects bottom on
-% Mathlib.RingTheory.Spectrum.Prime.Topology (PrimeSpectrum, basicOpen, zeroLocus,
-% isTopologicalBasis_basic_opens, isCompact_basicOpen, isOpen_basicOpen),
-% Mathlib.RingTheory.Nilpotent.Lemmas (nilradical, IsReduced, nilradical_eq_bot_iff),
-% Mathlib.RingTheory.Ideal.Quotient.Basic (Ideal.Quotient.isDomain_iff_prime),
-% Mathlib.Algebra.Ring.Pi (Pi.commRing), Mathlib.RingTheory.Ideal.Operations
-% (Ideal.radical), and Mathlib.Topology.Defs.Induced (Topology.IsEmbedding).
-% Spectral-space + patch-topology framework imported from SectionOne / SectionTwo.
-% Universal primitives (Set, ring homomorphism, T0, basis-of-topology,
-% Set.range, Function.Surjective, Dense) are unannotated.
-%
-% LIB-PIN: prime spectrum Spec(A) -> Mathlib.RingTheory.Spectrum.Prime.Defs.PrimeSpectrum
-% LIB-PIN: basic open D(a) -> Mathlib.RingTheory.Spectrum.Prime.Topology.PrimeSpectrum.basicOpen
-% LIB-PIN: zero locus Z(a) -> Mathlib.RingTheory.Spectrum.Prime.Basic.PrimeSpectrum.zeroLocus
-% LIB-PIN: D(a) = (Z {a})^c -> Mathlib.RingTheory.Spectrum.Prime.Topology.PrimeSpectrum.basicOpen_eq_zeroLocus_compl
-% LIB-PIN: D(a) is open -> Mathlib.RingTheory.Spectrum.Prime.Topology.PrimeSpectrum.isOpen_basicOpen
-% LIB-PIN: D(a) is compact -> Mathlib.RingTheory.Spectrum.Prime.Topology.PrimeSpectrum.isCompact_basicOpen
-% LIB-PIN: {D(a)} form a basis for Spec(A) -> Mathlib.RingTheory.Spectrum.Prime.Topology.PrimeSpectrum.isTopologicalBasis_basic_opens
-% LIB-PIN: nilradical of a commutative ring -> Mathlib.RingTheory.Nilpotent.Lemmas.nilradical
-% LIB-PIN: nilradical = 0 iff ring is reduced -> Mathlib.RingTheory.Nilpotent.Lemmas.nilradical_eq_bot_iff (with Mathlib.Algebra.GroupPower.Basic.IsReduced)
-% LIB-PIN: A/x is an integral domain when x is prime -> Mathlib.RingTheory.Ideal.Quotient.Basic.Ideal.Quotient.isDomain_iff_prime
-% LIB-PIN: product ring structure on Pi_x A_x -> Mathlib.Algebra.Ring.Pi.Pi.commRing
-% LIB-PIN: integral domain -> Mathlib.RingTheory.Ideal.Basic.IsDomain
-% LIB-PIN: radical of an ideal -> Mathlib.RingTheory.Ideal.Operations.Ideal.radical
-% LIB-PIN: topological embedding (homeomorphism onto image) -> Mathlib.Topology.Defs.Induced.Topology.IsEmbedding
-% LIB-PIN: surjective function -> Mathlib.Logic.Function.Basic.Function.Surjective (equivalently, Set.range f = Set.univ)
-% LIB-PIN: dense subset (range of f) in the original topology -> Mathlib.Topology.Defs.Basic.Dense (applied to Set.range f)
-% LIB-PIN: spectral space -> Mathlib.Topology.Spectral.Basic.SpectralSpace (imported via SectionOne)
-% LIB-PIN: spectral map (unbundled) -> Mathlib.Topology.Spectral.Hom.IsSpectralMap (imported via SectionTwo def:SpectralMap)
-% LIB-PIN: patch topology -> SectionOne PatchTop (imported via profile)
-% LIB-PIN: patch is compact -> SectionOne PatTopComp (imported via profile)
-% LIB-PIN: spectral image is a patch -> SectionTwo SpecImPat (imported via profile)
-%
-% DEVIATION: other | data shape of def:Spring (user-requested redesign) | The
-% source defines a spring as an ordered pair (X, A) with X taken literally as
-% a subset of Spec(A). The proof of SpringConditions and the entire AffineCondition
-% argument silently switch to viewing X as an abstract spectral space equipped
-% with a map Phi : X -> Spec(A) which the proof shows to be a topological
-% embedding onto a dense patch. To make this dual viewpoint formal and
-% consistent, def:Spring is restructured to a triple (X, A, f) where f is data,
-% subject to four conditions stated as hypotheses (not packaged as a separate
-% propositional component): (1) A is reduced, (2) f is a topological embedding
-% (Mathlib's Topology.IsEmbedding), (3) f(X) is closed in the patch topology
-% on Spec(A), (4) f(X) is dense in Spec(A) in the original (Zariski) topology.
-% In Lean this naturally maps to a `structure Spring` with three data fields
-% (X, A, f) and four propositional hypothesis fields; the conditions are then
-% silently in scope whenever a term of type Spring is introduced. The source
-% phrasing "X is a patch in Spec(A) dense in the original topology" is recovered
-% by taking f := inclusion when X is already presented as a subset; nothing is
-% lost. Affineness becomes Function.Surjective f (equivalently Set.range f =
-% Set.univ = f(X) = Spec(A)), which is the predicate used pervasively in the
-% proof of AffineCondition. IsSpectralMap f is NOT a hypothesis of def:Spring
-% -- it is derivable from the embedding + patch hypotheses + spectrality of X
-% via the SectionTwo lemmas, and is recorded as a derived lemma
-% (lem:SpringEmbedding_isSpectralMap). Approved by user.
-%
-% DEVIATION: other | downstream impact of the def:Spring redesign | Sections
-% 4-6 of main.tex repeatedly invoke the map Phi : X -> Spec(A) constructed in
-% the proof of SpringConditions. Under the new shape, Phi *is* the embedding
-% f of the spring obtained from a triple via def:SpringOfTriple. Downstream
-% proofs that say "Phi(X) is..." should now say "the range Set.range f of
-% the spring's embedding is..."; mathematically identical, syntactically
-% explicit. SectionFour's induced-extension argument, SectionFive's
-% AffineOfSim / MAffine, and SectionSix's H((X, Q(X), id)) construction all
+% This section introduces the spring framework and the affine criterion.
 % accept this rewording without altering proof content. Approved by user.
 %
 % DEVIATION: step_inserted | source line 37 (definition of spring and affine
@@ -141,8 +61,7 @@
 % and z(c) := {x | c(x) = 0} are introduced as inline ":=" definitions inside
 % theorem statements. Each promoted into its own \begin{definition} block
 % (def:dOfA, def:zOfA) because they are used pervasively in Sections 4-6 and
-% the formalization pipeline needs them as standalone items. Content preserved
-% verbatim. Approved by user.
+% are convenient as standalone items. Content preserved verbatim.
 %
 % DEVIATION: step_inserted | source line 73 (Phi and the SpringTriple
 % convention) | Split into two definitions: def:Phi (the map Phi from a
@@ -352,17 +271,5 @@ By \autoref{SpecImPat} (applied to the spectral map $\Phi$, which is spectral by
 
 Since we have assumed that the second condition holds, $a$ belongs to the radical of the ideal of $A$ generated by $B$. In other words, for any prime ideal $I$ of ${A}$ such that $B\subseteq{I}$, $a$ belongs to $I$. However, this implies ${Z}(a)\cup(\bigcup_{b\in{B}}D(b))=Spec(A)$. More specifically, given any $I\in{Spec(A)}$, we must have either $a\in{I}$ or $a\notin{I}$. If $a\in{I}$ then $I\in{Z(a)}$. If $a\notin{I}$, then $B\nsubseteq{I}$, so there exists some $b\in{B}$ such that $b\notin{I}$. Then $I\in{D(b)}$ and so $I\in\bigcup_{b\in{B}}D(b)$. Since we have assumed that ${Z}(a)\cup(\bigcup_{b\in{B}}D(b))\neq{Spec(A)}$, we obtain the desired contradiction. Therefore, $\Phi(X)=Spec(A)$ and the spring $(X,\{A_x\},A)$ is affine.
 \end{proof}
-
-% External-label stubs for hyperref. These labels are *imported* from the
-% SectionOne and SectionTwo blueprints via the profile system; the dummy
-% declarations below exist only so that \autoref{} can resolve during local
-% pdflatex compilation. The formalization pipeline ignores this appendix and
-% resolves the labels through the profile.
-\appendix
-\section*{External label stubs (profile-imported from SectionOne / SectionTwo)}\label{sec:external-stubs}
-\phantomsection\label{PatchTop}\textit{See SectionOne, \texttt{patchTopology}.}\\
-\phantomsection\label{PatTopComp}\textit{See SectionOne, \texttt{patch\_topology\_compact}.}\\
-\phantomsection\label{SpecImPat}\textit{See SectionTwo, \texttt{SpecImPat}.}\\
-\phantomsection\label{def:SpectralMap}\textit{See SectionTwo, \texttt{def:SpectralMap} (IsSpectralMap).}
 
 \end{document}

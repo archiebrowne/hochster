@@ -1,6 +1,4 @@
-% compactness of the patch topology (up to proposition 3)
-% Enhanced for Logos formalization pipeline.
-% Source: hochster-chunked/SectionOne.tex (first section of main.tex).
+% Source: SectionOne of the Hochster manuscript.
 
 \documentclass{article}
 
@@ -39,39 +37,7 @@
 
 \maketitle
 
-% LIB-FRAMEWORK: spectral spaces; resolved by Mathlib.Topology.Spectral.Basic.SpectralSpace
-% (bundles T0Space, CompactSpace, QuasiSober, QuasiSeparatedSpace, PrespectralSpace).
-% Universal primitives (set union/intersection, complement, Hausdorff, etc.) are unannotated.
-%
-% LIB-PIN: spectral space -> SpectralSpace
-% LIB-PIN: compact open sets form a basis (axiom 4 of spectral spaces) -> PrespectralSpace.isTopologicalBasis
-% LIB-PIN: T0 axiom (axiom 1 of spectral spaces) -> T0Space (axiom: T0Space.t0)
-% LIB-PIN: compact whole space (axiom 2 of spectral spaces) -> CompactSpace (axiom: CompactSpace.isCompact_univ)
-% LIB-PIN: sober (axiom 3 of spectral spaces) -> QuasiSober (and IsGenericPoint, IsIrreducible.genericPoint)
-% LIB-PIN: finite intersections of compact opens are compact (axiom 5 of spectral spaces) -> QuasiSeparatedSpace
-% LIB-PIN: generic point of an irreducible closed set -> IsGenericPoint, IsIrreducible.genericPoint
-% LIB-PIN: irreducibility of a subspace -> IsIrreducible
-% LIB-PIN: compactness via finite-intersection (closed-set) form -> isCompact_iff_finite_subfamily_closed
-% LIB-PIN: compactness via finite subcover -> isCompact_iff_finite_subcover
-
-% DEVIATION: step_inserted | preamble paragraph (source line 38) | The patch-topology
-% definition is given in source as free prose ("The patch topology on X is the smallest
-% topology..."). Promoted into a \begin{definition} block so the formalization pipeline
-% can extract it as an item. Content preserved verbatim; only the wrapping environment
-% and label are added. Approved by user.
-
-% DEVIATION: likely_typo | proofs of PatTopHaus and PatTopComp | The source writes the
-% empty set as the Greek letter \phi rather than \emptyset (7 occurrences). Rewritten
-% globally. Approved by user.
-
-% DEVIATION: other | label policy | Labels PatTopHaus, PatTopComp, FiniteInterSet, Ici,
-% InterInters are preserved verbatim (already descriptive, not numeric). Renaming them
-% would break cross-section references from SectionTwo/Three/Four of the parent paper
-% main.tex.
-
-% LIB-GAP: patch topology (leaf; build on TopologicalSpace.generateFrom and
-% PrespectralSpace.isTopologicalBasis). Mathlib has no PatchTopology / ConstructibleTopology
-% declaration as of this writing; the definition below is the formalization target.
+% This section treats the patch topology on a spectral space.
 
 \begin{definition}
 \label{PatchTop}

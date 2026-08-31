@@ -1,18 +1,4 @@
-% Results on spectral spaces (proposition 3 - corollary 8)
-% Enhanced for Logos formalization pipeline.
-% Source: hochster-chunked/SectionTwo.tex (second section of main.tex).
-%
-% Profile import: this blueprint follows SectionOne (compactness of the patch topology,
-% blueprint id cd120389-8514-4e9f-97ae-5c713b4d4f6d). The following labels are
-% IMPORTED from SectionOne via the profile system and are treated as black-box external
-% citations in this file:
-%   PatchTop      -> SectionOne def patchTopology
-%   PatTopHaus    -> SectionOne theorem patch_topology_hausdorff
-%   PatTopComp    -> SectionOne theorem patch_topology_compact
-% No \label{} for these names is declared in this file; \autoref{} citations are
-% resolved by the profile system at extraction time, not by pdflatex. To make
-% pdflatex happy during local compilation, dummy \label{}s are placed inside a
-% suppressed appendix at the end of this file.
+% Source: SectionTwo of the Hochster manuscript.
 
 \documentclass{article}
 
@@ -51,71 +37,7 @@
 
 \maketitle
 
-% LIB-FRAMEWORK: spectral spaces; resolved by Mathlib.Topology.Spectral.Basic.SpectralSpace
-% (imported via the SectionOne profile). Spectral maps are resolved by
-% Mathlib.Topology.Spectral.Hom.IsSpectralMap. Universal primitives (set operations,
-% Hausdorff, closure, T0) are unannotated.
-%
-% LIB-PIN: spectral space -> Mathlib.Topology.Spectral.Basic.SpectralSpace (imported)
-% LIB-PIN: spectral map / spectral function -> Mathlib.Topology.Spectral.Hom.IsSpectralMap
-% LIB-PIN: continuous map preserves compactness -> IsCompact.image
-% LIB-PIN: compact subset of T2 space is closed -> IsCompact.isClosed
-% LIB-PIN: closed subset of compact space is compact -> IsClosed.isCompact
-% LIB-PIN: specialisation respects closed sets -> Specializes.mem_closed
-% LIB-PIN: compact opens form a basis (axiom 4) -> PrespectralSpace.isTopologicalBasis
-%
-% DEVIATION: step_inserted | source intro paragraph (line 36) | The free-prose
-% definition of "spectral function" was promoted into a \begin{definition} block
-% labelled def:SpectralMap so the formalization pipeline can pin it directly to
-% Mathlib.Topology.Spectral.Hom.IsSpectralMap. The narrative sentences "The
-% following results are stated without proof in Hochster's paper..." and the
-% acknowledgement to Hochster (proof of lem:SpecSubPatchIff) were dropped as
-% non-mathematical commentary. Approved by user.
-%
-% DEVIATION: likely_typo | proofs throughout this file | The source writes the
-% empty set as the Greek letter $\phi$ rather than $\emptyset$ in 5 places (proofs
-% of PatTopEqInd, lem:SpecSubPatchIff, lem:T2_or_common_specialization). Rewritten
-% globally. Matches SectionOne enhancement convention. Approved by user.
-%
-% DEVIATION: step_inserted | unlabeled proposition (source line 73) | Added
-% \label{lem:SpecSubPatchIff} so the patch-iff-spectral-subspace characterization
-% is addressable from downstream blueprints. Approved by user.
-%
-% DEVIATION: step_inserted | unlabeled corollary (source line 96) | Added
-% \label{lem:T2_or_common_specialization} for the same reason. Approved by user.
-%
-% DEVIATION: step_skipped | proof of lem:SpecSubPatchIff, "by part of the proof
-% of Proposition \ref{PatTopEqInd}" (source line 81) | The source explicitly omits
-% the "only if" half of the claim that compact opens of X are precisely traces of
-% compact opens of Y, deferring to the proof of \ref{PatTopEqInd}. Prose preserved
-% verbatim. The proof formalizer should either (a) extract a shared auxiliary lemma
-% from PatTopEqInd's proof and reuse it here, or (b) inline the argument. See the
-% LIB-REF below for the relevant SectionOne aux lemma for finite intersections of
-% compact opens. Approved by user.
-%
-% LIB-REF: finite intersection of compact opens is compact and open ->
-% aux:isCompact_finset_biInter_compactOpens (from SectionOne blueprint
-% cd120389-8514-4e9f-97ae-5c713b4d4f6d). This is the key lemma underlying both
-% PatTopEqInd's "compact open characterization" claim and lem:SpecSubPatchIff's
-% deferred half. Lean signature:
-%   lemma isCompact_finset_biInter_compactOpens {X : Type*} [TopologicalSpace X]
-%       [CompactSpace X] [QuasiSeparatedSpace X]
-%       (V : Finset (Set X)) (hV : forall s in V, IsOpen s and IsCompact s) :
-%       IsCompact (intersection s in V, s) and IsOpen (intersection s in V, s)
-%
-% DEVIATION: other | label policy | The labels SpecMapIff, SpecImPat, PatTopEqInd,
-% and MemPatCl are preserved verbatim from the source because Sections 3, 4 (and
-% downstream blueprints) cite them by these exact names. Renaming them in
-% isolation would break cross-section references. The two newly-labelled items
-% (lem:SpecSubPatchIff, lem:T2_or_common_specialization) follow the descriptive
-% lem:xxx convention because they had no source label and are not yet cited
-% downstream. Approved by user.
-
-% LIB-PIN: spectral function definition -> Mathlib.Topology.Spectral.Hom.IsSpectralMap
-% Source phrasing: "$f$ continuous, $f^{-1}(o)$ is compact for any compact open $o$".
-% Mathlib's IsSpectralMap requires $f^{-1}(o)$ to be compact AND open; the openness
-% half is automatic from continuity of $f$ and openness of $o$, so the two
-% formulations are mathematically identical. This is *not* a definition_mismatch.
+% This section collects the basic results about spectral spaces and spectral maps.
 \begin{definition}
 \label{def:SpectralMap}
 \uses{}
@@ -201,16 +123,5 @@ Suppose $X$ is a spectral space and $x,y\in{X}$. Then one of the following must 
 \uses{PatchTop, PatTopComp}
 Assume that the first statement does not hold. We prove the second one. Let $C$ be the collection of all compact open subsets of $X$ that contain $x$ or $y$. Then every element of $C$ is closed in the patch topology on $X$. Moreover, any finite intersection of elements in $C$ is nonempty. Indeed, if $D$ is a finite subset of $C$, then $\bigcap{D}=(\bigcap{D_1})\cap(\bigcap{D_2})$, where $D_1$ is the collection of all elements of $C$ that contain $x$, and $D_2$ is the collection of all elements of $C$ that contain $y$. Since we have assumed that the first statement is false, $\bigcap{D_1}$ and $\bigcap{D_2}$ intersect each other and so $\bigcap{D}\neq\emptyset$. By \autoref{PatTopComp}, $\bigcap{C}\neq\emptyset$, so we pick a $z\in\bigcap{C}$. Then both $x$ and $y$ belong to the closure of $\{z\}$.
 \end{proof}
-
-% External-label stubs for hyperref. These labels are *imported* from the
-% SectionOne blueprint via the profile system; the dummy declarations below exist
-% only so that \autoref{} can resolve during local pdflatex compilation. The
-% formalization pipeline ignores this appendix and resolves the labels through
-% the profile.
-\appendix
-\section*{External label stubs (profile-imported from SectionOne)}\label{sec:external-stubs}
-\phantomsection\label{PatchTop}\textit{See SectionOne, \texttt{patchTopology}.}\\
-\phantomsection\label{PatTopHaus}\textit{See SectionOne, \texttt{patch\_topology\_hausdorff}.}\\
-\phantomsection\label{PatTopComp}\textit{See SectionOne, \texttt{patch\_topology\_compact}.}
 
 \end{document}
