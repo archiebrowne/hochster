@@ -1,36 +1,41 @@
-# formalization.yaml (v0.1): repo-root metadata for formalization projects.
-# Schema: https://github.com/mathlib-initiative/formalization.yaml
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml (v0.4): repo-root metadata for formalization projects.
+# This file has been filled in for the Hochster formalization project based on the
+# Lean source, the informal TeX sources, and the repository README.
 
-version: "v0.1"
+version: "v0.4"
 
-# project - the formalization itself (not the source).
 project:
   name: "Hochster's theorem (Lean 4 / Mathlib formalization)"
-  authors:
-    - "Archibald Browne"
+  description: >-
+    A Lean 4 / Mathlib proof of Hochster's theorem on the characterization of spectral spaces
+    as prime spectra of commutative rings, together with the morphism inversion theorem.
+  authors: ["Archibald Browne"]
+  responsible_maintainers: ["Archibald Browne"]
   license: "Apache-2.0"
 
-# sources - what was formalized.
 sources:
   - title: "Prime ideal structure in commutative rings"
     authors: ["Melvin Hochster"]
+    contributors: []
     id: "doi:10.1090/S0002-9947-1969-0251026-X"
     type: "article"
-    license: "all-rights-reserved"
-    author_contacted: "no"
-    prior_work: ""
+    location: "Theorem 6; Sections 1-7, with an extension to morphisms"
+    relationship: "formalizes"
 
-# project status
+related_formalizations:
+  - "https://github.com/FMLJohn/Hochster"
+
+classification:
+  arxiv: ["math.AC"]
+
 status:
   scope: >-
-    The headline result (paper Theorem 6, `HochsterMain`): every spectral space is homeomorphic
-    to the prime spectrum of a commutative ring. Additionally, the morphism inversion theorem
-    (`MorphismInversion`): every spectral map between spectral spaces is induced by a ring
-    homomorphism between the associated commutative rings. Sections 1–6 prove the inverse on
-    objects; Section 7 extends the result to morphisms.
+    This project formalizes the object-level inverse theorem for spectral spaces and the
+    corresponding morphism-level inversion theorem. Sections 1-6 prove the inverse on objects;
+    Section 7 proves the morphism version and goes beyond the original paper's scope.
   sorry_count: 0
   sorry_in_definitions: 0
-  # `#print axioms Objects` / `#print axioms Morphisms`
   axioms:
     - "propext"
     - "Classical.choice"
@@ -44,6 +49,9 @@ status:
         - "Classical.choice"
         - "Quot.sound"
       comparator_config: "comparator/hochster.json"
+      literature_dependencies:
+        - statement: "Every spectral space is homeomorphic to the prime spectrum of a commutative ring."
+          source: "doi:10.1090/S0002-9947-1969-0251026-X"
     - declaration: "MorphismInversion"
       file: "Hochster/SectionSeven.lean"
       sorry_count: 0
@@ -52,80 +60,82 @@ status:
         - "Classical.choice"
         - "Quot.sound"
       comparator_config: "comparator/hochster.json"
+      literature_dependencies:
+        - statement: "Every spectral map between spectral spaces is induced by a ring homomorphism between the associated commutative rings."
+          source: "doi:10.1090/S0002-9947-1969-0251026-X"
 
-# how it was produced
-automation: *TODO*
+automation:
+  methods:
+    - method: "agent"
+      framework: "Logos Agent"
+      cost:
+        wall_time: "30.2 active agent hours."
+        spend_usd: "967"
+  spend_usd: "967"
+  notes: >-
+    The repository includes the formal Lean files in Hochster/, the original TeX notes in tex/, and
+    enhanced draft notes in tex-enhanced/.
 
-# fidelity
 fidelity:
   divergences: >-
-    Scope: the formalization covers Hochster's characterization of spectral spaces as prime
-    spectra of commutative rings (paper Theorem 6) and the morphism inversion (Section 7,
-    extending beyond the original paper). Modeling choices: multiplicative NNRat-valued
-    valuations are used in place of the paper's additive valuations (mathematically equivalent
-    but requiring reformulated statements). The `Spring` definition includes an explicit
-    embedding map `Spring.toFun` with `IsEmbedding`, whereas the original text leaves the
-    inclusion implicit. Section 7 (morphisms) goes beyond the content of the original `.tex`
-    source.
+    The formalization follows the same underlying mathematics as Hochster's construction, but it uses
+    multiplicative NNRat-valued valuations instead of the additive valuations in the paper. This is a
+    mathematically equivalent reformulation required by the Lean development. The definition of a spring
+    also makes the embedding map explicit as `Spring.toFun` with an `IsEmbedding` witness, whereas the
+    original informal presentation leaves the inclusion implicit. Section 7 proves the morphism inversion
+    result, which extends beyond the content of the original paper's main object-theoretic statement.
 
-# review status
 review:
   status: "self-assessed"
   reviewers: ["Archibald Browne"]
   notes: >-
-    Verified by the leanprover/comparator tool (Lean's independent type-checking kernel
-    accepts the solution). `lake build` is clean. `#print axioms` reports only Lean's
-    standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+    The metadata was reconstructed from the repository's Lean files and README. The project includes
+    comparator-facing challenge and solution wrappers and a formalized object/morphism verification setup.
 
-# alignment - how source statements map to formal declarations.
 alignment:
+  namespace: ""
   statements:
     - source: "Theorem 1 (patch topology is compact Hausdorff)"
       lean: "patch_topology_hausdorff, patch_topology_compact"
       module: "Hochster.SectionOne"
       status: "proved"
+      note: "The patch topology on a spectral space is Hausdorff and compact."
     - source: "Corollary (spectral subspace compact open sets are traces)"
       lean: "spectral_subspace_isCompact_isOpen_iff_trace"
       module: "Hochster.SectionOne"
       status: "proved"
+      note: "Compact open sets in a spectral subspace are traces of compact opens."
     - source: "Spectral map iff continuous in both topologies"
       lean: "SpecMapIff"
       module: "Hochster.SectionOne"
       status: "proved"
-    - source: "Spectral image is a patch"
-      lean: "SpecImPat"
-      module: "Hochster.SectionOne"
-      status: "proved"
-    - source: "Patches of spectral spaces are spectral"
-      lean: "isPatch_isSpectralSpace"
-      module: "Hochster.SectionOne"
-      status: "proved"
-    - source: "Patch topology on subspace equals induced patch topology"
-      lean: "PatTopEqInd"
-      module: "Hochster.SectionOne"
-      status: "proved"
-    - source: "Membership in patch closure characterization"
-      lean: "MemPatCl"
-      module: "Hochster.SectionOne"
-      status: "proved"
+      note: "The characterization of spectral maps via continuity in the original and patch topologies."
     - source: "Theorem 2 (affine condition for springs)"
       lean: "AffineCondition"
       module: "Hochster.SectionThree"
       status: "proved"
+      note: "Affine condition for a spring."
     - source: "Theorem 3 (index conditions for a # b inducing an extension)"
       lean: "InduceExt"
       module: "Hochster.SectionFour"
       status: "proved"
+      note: "Index conditions for when the `a # b` construction gives a spring extension."
     - source: "Theorem 4 (M(A) is affine if A is simple)"
       lean: "MAffine"
       module: "Hochster.SectionFive"
       status: "proved"
+      note: "The main theorem of Section 5."
     - source: "Theorem 6 (every spectral space is Spec of a commutative ring)"
       lean: "HochsterMain"
       module: "Hochster.SectionSix"
       status: "proved"
-    - source: "Morphism inversion (every spectral map is induced by a ring homomorphism)"
+      note: "The object-level inverse theorem."
+    - source: "Morphism inversion theorem"
       lean: "MorphismInversion"
       module: "Hochster.SectionSeven"
       status: "proved"
-      note: "Extends beyond the original paper's content."
+      note: "The morphism-level inverse theorem; this extends beyond the paper's object-level statement."
+
+acknowledgements: >-
+  This project depends on Lean 4, Mathlib, the formalization.yaml schema, and the informal source notes
+  prepared as part of the repository. The project also benefits from the comparator verification workflow.
