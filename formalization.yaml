@@ -10,8 +10,8 @@ project:
   description: >-
     A Lean 4 / Mathlib proof of Hochster's theorem on the characterization of spectral spaces
     as prime spectra of commutative rings, together with the morphism inversion theorem.
-  authors: ["Archibald Browne"]
-  responsible_maintainers: ["Archibald Browne"]
+  authors: ["Anonymous Author(s)"]
+  responsible_maintainers: ["Anonymous Author(s)"]
   license: "Apache-2.0"
 
 sources:
@@ -23,8 +23,9 @@ sources:
     location: "Theorem 6; Sections 1-7, with an extension to morphisms"
     relationship: "formalizes"
 
-related_formalizations:
-  - "https://github.com/FMLJohn/Hochster"
+# The human-written formalisation that this project is compared against in the
+# accompanying paper is supplied separately as anonymous supplementary material.
+related_formalizations: []
 
 classification:
   arxiv: ["math.AC", "math.GN"]
@@ -67,7 +68,7 @@ status:
 automation:
   methods:
     - method: "agent"
-      framework: "Logos Agent"
+      framework: "withheld for anonymous review"
       cost:
         wall_time: "30.2 active agent hours."
         spend_usd: "967"
@@ -78,7 +79,7 @@ automation:
 
 review:
   status: "self-assessed"
-  reviewers: ["Archibald Browne"]
+  reviewers: ["Anonymous Author(s)"]
 
 alignment:
   namespace: ""
@@ -125,6 +126,6 @@ alignment:
       note: "The morphism-level inverse theorem; this extends beyond the paper's object-level statement."
 
 acknowledgements: >-
-  This project depends on Lean 4, Mathlib, and the informal source notes prepared as part of the
-  repository prepared by Fangming Li. The autoformalisaiton effort was made possible by those at 
-  Logos Research. We would also like to thank Kevin Buzzard for suggesting the project.
+  This project depends on Lean 4 and Mathlib, and on the informal source notes in tex/, which were
+  written by the author of the human formalisation. Further acknowledgements are withheld for
+  anonymous review.
