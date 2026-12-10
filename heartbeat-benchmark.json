@@ -1,0 +1,97 @@
+{
+  "lean_toolchain": "leanprover/lean4:v4.28.0",
+  "metric": "raw Lean heartbeats for synchronous command processing (parsing, elaboration, checking and linting)",
+  "files": [
+    {
+      "file": "./Hochster/SectionOne.lean",
+      "success": true,
+      "default_target": true,
+      "largest_profiled_node_hb": 9441107,
+      "largest_profiled_node_name": "line 566 (lemma)",
+      "total_hb": 25231132
+    },
+    {
+      "file": "./Hochster/SectionTwo.lean",
+      "success": true,
+      "default_target": true,
+      "largest_profiled_node_hb": 3334422,
+      "largest_profiled_node_name": "line 522 (Lean.Parser.Command.declaration)",
+      "total_hb": 12250419
+    },
+    {
+      "file": "./Hochster/SectionThree.lean",
+      "success": true,
+      "default_target": true,
+      "largest_profiled_node_hb": 8667757,
+      "largest_profiled_node_name": "line 233 (Lean.Parser.Command.declaration)",
+      "total_hb": 34731250
+    },
+    {
+      "file": "./Hochster/SectionFour.lean",
+      "success": true,
+      "default_target": true,
+      "largest_profiled_node_hb": 181059238,
+      "largest_profiled_node_name": "line 1991 (lemma)",
+      "total_hb": 826425341
+    },
+    {
+      "file": "./Hochster/SectionFive.lean",
+      "success": true,
+      "default_target": true,
+      "largest_profiled_node_hb": 73540442,
+      "largest_profiled_node_name": "line 1249 (lemma)",
+      "total_hb": 636558934
+    },
+    {
+      "file": "./Hochster/SectionSix.lean",
+      "success": true,
+      "default_target": true,
+      "largest_profiled_node_hb": 37689783,
+      "largest_profiled_node_name": "line 1503 (Lean.Parser.Command.declaration)",
+      "total_hb": 350792652
+    },
+    {
+      "file": "./Hochster/SectionSeven.lean",
+      "success": true,
+      "default_target": true,
+      "largest_profiled_node_hb": 150190614,
+      "largest_profiled_node_name": "line 2220 (Lean.Parser.Command.declaration)",
+      "total_hb": 487441311
+    },
+    {
+      "file": "./Hochster.lean",
+      "success": true,
+      "default_target": true,
+      "largest_profiled_node_hb": 12347,
+      "largest_profiled_node_name": "line 8 (Lean.Parser.Command.eoi)",
+      "total_hb": 12347
+    },
+    {
+      "file": "./Challenge.lean",
+      "success": true,
+      "default_target": false,
+      "largest_profiled_node_hb": 502955,
+      "largest_profiled_node_name": "line 23 (Lean.Parser.Command.declaration)",
+      "total_hb": 588957
+    },
+    {
+      "file": "./Solution.lean",
+      "success": true,
+      "default_target": false,
+      "largest_profiled_node_hb": 510677,
+      "largest_profiled_node_name": "line 23 (Lean.Parser.Command.declaration)",
+      "total_hb": 599183
+    }
+  ],
+  "summary": {
+    "files_benchmarked": 10,
+    "files_failed": 0,
+    "total_hb": 2374631526,
+    "default_target_total_hb": 2373443386,
+    "largest_profiled_node": {
+      "file": "./Hochster/SectionFour.lean",
+      "hb": 181059238,
+      "name": "line 1991 (lemma)"
+    }
+  }
+}

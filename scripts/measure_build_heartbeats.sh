@@ -1,46 +1,69 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
-LOG_FILE="$REPO_ROOT/build.log"
-PROFILE_LAKEFILE="$REPO_ROOT/.lakefile.profile.lean"
-
-cleanup() {
-  rm -f "$LOG_FILE"
-  rm -f "$PROFILE_LAKEFILE"
-}
-trap cleanup EXIT
-
-cd "$REPO_ROOT"
-
-LEAN_ARGS=(
-  -Dtrace.profiler=true
-  -Dtrace.profiler.useHeartbeats=true
-  -Dtrace.profiler.threshold=10000
-  -DElab.async=false
-)
-
-args_literal=$(printf '"%s", ' "${LEAN_ARGS[@]}")
-args_literal="#[${args_literal%, }]"
-
-sed "s/^package hochster where/package hochster where\n  moreLeanArgs := $args_literal/" \
-  "$REPO_ROOT/lakefile.lean" > "$PROFILE_LAKEFILE"
-
-echo "Running: lake -f .lakefile.profile.lean clean && lake -f .lakefile.profile.lean exe cache get && lake -f .lakefile.profile.lean build"
-
-lake -f "$PROFILE_LAKEFILE" clean
-lake -f "$PROFILE_LAKEFILE" exe cache get
-lake -f "$PROFILE_LAKEFILE" build 2>&1 | tee "$LOG_FILE"
-
-total=$( { grep -E '^\[Elab\.command\] \[[0-9.]+\]' "$LOG_FILE" 2>/dev/null || true; } \
-  | awk -F'[][]' '{s += $4} END {printf "%.0f", s + 0}')
-
-if [[ -z "$total" || "$total" == "0" ]]; then
-  echo "No Elab.command heartbeat entries found in build.log."
-  exit 0
+repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+output="${1:-$repo_root/heartbeat-benchmark.json}"
+if [[ "$output" != /* ]]; then
+  output="$PWD/$output"
 fi
 
-printf '%s raw heartbeats (%s in maxHeartbeats units)\n' \
-  "$total" \
-  "$(awk -v s="$total" 'BEGIN {printf "%.0f", s / 1000}')"
+command -v jq >/dev/null || { echo 'error: jq is required' >&2; exit 1; }
+
+tmpdir="$(mktemp -d)"
+output_tmp=""
+trap 'rm -rf "$tmpdir"; if [[ -n "$output_tmp" ]]; then rm -f "$output_tmp"; fi' EXIT
+output_tmp="$(mktemp "${output}.XXXXXX")"
+cd "$repo_root"
+
+# Build normally first so the measured pass can reuse up-to-date imports.
+echo 'Preparing Lean build artifacts…' >&2
+lake --log-level=error build Hochster Challenge Solution
+
+# Lake lists the modules of each library in target order. Hochster is the default target.
+lake --log-level=error -J query Hochster:modules Challenge:modules Solution:modules \
+  | jq -ers '
+      if length != 3 or any(.[]; type != "array" or length == 0) then
+        error("Lake did not report all three libraries")
+      else
+        to_entries[] | .key as $library | .value[]
+        | ["./" + gsub("\\."; "/") + ".lean", ($library == 0)] | @tsv
+      end
+    ' > "$tmpdir/modules.tsv"
+
+while IFS=$'\t' read -r file is_default; do
+  printf 'Measuring %s\n' "$file" >&2
+  lake --log-level=error setup-file "$file" > "$tmpdir/setup.json"
+  lake env lean --run scripts/MeasureHeartbeats.lean "$file" "$tmpdir/setup.json" \
+    | jq -ce --arg file "$file" --argjson is_default "$is_default" '
+        if (.total_hb | type != "number" or . <= 0) then
+          error("Missing heartbeat count for " + $file)
+        else
+          {file: $file, success: true, default_target: $is_default} + .
+        end
+      ' >> "$tmpdir/results.jsonl"
+done < "$tmpdir/modules.tsv"
+
+jq -es --arg toolchain "$(cat lean-toolchain)" '
+  if (map(.file) | unique | length) != length or length == 0 then
+    error("Expected a single measurement for each project module")
+  else
+    {
+      lean_toolchain: $toolchain,
+      metric: "raw Lean heartbeats for synchronous command processing (parsing, elaboration, checking and linting)",
+      files: .,
+      summary: {
+        files_benchmarked: length,
+        files_failed: 0,
+        total_hb: (map(.total_hb) | add),
+        default_target_total_hb: (map(select(.default_target) | .total_hb) | add),
+        largest_profiled_node: (max_by(.largest_profiled_node_hb) | {
+          file, hb: .largest_profiled_node_hb, name: .largest_profiled_node_name
+        })
+      }
+    }
+  end
+' "$tmpdir/results.jsonl" > "$output_tmp"
+
+mv -f -- "$output_tmp" "$output"
+printf 'Wrote %s\n' "$output" >&2
+jq '.summary' "$output"
