@@ -1,0 +1,69 @@
+{
+  "model": "claude-sonnet-5-5",
+  "effort": "high",
+  "upstream_revision": "09c11a92a869045066fc003517031e96534b5d89",
+  "protocol_sha256": {
+    "prompt.md": "767e1ec4ba67da15c87d0eeb520350ba122914807bc9269ff829162f5e7a10d8",
+    "message.md": "601b1769b3ccfc7ec937deca3d67bb8e00bb066a575c0a6dd4e0db45142f82bf",
+    "schema.json": "8b59230b10b75622b1217c07df79539757dab1ba4694a8ed22b5c7aab6b8cb58",
+    "config.toml": "cb04299ccc1b6379c8219291bde7ffc24a42eeac5ed45704e521db058687c198",
+    "leanscan.py": "7d10c9cfb306768e8caedf3f161356f3cad0f219f61c496b256958daac24c545",
+    "non-theorem.md": "64ead199cec7cf8d9d05d6610ff7f30b3ac9715131267c428f4f4ef7bc32ad4c"
+  },
+  "claude_code": "2.1.292 (Claude Code)",
+  "projects": {
+    "auto": {
+      "dependencies": {
+        "mathlib": {
+          "revision": "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
+        },
+        "batteries": {
+          "revision": "495c008c3e3f4fb4256ff5582ddb3abf3198026f"
+        },
+        "lean": {
+          "revision": "leanprover/lean4:v4.28.0"
+        }
+      },
+      "library": "Hochster",
+      "lake_manifest_sha256": "6e63432b85d907419c9fb6ef81711b4deb8090051e9c23f54c059f92de894882",
+      "source_sha256": {
+        "Hochster/SectionFive.lean": "a4842a4f025ae54222a8b85d8fb7a42e2c926287f46e1c70d15fe63d45400c00",
+        "Hochster/SectionFour.lean": "d854898dd600d58f3f48bc11400971135e3fd8baca9939043d7ac71c08572aee",
+        "Hochster/SectionOne.lean": "8ab7eeb92a97dfbcf7224ba941c54691aeb611d3969deacb32c5a83c15ff1431",
+        "Hochster/SectionSeven.lean": "23f262c8eb10e307db4dde78c77ab913267b441b6b03d9528441e8a034fdbc7e",
+        "Hochster/SectionSix.lean": "89b6109bfc858bbd1d73b8bd23bfbe4e00cf17ca9f1bc08013015c31ad7ce225",
+        "Hochster/SectionThree.lean": "345fed370d85430e1edf48072ab6a8a21b71d4a8ba55cacb4081a91141eb7a2b",
+        "Hochster/SectionTwo.lean": "1723240cc6973b91c4c9adc12b2c6a31a0e2f71ccb7f779aebc4f54ac0420bff",
+        "Hochster.lean": "27ff5ce6c03a47e86a346dad83121ac4723b00a1c137bde2be3116e66e24e4a7",
+        "Challenge.lean": "42a9ec8eeb6d3b9b2209f224a495b7c41793ba3b3855f2a1fa79122d446ca459",
+        "Solution.lean": "34d34b08f9bd03eb380daf753a4fcc3bec53918dcdb697bfabc2341d5a65ae5e"
+      },
+      "target_count": 228
+    },
+    "human": {
+      "dependencies": {
+        "mathlib": {
+          "revision": "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
+        },
+        "batteries": {
+          "revision": "495c008c3e3f4fb4256ff5582ddb3abf3198026f"
+        },
+        "lean": {
+          "revision": "leanprover/lean4:v4.28.0"
+        }
+      },
+      "library": "HochsterTheorem",
+      "lake_manifest_sha256": "f5b66e4cc3f02701a15904e7fca8071cc4f9cb27eb22deff732ca4b7bb0b414e",
+      "source_sha256": {
+        "HochsterTheorem/Section2.lean": "5061698d043e6a1df3be478e219da79ed42367c36f2bd01637cbcef6a51a5ab9",
+        "HochsterTheorem/Section3.lean": "50dba70a72d9dc341332393b23de3a2823dec06b2424f77c44eff743116c655c",
+        "HochsterTheorem/Section4.lean": "e51d70a7ce39eb76d716b43d047e55161fa0aaa471af9db18ea88c4836b54277",
+        "HochsterTheorem/Section5.lean": "1ab08d9b53e002806ec37f9508648e4d7ac34be708a533fb3af45906520355f2",
+        "HochsterTheorem/Section6.lean": "19055318acc0e86de80f89dd7522d9f758832b71ae7e07e990866ab4648b3970",
+        "HochsterTheorem/Section7.lean": "725c369cac66594d871087d8a20f6d85aeb460f16f2ce63c79e3ce1fe2edbb03",
+        "HochsterTheorem.lean": "9d4f13b30640341b8e5389850a91f36e511bc81329967f7b9078b145502f936e"
+      },
+      "target_count": 325
+    }
+  }
+}
