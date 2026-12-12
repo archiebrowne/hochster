@@ -15,12 +15,15 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import datetime, timezone
 from pathlib import Path
 
+import terra
+
 HERE = Path(__file__).resolve().parent
 UPSTREAM = HERE / "upstream"
 sys.path.insert(0, str(UPSTREAM))
 import leanscan
 
-MODEL = "claude-sonnet-5-5"
+SONNET = "claude-sonnet-5-5"
+MODELS = {"sonnet": SONNET, "terra": terra.MODEL}
 EFFORT = "high"
 PROTOCOL_REV = "09c11a92a869045066fc003517031e96534b5d89"
 KINDS = leanscan.THEOREM_KW | {
@@ -135,11 +138,8 @@ def prepare(args):
         raise ValueError(f"{args.work} already has a manifest. Use run to resume.")
     args.work.mkdir(parents=True, exist_ok=True)
     manifest = {
-        "model": MODEL,
-        "effort": EFFORT,
         "upstream_revision": PROTOCOL_REV,
         "protocol_sha256": protocol_hashes(),
-        "claude_code": output(["claude", "--version"], env=CLAUDE_ENV),
         "projects": {},
     }
     for project, root, library, main_files in (
@@ -200,13 +200,9 @@ class SubscriptionLimit(Exception):
     pass
 
 
-def judge(target, work, manifest, timeout):
-    deps = manifest["projects"][target["project"]]["dependencies"]
-    system = PROMPT
-    if target["kind"] not in leanscan.THEOREM_KW:
-        system += "\n\n" + ADAPTATION
+def judge_sonnet(system, message, cwd, deps, log_prefix, timeout):
     command = [
-        "claude", "-p", "--model", MODEL, "--effort", EFFORT, "--tools", "Read,Grep,Glob",
+        "claude", "-p", "--model", SONNET, "--effort", EFFORT, "--tools", "Read,Grep,Glob",
         "--allowedTools", "Read,Grep,Glob", "--permission-mode", "dontAsk",
         "--safe-mode", "--restricted", "--strict-mcp-config", "--no-session-persistence",
         "--system-prompt", system, "--json-schema", json.dumps(SCHEMA),
@@ -215,12 +211,11 @@ def judge(target, work, manifest, timeout):
     for dependency in deps.values():
         command.extend(["--add-dir", dependency["path"]])
     run = subprocess.run(
-        command, cwd=work / "sources" / target["project"], env=CLAUDE_ENV,
-        input=user_message(target, deps), capture_output=True, text=True, timeout=timeout,
+        command, cwd=cwd, env=CLAUDE_ENV, input=message,
+        capture_output=True, text=True, timeout=timeout,
     )
-    logs = work / "logs"
-    (logs / (target["id"] + ".jsonl")).write_text(run.stdout)
-    (logs / (target["id"] + ".stderr")).write_text(run.stderr)
+    log_prefix.with_suffix(".jsonl").write_text(run.stdout)
+    log_prefix.with_suffix(".stderr").write_text(run.stderr)
     events = [json.loads(line) for line in run.stdout.splitlines() if line.startswith("{")]
     for event in events:
         info = event.get("rate_limit_info")
@@ -231,20 +226,53 @@ def judge(target, work, manifest, timeout):
         raise RuntimeError(str(result.get("result") or result.get("errors") or run.stderr)[-500:])
     init = next((event for event in events if event.get("subtype") == "init"), {})
     usage = result.get("modelUsage", {})
-    if init.get("apiKeySource") != "none" or init.get("model") != MODEL or set(usage) != {MODEL}:
+    if init.get("apiKeySource") != "none" or init.get("model") != SONNET or set(usage) != {SONNET}:
         raise ValueError("unexpected Claude Code authentication or model")
-    verdict = result.get("structured_output")
+    return result.get("structured_output"), result.get("usage"), result.get("duration_ms")
+
+
+def judge(target, work, manifest, timeout, judge_name):
+    deps = manifest["projects"][target["project"]]["dependencies"]
+    system = PROMPT
+    if target["kind"] not in leanscan.THEOREM_KW:
+        system += "\n\n" + ADAPTATION
+    cwd = work / "sources" / target["project"]
+    message = user_message(target, deps)
+    judge_dir = verdict_directory(work, judge_name)
+    logs = judge_dir / "logs"
+    attempts = sorted(logs.glob(target["id"] + "-attempt-*.jsonl"))
+    log_prefix = logs / f"{target['id']}-attempt-{len(attempts) + 1}"
+    if judge_name == "terra":
+        roots = [dependency["path"] for dependency in deps.values()]
+        try:
+            verdict, usage, duration = terra.judge(
+                system, message, UPSTREAM / "schema.json", cwd, roots, log_prefix, EFFORT, timeout
+            )
+        except RuntimeError as exc:
+            transcript = log_prefix.with_suffix(".jsonl")
+            if transcript.exists():
+                for line in reversed(transcript.read_text().splitlines()):
+                    event = json.loads(line)
+                    if event.get("type") == "turn.failed":
+                        failure = event.get("error", {}).get("message", "")
+                        if re.search(r"out of credits|usage limit|rate limit", failure, re.I):
+                            raise terra.UsageLimit(failure) from exc
+                        if failure:
+                            raise RuntimeError(failure) from exc
+            raise
+    else:
+        verdict, usage, duration = judge_sonnet(system, message, cwd, deps, log_prefix, timeout)
     validate_verdict(verdict)
     record = {
         **{key: value for key, value in target.items() if key != "snippet"},
         **verdict,
-        "model": MODEL,
+        "model": MODELS[judge_name],
         "effort": EFFORT,
-        "usage": result.get("usage"),
-        "duration_ms": result.get("duration_ms"),
+        "usage": usage,
+        "duration_ms": duration,
         "judged_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
-    write_json(work / "results" / (target["id"] + ".json"), record)
+    write_json(judge_dir / "results" / (target["id"] + ".json"), record)
     return record
 
 
@@ -268,25 +296,56 @@ def check_prepared_sources(work, manifest):
                 raise ValueError(f"{project} dependency changed: {key}")
 
 
-def run(args):
+def verdict_directory(work, judge_name):
+    return work / "terra" if judge_name == "terra" else work
+
+
+def judge_metadata(judge_name):
+    metadata = {"model": MODELS[judge_name], "effort": EFFORT}
+    if judge_name == "terra":
+        auth = subprocess.check_output(
+            ["codex", "login", "status"], env=terra.ENV, stderr=subprocess.STDOUT, text=True
+        )
+        if "Logged in using ChatGPT" not in auth:
+            raise ValueError("Codex needs an authenticated ChatGPT account")
+        return {
+            **metadata,
+            "backend": "codex",
+            "codex_cli": output(["codex", "--version"], env=terra.ENV),
+            "source_tools_sha256": sha256(terra.SOURCE_TOOLS),
+            "terra_runner_sha256": sha256(Path(terra.__file__)),
+        }
     auth = json.loads(output(["claude", "auth", "status"], env=CLAUDE_ENV))
     if not (auth.get("loggedIn") and auth.get("authMethod") == "claude.ai"
             and auth.get("apiProvider") == "firstParty" and auth.get("subscriptionType")):
         raise ValueError("Claude Code needs an authenticated first-party subscription")
+    return {**metadata, "claude_code": output(["claude", "--version"], env=CLAUDE_ENV)}
+
+
+def run(args):
     manifest = read_json(args.work / "manifest.json")
     check_prepared_sources(args.work, manifest)
-    if manifest["claude_code"] != output(["claude", "--version"], env=CLAUDE_ENV):
-        raise ValueError("Claude Code version differs from the prepared run")
+    judge_dir = verdict_directory(args.work, args.judge)
+    judge_dir.mkdir(exist_ok=True)
+    metadata = judge_metadata(args.judge)
     for directory in ("results", "logs"):
-        (args.work / directory).mkdir(exist_ok=True)
-    with (args.work / "run.lock").open("w") as lock:
+        (judge_dir / directory).mkdir(exist_ok=True)
+    with (judge_dir / "run.lock").open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        metadata_file = judge_dir / "judge.json"
+        if metadata_file.exists():
+            if read_json(metadata_file) != metadata:
+                raise ValueError("Judge settings differ from the existing run")
+        else:
+            if args.judge == "sonnet" and manifest.get("claude_code", metadata["claude_code"]) != metadata["claude_code"]:
+                raise ValueError("Claude Code version differs from the prepared run")
+            write_json(metadata_file, metadata)
         census = targets(args.work)
-        todo = [t for t in census if not (args.work / "results" / (t["id"] + ".json")).exists()]
+        todo = [t for t in census if not (judge_dir / "results" / (t["id"] + ".json")).exists()]
         completed = len(census) - len(todo)
         if args.limit:
             todo = todo[:args.limit]
-        print(f"Starting {len(todo)} targets with {args.jobs} workers", flush=True)
+        print(f"Starting {len(todo)} {metadata['model']} targets with {args.jobs} workers", flush=True)
         queue = iter(todo)
         blocked = False
         failures = []
@@ -296,7 +355,7 @@ def run(args):
             def submit_next():
                 target = next(queue, None)
                 if target:
-                    future = executor.submit(judge, target, args.work, manifest, args.timeout)
+                    future = executor.submit(judge, target, args.work, manifest, args.timeout, args.judge)
                     pending[future] = target
 
             for _ in range(args.jobs):
@@ -307,7 +366,7 @@ def run(args):
                     target = pending.pop(future)
                     try:
                         record = future.result()
-                    except SubscriptionLimit as exc:
+                    except (SubscriptionLimit, terra.UsageLimit) as exc:
                         blocked = True
                         failures.append(target["id"])
                         print(f"Subscription limit: {exc}", file=sys.stderr, flush=True)
@@ -344,17 +403,18 @@ def counts(records):
 def summarize(args):
     manifest = read_json(args.work / "manifest.json")
     check_prepared_sources(args.work, manifest)
+    judge_dir = verdict_directory(args.work, args.judge)
     records = []
     missing = []
     for target in targets(args.work):
-        result = args.work / "results" / (target["id"] + ".json")
+        result = judge_dir / "results" / (target["id"] + ".json")
         if result.exists():
             record = read_json(result)
             validate_verdict({key: record[key] for key in SCHEMA["properties"]})
             checks = ("id", "project", "path", "line", "end_line", "name", "kind")
             if any(record[key] != target[key] for key in checks):
                 raise ValueError(f"Verdict does not match target: {target['id']}")
-            if record["model"] != MODEL or record["effort"] != EFFORT:
+            if record["model"] != MODELS[args.judge] or record["effort"] != EFFORT:
                 raise ValueError(f"Verdict does not match judge: {target['id']}")
             records.append(record)
         else:
@@ -377,6 +437,10 @@ def summarize(args):
         print(f"{len(missing)} targets still pending")
         return True
     if args.export:
+        metadata_file = judge_dir / "judge.json"
+        if metadata_file.exists():
+            manifest.pop("claude_code", None)
+            manifest.update(read_json(metadata_file))
         for project in manifest["projects"].values():
             for dep in project["dependencies"].values():
                 del dep["path"]
@@ -398,11 +462,13 @@ def main():
     prep.add_argument("--human", type=Path, required=True, help="built copy of the archived project")
     prep.set_defaults(action=prepare)
     judge_parser = commands.add_parser("run")
+    judge_parser.add_argument("--judge", choices=MODELS, default="sonnet")
     judge_parser.add_argument("--jobs", type=int, default=12)
     judge_parser.add_argument("--timeout", type=int, default=360)
     judge_parser.add_argument("--limit", type=int)
     judge_parser.set_defaults(action=run)
     summary_parser = commands.add_parser("summarize")
+    summary_parser.add_argument("--judge", choices=MODELS, default="sonnet")
     summary_parser.add_argument("--export", type=Path)
     summary_parser.set_defaults(action=summarize)
     args = parser.parse_args()

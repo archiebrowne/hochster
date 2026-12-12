@@ -12,12 +12,14 @@ collects each declaration and its surrounding context. Lean's compiled declarati
 index supplies fully qualified names, including instance names, and cross-checks
 coverage.
 
-Each target gets a fresh Claude Code session with Claude Sonnet 5.5 at high effort.
-The judge receives the upstream system prompt, message template and answer schema,
-and gets Read, Grep and Glob access to the formalisation and to the Mathlib, Batteries
-and Lean core sources pinned by its project. For declarations other than theorems or
-lemmas, the system prompt adds the replacement criterion in [non-theorem.md](non-theorem.md).
-Both projects pin Mathlib at 8f9d9cff6bd728b17a24e163c9402775d9e6a365.
+Each target gets a fresh session at high effort with each judge. Claude Sonnet 5.5
+runs in Claude Code, and GPT-6.1 Terra runs in Codex. Both receive the upstream
+system prompt, message template and answer schema. Sonnet uses Claude Code's
+Read, Grep and Glob tools. Terra uses their read-only equivalents in the upstream
+source MCP server. Both can read the formalisation, its pinned Mathlib and
+Batteries sources, and the Lean core sources for its toolchain. The system prompt applies the replacement
+criterion in [non-theorem.md](non-theorem.md) to definitions and other non-theorem
+declarations. Both projects pin Mathlib at 8f9d9cff6bd728b17a24e163c9402775d9e6a365.
 
 A positive verdict is either a duplicate or a special case that the judge can
 derive or express in one or two short lines using a single substantive library
@@ -32,6 +34,8 @@ describe the original theorem indicator. Files under [upstream](upstream) are
 unchanged copies from that revision, distributed under its [Apache 2.0 licence](upstream/LICENSE).
 
 ## Results
+
+### Claude Sonnet 5.5
 
 | Formalisation | Judged | Duplicates | Short special cases | Flagged |
 | --- | ---: | ---: | ---: | ---: |
@@ -49,21 +53,40 @@ that `inferInstance` supplies the type of `Pi.isReduced_of_forall_isReduced`
 from the archived human code. The exact strings and resolution results are in
 [citations.jsonl](results/citations.jsonl).
 
+### GPT-6.1 Terra
+
+| Formalisation | Judged | Duplicates | Short special cases | Flagged |
+| --- | ---: | ---: | ---: | ---: |
+| Archived human | 325 | 4 | 60 | 64 (19.7%) |
+| Autoformalisation | 228 | 0 | 36 | 36 (15.8%) |
+
+The [verdicts](results/terra/verdicts.jsonl) and [summary](results/terra/summary.json)
+cover the same target IDs as the Sonnet run. All 100 reported citation names
+resolved in the pinned Lean environment. See the
+[citation checks](results/terra/citations.jsonl) and [run manifest](results/terra/manifest.json).
+
 ## Reproduce
 
-Use Python 3.10 or later, Lean and Lake, and an authenticated first-party Claude
-Code subscription. Build the autoformalisation with both comparator targets and
-run a normal Lake build in a copy of the human archive. Run these commands from
-the autoformalisation repository.
+Use Python 3.11 or later, ripgrep, Lean and Lake. The Sonnet run uses an
+authenticated Claude Code subscription. The Terra run uses Codex signed in
+with ChatGPT. Build the autoformalisation with both comparator targets and
+run a normal Lake build in a copy of the human archive. Run these commands
+from the autoformalisation repository.
 
 ~~~sh
 lake build Hochster Challenge Solution
 python3 duplication-experiment/run.py prepare --human /path/to/built/human/archive
-python3 duplication-experiment/run.py run --jobs 16
-python3 duplication-experiment/run.py summarize --export duplication-experiment/results
+python3 duplication-experiment/run.py run --judge sonnet --jobs 16
+python3 duplication-experiment/run.py summarize --judge sonnet --export duplication-experiment/results
 lake env lean --run duplication-experiment/CheckCitations.lean \
   duplication-experiment/results/verdicts.jsonl \
   > duplication-experiment/results/citations.jsonl
+python3 duplication-experiment/run.py run --judge terra --jobs 16
+python3 duplication-experiment/run.py summarize --judge terra \
+  --export duplication-experiment/results/terra
+lake env lean --run duplication-experiment/CheckCitations.lean \
+  duplication-experiment/results/terra/verdicts.jsonl \
+  > duplication-experiment/results/terra/citations.jsonl
 ~~~
 
 The run saves completed verdicts as it goes. Repeat the run command to pick up

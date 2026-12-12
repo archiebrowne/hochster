@@ -1,0 +1,54 @@
+{
+  "auto": {
+    "all": {
+      "judged": 228,
+      "duplicate": 0,
+      "special_case": 36,
+      "none_found": 192,
+      "flagged": 36,
+      "proof_uses_it": 20
+    },
+    "theorems_and_lemmas": {
+      "judged": 178,
+      "duplicate": 0,
+      "special_case": 26,
+      "none_found": 152,
+      "flagged": 26,
+      "proof_uses_it": 15
+    },
+    "other_declarations": {
+      "judged": 50,
+      "duplicate": 0,
+      "special_case": 10,
+      "none_found": 40,
+      "flagged": 10,
+      "proof_uses_it": 5
+    }
+  },
+  "human": {
+    "all": {
+      "judged": 325,
+      "duplicate": 4,
+      "special_case": 60,
+      "none_found": 261,
+      "flagged": 64,
+      "proof_uses_it": 24
+    },
+    "theorems_and_lemmas": {
+      "judged": 252,
+      "duplicate": 1,
+      "special_case": 49,
+      "none_found": 202,
+      "flagged": 50,
+      "proof_uses_it": 19
+    },
+    "other_declarations": {
+      "judged": 73,
+      "duplicate": 3,
+      "special_case": 11,
+      "none_found": 59,
+      "flagged": 14,
+      "proof_uses_it": 5
+    }
+  }
+}
