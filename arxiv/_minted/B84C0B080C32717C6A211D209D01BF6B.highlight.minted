@@ -1,0 +1,3 @@
+\begin{MintedVerbatim}[commandchars=\\\{\},codes={\catcode`\$=3\catcode`\^=7\catcode`\_=8\relax}]
+\PYG{n}{Subring.closure}\PYG{+w}{ }\PYG{o}{(}\PYG{n}{A.carrier}\PYG{+w}{ }\PYG{esc}{$\cup$}\PYG{+w}{ }\PYG{n}{B}\PYG{o}{)}
+\end{MintedVerbatim}

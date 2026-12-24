@@ -1,0 +1,1128 @@
+%% BioMed_Central_Bib_Style_v1.01
+
+\begin{thebibliography}{67}
+% BibTex style file: bmc-mathphys.bst (version 2.1), 2014-07-24
+\ifx \bisbn   \undefined \def \bisbn  #1{ISBN #1}\fi
+\ifx \binits  \undefined \def \binits#1{#1}\fi
+\ifx \bauthor  \undefined \def \bauthor#1{#1}\fi
+\ifx \batitle  \undefined \def \batitle#1{#1}\fi
+\ifx \bjtitle  \undefined \def \bjtitle#1{#1}\fi
+\ifx \bvolume  \undefined \def \bvolume#1{\textbf{#1}}\fi
+\ifx \byear  \undefined \def \byear#1{#1}\fi
+\ifx \bissue  \undefined \def \bissue#1{#1}\fi
+\ifx \bfpage  \undefined \def \bfpage#1{#1}\fi
+\ifx \blpage  \undefined \def \blpage #1{#1}\fi
+\ifx \burl  \undefined \def \burl#1{\textsf{#1}}\fi
+\ifx \doiurl  \undefined \def \doiurl#1{\url{https://doi.org/#1}}\fi
+\ifx \betal  \undefined \def \betal{\textit{et al.}}\fi
+\ifx \binstitute  \undefined \def \binstitute#1{#1}\fi
+\ifx \binstitutionaled  \undefined \def \binstitutionaled#1{#1}\fi
+\ifx \bctitle  \undefined \def \bctitle#1{#1}\fi
+\ifx \beditor  \undefined \def \beditor#1{#1}\fi
+\ifx \bpublisher  \undefined \def \bpublisher#1{#1}\fi
+\ifx \bbtitle  \undefined \def \bbtitle#1{#1}\fi
+\ifx \bedition  \undefined \def \bedition#1{#1}\fi
+\ifx \bseriesno  \undefined \def \bseriesno#1{#1}\fi
+\ifx \blocation  \undefined \def \blocation#1{#1}\fi
+\ifx \bsertitle  \undefined \def \bsertitle#1{#1}\fi
+\ifx \bsnm \undefined \def \bsnm#1{#1}\fi
+\ifx \bsuffix \undefined \def \bsuffix#1{#1}\fi
+\ifx \bparticle \undefined \def \bparticle#1{#1}\fi
+\ifx \barticle \undefined \def \barticle#1{#1}\fi
+\bibcommenthead
+\ifx \bconfdate \undefined \def \bconfdate #1{#1}\fi
+\ifx \botherref \undefined \def \botherref #1{#1}\fi
+\ifx \url \undefined \def \url#1{\textsf{#1}}\fi
+\ifx \bchapter \undefined \def \bchapter#1{#1}\fi
+\ifx \bbook \undefined \def \bbook#1{#1}\fi
+\ifx \bcomment \undefined \def \bcomment#1{#1}\fi
+\ifx \oauthor \undefined \def \oauthor#1{#1}\fi
+\ifx \citeauthoryear \undefined \def \citeauthoryear#1{#1}\fi
+\ifx \endbibitem  \undefined \def \endbibitem {}\fi
+\ifx \bconflocation  \undefined \def \bconflocation#1{#1}\fi
+\ifx \arxivurl  \undefined \def \arxivurl#1{\textsf{#1}}\fi
+\csname PreBibitemsHook\endcsname
+
+%%% 1
+\bibitem[\protect\citeauthoryear{{de Moura} and Ullrich}{2021}]{LeonardodeMouraTheDescription}
+\begin{bchapter}
+\bauthor{\bsnm{{de Moura}}, \binits{L.}},
+\bauthor{\bsnm{Ullrich}, \binits{S.}}:
+\bctitle{{The Lean 4 Theorem Prover and Programming Language (System Description)}}.
+In: \beditor{\bsnm{Platzer}, \binits{A.}},
+\beditor{\bsnm{Sutcliffe}, \binits{G.}} (eds.)
+\bbtitle{Automated Deduction -- CADE 28}.
+\bsertitle{Lecture Notes in Computer Science},
+vol. \bseriesno{12699},
+pp. \bfpage{625}--\blpage{635}.
+\bpublisher{Springer},
+\blocation{Cham}
+(\byear{2021}).
+\doiurl{10.1007/978-3-030-79876-5_37}
+\end{bchapter}
+\endbibitem
+
+%%% 2
+\bibitem[\protect\citeauthoryear{Nipkow et~al.}{2002}]{TobiasNipkow2002Isabelle/HOL:Logic}
+\begin{bbook}
+\bauthor{\bsnm{Nipkow}, \binits{T.}},
+\bauthor{\bsnm{Paulson}, \binits{L.C.}},
+\bauthor{\bsnm{Wenzel}, \binits{M.}}:
+\bbtitle{{Isabelle/HOL}: A Proof Assistant for Higher-Order Logic}.
+\bsertitle{Lecture Notes in Computer Science},
+vol. \bseriesno{2283}.
+\bpublisher{Springer},
+\blocation{Berlin, Heidelberg}
+(\byear{2002}).
+\doiurl{10.1007/3-540-45949-9}
+\end{bbook}
+\endbibitem
+
+%%% 3
+\bibitem[\protect\citeauthoryear{Bertot and Cast{\'{e}}ran}{2004}]{PierreCasteran2004InteractiveConstructions}
+\begin{bbook}
+\bauthor{\bsnm{Bertot}, \binits{Y.}},
+\bauthor{\bsnm{Cast{\'{e}}ran}, \binits{P.}}:
+\bbtitle{Interactive Theorem Proving and Program Development: {Coq'Art}: The Calculus of Inductive Constructions}.
+\bsertitle{Texts in Theoretical Computer Science. An EATCS Series}.
+\bpublisher{Springer},
+\blocation{Berlin, Heidelberg}
+(\byear{2004}).
+\doiurl{10.1007/978-3-662-07964-5}
+\end{bbook}
+\endbibitem
+
+%%% 4
+\bibitem[\protect\citeauthoryear{Bove et~al.}{2009}]{BoveATypes}
+\begin{bchapter}
+\bauthor{\bsnm{Bove}, \binits{A.}},
+\bauthor{\bsnm{Dybjer}, \binits{P.}},
+\bauthor{\bsnm{Norell}, \binits{U.}}:
+\bctitle{{A Brief Overview of Agda -- A Functional Language with Dependent Types}}.
+In: \beditor{\bsnm{Berghofer}, \binits{S.}},
+\beditor{\bsnm{Nipkow}, \binits{T.}},
+\beditor{\bsnm{Urban}, \binits{C.}},
+\beditor{\bsnm{Wenzel}, \binits{M.}} (eds.)
+\bbtitle{Theorem Proving in Higher Order Logics (TPHOLs 2009)}.
+\bsertitle{Lecture Notes in Computer Science},
+vol. \bseriesno{5674},
+pp. \bfpage{73}--\blpage{78}.
+\bpublisher{Springer},
+\blocation{Berlin, Heidelberg}
+(\byear{2009}).
+\doiurl{10.1007/978-3-642-03359-9_6}
+\end{bchapter}
+\endbibitem
+
+%%% 5
+\bibitem[\protect\citeauthoryear{{OpenAI}}{2026}]{OpenAI2026OpenAIEvaluation}
+\begin{botherref}
+\oauthor{\bsnm{{OpenAI}}}:
+{OpenAI and Hugging Face partner to address security incident during model evaluation}
+(2026).
+\url{https://openai.com/index/hugging-face-model-evaluation-security-incident/}
+\end{botherref}
+\endbibitem
+
+%%% 6
+\bibitem[\protect\citeauthoryear{Hochster}{1969}]{MHochster1969}
+\begin{barticle}
+\bauthor{\bsnm{Hochster}, \binits{M.}}:
+\batitle{Prime ideal structure in commutative rings}.
+\bjtitle{Transactions of the American Mathematical Society}
+\bvolume{142},
+\bfpage{43}--\blpage{60}
+(\byear{1969})
+\doiurl{10.1090/S0002-9947-1969-0251026-X}
+\end{barticle}
+\endbibitem
+
+%%% 7
+\bibitem[\protect\citeauthoryear{Li}{2026a}]{Li2026Hochster}
+\begin{botherref}
+\oauthor{\bsnm{Li}, \binits{F.}}:
+{A Manual Formalisation of Hochster's Theorem}.
+Zenodo
+(2026).
+\url{https://zenodo.org/records/24871012}
+\end{botherref}
+\endbibitem
+
+%%% 8
+\bibitem[\protect\citeauthoryear{Li}{2026b}]{Li2026HochsterActive}
+\begin{botherref}
+\oauthor{\bsnm{Li}, \binits{F.}}:
+{HochsterTheorem (Active Repository)}.
+GitHub
+(2026).
+\url{https://github.com/FMLJohn/HochsterTheorem}
+\end{botherref}
+\endbibitem
+
+%%% 9
+\bibitem[\protect\citeauthoryear{Browne}{2026}]{Archie2026HochsterPaperRelease}
+\begin{botherref}
+\oauthor{\bsnm{Browne}, \binits{A.}}:
+{archiebrowne/hochster: paper-release}.
+Zenodo.
+Version paper-release. Computer software
+(2026).
+\doiurl{10.5281/zenodo.25163353}
+\end{botherref}
+\endbibitem
+
+%%% 10
+\bibitem[\protect\citeauthoryear{{The mathlib Community}}{2020}]{TheMathlibCommunity2020TheLibrary}
+\begin{bchapter}
+\bauthor{\bsnm{{The mathlib Community}}}:
+\bctitle{{The Lean Mathematical Library}}.
+In: \bbtitle{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)},
+pp. \bfpage{367}--\blpage{381}.
+\bpublisher{Association for Computing Machinery},
+\blocation{New York, NY, USA}
+(\byear{2020}).
+\doiurl{10.1145/3372885.3373824}
+\end{bchapter}
+\endbibitem
+
+%%% 11
+\bibitem[\protect\citeauthoryear{Degenne et~al.}{2025}]{Degenne2025FormalizationLean}
+\begin{botherref}
+\oauthor{\bsnm{Degenne}, \binits{R.}},
+\oauthor{\bsnm{Ledvinka}, \binits{D.}},
+\oauthor{\bsnm{Marion}, \binits{E.}},
+\oauthor{\bsnm{Pfaffelhuber}, \binits{P.}}:
+{Formalization of Brownian motion in Lean}
+(2025)
+{\href{https://arxiv.org/abs/2511.20118}{{arXiv:2511.20118}}}
+\end{botherref}
+\endbibitem
+
+%%% 12
+\bibitem[\protect\citeauthoryear{Becker et~al.}{2025}]{Becker2025ASeries}
+\begin{botherref}
+\oauthor{\bsnm{Becker}, \binits{L.}},
+\oauthor{\bsnm{{de Frutos-Fern{\'{a}}ndez}}, \binits{M.I.}},
+\oauthor{\bsnm{Diedering}, \binits{L.}},
+\oauthor{\bsnm{{van Doorn}}, \binits{F.}},
+\oauthor{\bsnm{Gou{\"{e}}zel}, \binits{S.}},
+\oauthor{\bsnm{Jamneshan}, \binits{A.}},
+\oauthor{\bsnm{Karunus}, \binits{E.}},
+\oauthor{\bsnm{{van de Meent}}, \binits{E.}},
+\oauthor{\bsnm{Monticone}, \binits{P.}},
+\oauthor{\bsnm{Mulder-Sohn}, \binits{J.}},
+\oauthor{\bsnm{Portegies}, \binits{J.}},
+\oauthor{\bsnm{Roos}, \binits{J.}},
+\oauthor{\bsnm{Rothgang}, \binits{M.}},
+\oauthor{\bsnm{Srivastava}, \binits{R.}},
+\oauthor{\bsnm{Sundstrom}, \binits{J.}},
+\oauthor{\bsnm{Tan}, \binits{J.}},
+\oauthor{\bsnm{Thiele}, \binits{C.}}:
+{A blueprint for the formalization of Carleson's theorem on convergence of Fourier series}
+(2025)
+{\href{https://arxiv.org/abs/2405.06423}{{arXiv:2405.06423}}}
+\end{botherref}
+\endbibitem
+
+%%% 13
+\bibitem[\protect\citeauthoryear{Buzzard et~al.}{2020}]{Buzzard2020FormalisingSpaces}
+\begin{bchapter}
+\bauthor{\bsnm{Buzzard}, \binits{K.}},
+\bauthor{\bsnm{Commelin}, \binits{J.}},
+\bauthor{\bsnm{Massot}, \binits{P.}}:
+\bctitle{{Formalising perfectoid spaces}}.
+In: \bbtitle{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)},
+pp. \bfpage{299}--\blpage{312}.
+\bpublisher{Association for Computing Machinery},
+\blocation{New York, NY, USA}
+(\byear{2020}).
+\doiurl{10.1145/3372885.3373830}
+\end{bchapter}
+\endbibitem
+
+%%% 14
+\bibitem[\protect\citeauthoryear{{The CSLib Community}}{}]{TheCSLibCommunityCSLib}
+\begin{botherref}
+\oauthor{\bsnm{{The CSLib Community}}}:
+{CSLib}.
+GitHub.
+\url{https://github.com/leanprover/cslib/}
+\end{botherref}
+\endbibitem
+
+%%% 15
+\bibitem[\protect\citeauthoryear{{The Physlib Community}}{2024}]{ThePhyslibCommunity2024Physlib:Library}
+\begin{botherref}
+\oauthor{\bsnm{{The Physlib Community}}}:
+{Physlib: The Lean Physics Library}.
+GitHub
+(2024).
+\url{https://github.com/leanprover-community/physlib}
+\end{botherref}
+\endbibitem
+
+%%% 16
+\bibitem[\protect\citeauthoryear{Jorgen}{2026}]{Jorgen2026K-Lean:Biology}
+\begin{botherref}
+\oauthor{\bsnm{Jorgen}, \binits{H.}}:
+{K-Lean: Machine-Verified Formal Proofs for Computational Biology}
+(2026).
+\doiurl{10.21203/rs.3.rs-10086537/v1} .
+\url{https://www.researchsquare.com/article/rs-10086537/v1}
+\end{botherref}
+\endbibitem
+
+%%% 17
+\bibitem[\protect\citeauthoryear{George et~al.}{2026}]{George2026TorchLean:Lean}
+\begin{botherref}
+\oauthor{\bsnm{George}, \binits{R.J.}},
+\oauthor{\bsnm{Cruden}, \binits{J.}},
+\oauthor{\bsnm{Adkisson}, \binits{W.}},
+\oauthor{\bsnm{Zhong}, \binits{X.}},
+\oauthor{\bsnm{Zhang}, \binits{H.}},
+\oauthor{\bsnm{Anandkumar}, \binits{A.}}:
+{TorchLean: Formalizing Neural Networks in Lean}
+(2026)
+{\href{https://arxiv.org/abs/2602.22631}{{arXiv:2602.22631}}}
+\end{botherref}
+\endbibitem
+
+%%% 18
+\bibitem[\protect\citeauthoryear{Buzzard et~al.}{2021}]{Buzzard2021SchemesLean}
+\begin{barticle}
+\bauthor{\bsnm{Buzzard}, \binits{K.}},
+\bauthor{\bsnm{Hughes}, \binits{C.}},
+\bauthor{\bsnm{Lau}, \binits{K.}},
+\bauthor{\bsnm{Livingston}, \binits{A.}},
+\bauthor{\bsnm{Fernández~Mir}, \binits{R.}},
+\bauthor{\bsnm{Morrison}, \binits{S.}}:
+\batitle{{Schemes in Lean}}.
+\bjtitle{Experimental Mathematics}
+\bvolume{31}(\bissue{2}),
+\bfpage{355}--\blpage{363}
+(\byear{2021})
+\doiurl{10.1080/10586458.2021.1983489}
+\end{barticle}
+\endbibitem
+
+%%% 19
+\bibitem[\protect\citeauthoryear{Harrison et~al.}{2014}]{HarrisonHistoryProving}
+\begin{bchapter}
+\bauthor{\bsnm{Harrison}, \binits{J.}},
+\bauthor{\bsnm{Urban}, \binits{J.}},
+\bauthor{\bsnm{Wiedijk}, \binits{F.}}:
+\bctitle{{History of Interactive Theorem Proving}}.
+In: \beditor{\bsnm{Siekmann}, \binits{J.H.}} (ed.)
+\bbtitle{Computational Logic}.
+\bsertitle{Handbook of the History of Logic},
+vol. \bseriesno{9},
+pp. \bfpage{135}--\blpage{214}.
+\bpublisher{Elsevier},
+\blocation{Amsterdam}
+(\byear{2014}).
+\doiurl{10.1016/B978-0-444-51624-4.50004-6}
+\end{bchapter}
+\endbibitem
+
+%%% 20
+\bibitem[\protect\citeauthoryear{Bryant et~al.}{2026}]{Bryant2026MunkresIsabelle/HOL}
+\begin{botherref}
+\oauthor{\bsnm{Bryant}, \binits{D.}},
+\oauthor{\bsnm{{Huerta y Munive}}, \binits{J.J.}},
+\oauthor{\bsnm{Kaliszyk}, \binits{C.}},
+\oauthor{\bsnm{Urban}, \binits{J.}}:
+{Munkres' General Topology Autoformalized in Isabelle/HOL}
+(2026)
+{\href{https://arxiv.org/abs/2604.07455}{{arXiv:2604.07455}}}
+\end{botherref}
+\endbibitem
+
+%%% 21
+\bibitem[\protect\citeauthoryear{Armstrong and Kempe}{2026}]{Armstrong2026FormalizationLean}
+\begin{botherref}
+\oauthor{\bsnm{Armstrong}, \binits{S.}},
+\oauthor{\bsnm{Kempe}, \binits{J.}}:
+{Formalization of De Giorgi--Nash--Moser Theory in Lean}
+(2026)
+{\href{https://arxiv.org/abs/2604.05984}{{arXiv:2604.05984}}}
+\end{botherref}
+\endbibitem
+
+%%% 22
+\bibitem[\protect\citeauthoryear{Gloeckle et~al.}{2026}]{Gloeckle2026AutomaticFormalization}
+\begin{botherref}
+\oauthor{\bsnm{Gloeckle}, \binits{F.}},
+\oauthor{\bsnm{Rammal}, \binits{A.}},
+\oauthor{\bsnm{Arnal}, \binits{C.}},
+\oauthor{\bsnm{Munos}, \binits{R.}},
+\oauthor{\bsnm{Cabannes}, \binits{V.}},
+\oauthor{\bsnm{Synnaeve}, \binits{G.}},
+\oauthor{\bsnm{Hayat}, \binits{A.}}:
+{Automatic Textbook Formalization}
+(2026)
+{\href{https://arxiv.org/abs/2604.03071}{{arXiv:2604.03071}}}
+\end{botherref}
+\endbibitem
+
+%%% 23
+\bibitem[\protect\citeauthoryear{Rammal et~al.}{2026}]{Rammal2026FormalizingScale}
+\begin{botherref}
+\oauthor{\bsnm{Rammal}, \binits{A.}},
+\oauthor{\bsnm{Patel}, \binits{N.}},
+\oauthor{\bsnm{Gloeckle}, \binits{F.}},
+\oauthor{\bsnm{Hayat}, \binits{A.}},
+\oauthor{\bsnm{Kempe}, \binits{J.}},
+\oauthor{\bsnm{Munos}, \binits{R.}},
+\oauthor{\bsnm{Arnal}, \binits{C.}},
+\oauthor{\bsnm{Cabannes}, \binits{V.}}:
+{Formalizing Mathematics at Scale}
+(2026)
+{\href{https://arxiv.org/abs/2605.29955}{{arXiv:2605.29955}}}
+\end{botherref}
+\endbibitem
+
+%%% 24
+\bibitem[\protect\citeauthoryear{Hariharan et~al.}{2026}]{Hariharan2026Progress8}
+\begin{botherref}
+\oauthor{\bsnm{Hariharan}, \binits{S.}},
+\oauthor{\bsnm{Birkbeck}, \binits{C.}},
+\oauthor{\bsnm{Lee}, \binits{S.}},
+\oauthor{\bsnm{Ma}, \binits{H.K.G.}},
+\oauthor{\bsnm{Mehta}, \binits{B.}},
+\oauthor{\bsnm{Poiroux}, \binits{A.}},
+\oauthor{\bsnm{Viazovska}, \binits{M.}}:
+{Progress in Formalizing Sphere Packing in Dimension 8}
+(2026)
+{\href{https://arxiv.org/abs/2604.23468}{{arXiv:2604.23468}}}
+\end{botherref}
+\endbibitem
+
+%%% 25
+\bibitem[\protect\citeauthoryear{Achim et~al.}{2025}]{Achim2025Aristotle:Proving}
+\begin{botherref}
+\oauthor{\bsnm{Achim}, \binits{T.}},
+\oauthor{\bsnm{Best}, \binits{A.}},
+\oauthor{\bsnm{Bietti}, \binits{A.}},
+\oauthor{\bsnm{Der}, \binits{K.}},
+\oauthor{\bsnm{F{\'{e}}d{\'{e}}rico}, \binits{M.}},
+\oauthor{\bsnm{Gukov}, \binits{S.}},
+\oauthor{\bsnm{Halpern-Leistner}, \binits{D.}},
+\oauthor{\bsnm{Henningsgard}, \binits{K.}},
+\oauthor{\bsnm{Kudryashov}, \binits{Y.}},
+\oauthor{\bsnm{Meiburg}, \binits{A.}},
+\oauthor{\bsnm{Michelsen}, \binits{M.}},
+\oauthor{\bsnm{Patterson}, \binits{R.}},
+\oauthor{\bsnm{Rodriguez}, \binits{E.}},
+\oauthor{\bsnm{Scharff}, \binits{L.}},
+\oauthor{\bsnm{Shanker}, \binits{V.}},
+\oauthor{\bsnm{Sicca}, \binits{V.}},
+\oauthor{\bsnm{Sowrirajan}, \binits{H.}},
+\oauthor{\bsnm{Swope}, \binits{A.}},
+\oauthor{\bsnm{Tamas}, \binits{M.}},
+\oauthor{\bsnm{Tenev}, \binits{V.}},
+\oauthor{\bsnm{Thomm}, \binits{J.}},
+\oauthor{\bsnm{Williams}, \binits{H.}},
+\oauthor{\bsnm{Wu}, \binits{L.}}:
+{Aristotle: IMO-level Automated Theorem Proving}
+(2025)
+{\href{https://arxiv.org/abs/2510.01346}{{arXiv:2510.01346}}}
+\end{botherref}
+\endbibitem
+
+%%% 26
+\bibitem[\protect\citeauthoryear{Varambally et~al.}{2026}]{Varambally2026Hilbert:Reasoning}
+\begin{botherref}
+\oauthor{\bsnm{Varambally}, \binits{S.}},
+\oauthor{\bsnm{Voice}, \binits{T.}},
+\oauthor{\bsnm{Sun}, \binits{Y.}},
+\oauthor{\bsnm{Chen}, \binits{Z.}},
+\oauthor{\bsnm{Yu}, \binits{R.}},
+\oauthor{\bsnm{Ye}, \binits{K.}}:
+{Hilbert: Recursively Building Formal Proofs with Informal Reasoning}
+(2026)
+{\href{https://arxiv.org/abs/2509.22819}{{arXiv:2509.22819}}}
+\end{botherref}
+\endbibitem
+
+%%% 27
+\bibitem[\protect\citeauthoryear{Jiang et~al.}{2023}]{Jiang2023DraftProofs}
+\begin{botherref}
+\oauthor{\bsnm{Jiang}, \binits{A.Q.}},
+\oauthor{\bsnm{Welleck}, \binits{S.}},
+\oauthor{\bsnm{Zhou}, \binits{J.P.}},
+\oauthor{\bsnm{Li}, \binits{W.}},
+\oauthor{\bsnm{Liu}, \binits{J.}},
+\oauthor{\bsnm{Jamnik}, \binits{M.}},
+\oauthor{\bsnm{Lacroix}, \binits{T.}},
+\oauthor{\bsnm{Wu}, \binits{Y.}},
+\oauthor{\bsnm{Lample}, \binits{G.}}:
+{Draft, Sketch, and Prove: Guiding Formal Theorem Provers with Informal Proofs}
+(2023)
+{\href{https://arxiv.org/abs/2210.12283}{{arXiv:2210.12283}}}
+\end{botherref}
+\endbibitem
+
+%%% 28
+\bibitem[\protect\citeauthoryear{Wang et~al.}{2025}]{Wang2025Kimina-ProverLearning}
+\begin{botherref}
+\oauthor{\bsnm{Wang}, \binits{H.}},
+\oauthor{\bsnm{Unsal}, \binits{M.}},
+\oauthor{\bsnm{Lin}, \binits{X.}},
+\oauthor{\bsnm{Baksys}, \binits{M.}},
+\oauthor{\bsnm{Liu}, \binits{J.}},
+\oauthor{\bsnm{{Dos Santos}}, \binits{M.}},
+\oauthor{\bsnm{Sung}, \binits{F.}},
+\oauthor{\bsnm{Vinyes}, \binits{M.}},
+\oauthor{\bsnm{Ying}, \binits{Z.}},
+\oauthor{\bsnm{Zhu}, \binits{Z.}},
+\oauthor{\bsnm{Lu}, \binits{J.}},
+\oauthor{\bsnm{{de Saxc{\'{e}}}}, \binits{H.}},
+\oauthor{\bsnm{Bailey}, \binits{B.}},
+\oauthor{\bsnm{Song}, \binits{C.}},
+\oauthor{\bsnm{Xiao}, \binits{C.}},
+\oauthor{\bsnm{Zhang}, \binits{D.}},
+\oauthor{\bsnm{Zhang}, \binits{E.}},
+\oauthor{\bsnm{Pu}, \binits{F.}},
+\oauthor{\bsnm{Zhu}, \binits{H.}},
+\oauthor{\bsnm{Liu}, \binits{J.}},
+\oauthor{\bsnm{Bayer}, \binits{J.}},
+\oauthor{\bsnm{Michel}, \binits{J.}},
+\oauthor{\bsnm{Yu}, \binits{L.}},
+\oauthor{\bsnm{Dreyfus-Schmidt}, \binits{L.}},
+\oauthor{\bsnm{Tunstall}, \binits{L.}},
+\oauthor{\bsnm{Pagani}, \binits{L.}},
+\oauthor{\bsnm{Machado}, \binits{M.}},
+\oauthor{\bsnm{Bourigault}, \binits{P.}},
+\oauthor{\bsnm{Wang}, \binits{R.}},
+\oauthor{\bsnm{Polu}, \binits{S.}},
+\oauthor{\bsnm{Barroyer}, \binits{T.}},
+\oauthor{\bsnm{Li}, \binits{W.-D.}},
+\oauthor{\bsnm{Niu}, \binits{Y.}},
+\oauthor{\bsnm{Fleureau}, \binits{Y.}},
+\oauthor{\bsnm{Hu}, \binits{Y.}},
+\oauthor{\bsnm{Yu}, \binits{Z.}},
+\oauthor{\bsnm{Wang}, \binits{Z.}},
+\oauthor{\bsnm{Yang}, \binits{Z.}},
+\oauthor{\bsnm{Liu}, \binits{Z.}},
+\oauthor{\bsnm{Li}, \binits{J.}}:
+{Kimina-Prover Preview: Towards Large Formal Reasoning Models with Reinforcement Learning}
+(2025)
+{\href{https://arxiv.org/abs/2504.11354}{{arXiv:2504.11354}}}
+\end{botherref}
+\endbibitem
+
+%%% 29
+\bibitem[\protect\citeauthoryear{Ren et~al.}{2025}]{Ren2025DeepSeek-Prover-V2:Decomposition}
+\begin{botherref}
+\oauthor{\bsnm{Ren}, \binits{Z.Z.}},
+\oauthor{\bsnm{Shao}, \binits{Z.}},
+\oauthor{\bsnm{Song}, \binits{J.}},
+\oauthor{\bsnm{Xin}, \binits{H.}},
+\oauthor{\bsnm{Wang}, \binits{H.}},
+\oauthor{\bsnm{Zhao}, \binits{W.}},
+\oauthor{\bsnm{Zhang}, \binits{L.}},
+\oauthor{\bsnm{Fu}, \binits{Z.}},
+\oauthor{\bsnm{Zhu}, \binits{Q.}},
+\oauthor{\bsnm{Yang}, \binits{D.}},
+\oauthor{\bsnm{Wu}, \binits{Z.F.}},
+\oauthor{\bsnm{Gou}, \binits{Z.}},
+\oauthor{\bsnm{Ma}, \binits{S.}},
+\oauthor{\bsnm{Tang}, \binits{H.}},
+\oauthor{\bsnm{Liu}, \binits{Y.}},
+\oauthor{\bsnm{Gao}, \binits{W.}},
+\oauthor{\bsnm{Guo}, \binits{D.}},
+\oauthor{\bsnm{Ruan}, \binits{C.}}:
+{DeepSeek-Prover-V2: Advancing Formal Mathematical Reasoning via Reinforcement Learning for Subgoal Decomposition}
+(2025)
+{\href{https://arxiv.org/abs/2504.21801}{{arXiv:2504.21801}}}
+\end{botherref}
+\endbibitem
+
+%%% 30
+\bibitem[\protect\citeauthoryear{Chen et~al.}{2025}]{Chen2025Seed-Prover:Proving}
+\begin{botherref}
+\oauthor{\bsnm{Chen}, \binits{L.}},
+\oauthor{\bsnm{Gu}, \binits{J.}},
+\oauthor{\bsnm{Huang}, \binits{L.}},
+\oauthor{\bsnm{Huang}, \binits{W.}},
+\oauthor{\bsnm{Jiang}, \binits{Z.}},
+\oauthor{\bsnm{Jie}, \binits{A.}},
+\oauthor{\bsnm{Jin}, \binits{X.}},
+\oauthor{\bsnm{Jin}, \binits{X.}},
+\oauthor{\bsnm{Li}, \binits{C.}},
+\oauthor{\bsnm{Ma}, \binits{K.}},
+\oauthor{\bsnm{Ren}, \binits{C.}},
+\oauthor{\bsnm{Shen}, \binits{J.}},
+\oauthor{\bsnm{Shi}, \binits{W.}},
+\oauthor{\bsnm{Sun}, \binits{T.}},
+\oauthor{\bsnm{Sun}, \binits{H.}},
+\oauthor{\bsnm{Wang}, \binits{J.}},
+\oauthor{\bsnm{Wang}, \binits{S.}},
+\oauthor{\bsnm{Wang}, \binits{Z.}},
+\oauthor{\bsnm{Wei}, \binits{C.}},
+\oauthor{\bsnm{Wei}, \binits{S.}},
+\oauthor{\bsnm{Wu}, \binits{Y.}},
+\oauthor{\bsnm{Wu}, \binits{Y.}},
+\oauthor{\bsnm{Xia}, \binits{Y.}},
+\oauthor{\bsnm{Xin}, \binits{H.}},
+\oauthor{\bsnm{Yang}, \binits{F.}},
+\oauthor{\bsnm{Ying}, \binits{H.}},
+\oauthor{\bsnm{Yuan}, \binits{H.}},
+\oauthor{\bsnm{Yuan}, \binits{Z.}},
+\oauthor{\bsnm{Zhan}, \binits{T.}},
+\oauthor{\bsnm{Zhang}, \binits{C.}},
+\oauthor{\bsnm{Zhang}, \binits{Y.}},
+\oauthor{\bsnm{Zhang}, \binits{G.}},
+\oauthor{\bsnm{Zhao}, \binits{T.}},
+\oauthor{\bsnm{Zhao}, \binits{J.}},
+\oauthor{\bsnm{Zhou}, \binits{Y.}},
+\oauthor{\bsnm{Zhu}, \binits{T.H.}}:
+{Seed-Prover: Deep and Broad Reasoning for Automated Theorem Proving}
+(2025)
+{\href{https://arxiv.org/abs/2507.23726}{{arXiv:2507.23726}}}
+\end{botherref}
+\endbibitem
+
+%%% 31
+\bibitem[\protect\citeauthoryear{Breen et~al.}{2026}]{Breen2026Ax-Prover:Physics}
+\begin{botherref}
+\oauthor{\bsnm{Breen}, \binits{B.}},
+\oauthor{\bsnm{Del~Tredici}, \binits{M.}},
+\oauthor{\bsnm{McCarran}, \binits{J.}},
+\oauthor{\bsnm{Mijares}, \binits{J.A.}},
+\oauthor{\bsnm{Yin}, \binits{W.W.}},
+\oauthor{\bsnm{Sulimany}, \binits{K.}},
+\oauthor{\bsnm{Taylor}, \binits{J.M.}},
+\oauthor{\bsnm{Koppens}, \binits{F.H.L.}},
+\oauthor{\bsnm{Englund}, \binits{D.}}:
+{Ax-Prover: A Deep Reasoning Agentic Framework for Theorem Proving in Mathematics and Quantum Physics}
+(2026)
+{\href{https://arxiv.org/abs/2510.12787}{{arXiv:2510.12787}}}
+\end{botherref}
+\endbibitem
+
+%%% 32
+\bibitem[\protect\citeauthoryear{Ren et~al.}{2026}]{Ren2026MerLean:Computation}
+\begin{botherref}
+\oauthor{\bsnm{Ren}, \binits{Y.}},
+\oauthor{\bsnm{Li}, \binits{J.}},
+\oauthor{\bsnm{Qi}, \binits{Y.}}:
+{MerLean: An Agentic Framework for Autoformalization in Quantum Computation}
+(2026)
+{\href{https://arxiv.org/abs/2602.16554}{{arXiv:2602.16554}}}
+\end{botherref}
+\endbibitem
+
+%%% 33
+\bibitem[\protect\citeauthoryear{{Mistral AI}}{2026}]{MistralAI2026LeanstralAll}
+\begin{botherref}
+\oauthor{\bsnm{{Mistral AI}}}:
+{Leanstral 1.5: Proof Abundance for All}
+(2026).
+\url{https://mistral.ai/news/leanstral-1-5/}
+\end{botherref}
+\endbibitem
+
+%%% 34
+\bibitem[\protect\citeauthoryear{Yang et~al.}{2023}]{Yang2023LeanDojo:Models}
+\begin{botherref}
+\oauthor{\bsnm{Yang}, \binits{K.}},
+\oauthor{\bsnm{Swope}, \binits{A.M.}},
+\oauthor{\bsnm{Gu}, \binits{A.}},
+\oauthor{\bsnm{Chalamala}, \binits{R.}},
+\oauthor{\bsnm{Song}, \binits{P.}},
+\oauthor{\bsnm{Yu}, \binits{S.}},
+\oauthor{\bsnm{Godil}, \binits{S.}},
+\oauthor{\bsnm{Prenger}, \binits{R.}},
+\oauthor{\bsnm{Anandkumar}, \binits{A.}}:
+{LeanDojo: Theorem Proving with Retrieval-Augmented Language Models}
+(2023)
+{\href{https://arxiv.org/abs/2306.15626}{{arXiv:2306.15626}}}
+\end{botherref}
+\endbibitem
+
+%%% 35
+\bibitem[\protect\citeauthoryear{Gao et~al.}{2025}]{Gao2025Herald:Dataset}
+\begin{botherref}
+\oauthor{\bsnm{Gao}, \binits{G.}},
+\oauthor{\bsnm{Wang}, \binits{Y.}},
+\oauthor{\bsnm{Jiang}, \binits{J.}},
+\oauthor{\bsnm{Gao}, \binits{Q.}},
+\oauthor{\bsnm{Qin}, \binits{Z.}},
+\oauthor{\bsnm{Xu}, \binits{T.}},
+\oauthor{\bsnm{Dong}, \binits{B.}}:
+{Herald: A Natural Language Annotated Lean 4 Dataset}
+(2025)
+{\href{https://arxiv.org/abs/2410.10878}{{arXiv:2410.10878}}}
+\end{botherref}
+\endbibitem
+
+%%% 36
+\bibitem[\protect\citeauthoryear{Jiang et~al.}{2026}]{Jiang2026FATE:Levels}
+\begin{botherref}
+\oauthor{\bsnm{Jiang}, \binits{J.}},
+\oauthor{\bsnm{He}, \binits{W.}},
+\oauthor{\bsnm{Wang}, \binits{Y.}},
+\oauthor{\bsnm{Gao}, \binits{G.}},
+\oauthor{\bsnm{Hu}, \binits{Y.}},
+\oauthor{\bsnm{Wang}, \binits{J.}},
+\oauthor{\bsnm{Guan}, \binits{N.}},
+\oauthor{\bsnm{Wu}, \binits{P.}},
+\oauthor{\bsnm{Dai}, \binits{C.}},
+\oauthor{\bsnm{Xiao}, \binits{L.}},
+\oauthor{\bsnm{Dong}, \binits{B.}}:
+{FATE: A Formal Benchmark Series for Frontier Algebra of Multiple Difficulty Levels}
+(2026)
+{\href{https://arxiv.org/abs/2511.02872}{{arXiv:2511.02872}}}
+\end{botherref}
+\endbibitem
+
+%%% 37
+\bibitem[\protect\citeauthoryear{Zheng et~al.}{2022}]{Zheng2022MiniF2F:Mathematics}
+\begin{botherref}
+\oauthor{\bsnm{Zheng}, \binits{K.}},
+\oauthor{\bsnm{Han}, \binits{J.M.}},
+\oauthor{\bsnm{Polu}, \binits{S.}}:
+{MiniF2F: a cross-system benchmark for formal Olympiad-level mathematics}
+(2022)
+{\href{https://arxiv.org/abs/2109.00110}{{arXiv:2109.00110}}}
+\end{botherref}
+\endbibitem
+
+%%% 38
+\bibitem[\protect\citeauthoryear{Tsoukalas et~al.}{2024}]{Tsoukalas2024PutnamBench:Competition}
+\begin{botherref}
+\oauthor{\bsnm{Tsoukalas}, \binits{G.}},
+\oauthor{\bsnm{Lee}, \binits{J.}},
+\oauthor{\bsnm{Jennings}, \binits{J.}},
+\oauthor{\bsnm{Xin}, \binits{J.}},
+\oauthor{\bsnm{Ding}, \binits{M.}},
+\oauthor{\bsnm{Jennings}, \binits{M.}},
+\oauthor{\bsnm{Thakur}, \binits{A.}},
+\oauthor{\bsnm{Chaudhuri}, \binits{S.}}:
+{PutnamBench: Evaluating Neural Theorem-Provers on the Putnam Mathematical Competition}
+(2024)
+{\href{https://arxiv.org/abs/2407.11214}{{arXiv:2407.11214}}}
+\end{botherref}
+\endbibitem
+
+%%% 39
+\bibitem[\protect\citeauthoryear{Kurgan et~al.}{2026}]{Kurgan2026TheoremGraph:Mathematics}
+\begin{botherref}
+\oauthor{\bsnm{Kurgan}, \binits{S.}},
+\oauthor{\bsnm{Wang}, \binits{E.}},
+\oauthor{\bsnm{Leonen}, \binits{E.}},
+\oauthor{\bsnm{Szeto}, \binits{S.}},
+\oauthor{\bsnm{Alexander}, \binits{L.}},
+\oauthor{\bsnm{Remizov}, \binits{A.}},
+\oauthor{\bsnm{Alper}, \binits{J.}},
+\oauthor{\bsnm{Inchiostro}, \binits{G.}},
+\oauthor{\bsnm{Ilin}, \binits{V.}}:
+{TheoremGraph: Bridging Formal and Informal Mathematics}
+(2026)
+{\href{https://arxiv.org/abs/2606.25363}{{arXiv:2606.25363}}}
+\end{botherref}
+\endbibitem
+
+%%% 40
+\bibitem[\protect\citeauthoryear{Alexander et~al.}{2026}]{Alexander2026SemanticTheorems}
+\begin{botherref}
+\oauthor{\bsnm{Alexander}, \binits{L.}},
+\oauthor{\bsnm{Leonen}, \binits{E.}},
+\oauthor{\bsnm{Szeto}, \binits{S.}},
+\oauthor{\bsnm{Remizov}, \binits{A.}},
+\oauthor{\bsnm{Tejeda}, \binits{I.}},
+\oauthor{\bsnm{Alper}, \binits{J.}},
+\oauthor{\bsnm{Inchiostro}, \binits{G.}},
+\oauthor{\bsnm{Ilin}, \binits{V.}}:
+{Semantic Search over 9 Million Mathematical Theorems}
+(2026)
+{\href{https://arxiv.org/abs/2602.05216}{{arXiv:2602.05216}}}
+\end{botherref}
+\endbibitem
+
+%%% 41
+\bibitem[\protect\citeauthoryear{Gao et~al.}{2026}]{Gao2026LeanSearchProving}
+\begin{botherref}
+\oauthor{\bsnm{Gao}, \binits{G.}},
+\oauthor{\bsnm{Sun}, \binits{Z.}},
+\oauthor{\bsnm{Jiang}, \binits{J.}},
+\oauthor{\bsnm{Wang}, \binits{Y.}},
+\oauthor{\bsnm{Xu}, \binits{J.}},
+\oauthor{\bsnm{Wu}, \binits{P.}},
+\oauthor{\bsnm{Dai}, \binits{B.}},
+\oauthor{\bsnm{Dong}, \binits{B.}}:
+{LeanSearch v2: Global Premise Retrieval for Lean 4 Theorem Proving}
+(2026)
+{\href{https://arxiv.org/abs/2605.13137}{{arXiv:2605.13137}}}
+\end{botherref}
+\endbibitem
+
+%%% 42
+\bibitem[\protect\citeauthoryear{Asher}{2025}]{Asher2025LeanExplore:Declarations}
+\begin{botherref}
+\oauthor{\bsnm{Asher}, \binits{J.}}:
+{LeanExplore: A search engine for Lean 4 declarations}
+(2025)
+{\href{https://arxiv.org/abs/2506.11085}{{arXiv:2506.11085}}}
+\end{botherref}
+\endbibitem
+
+%%% 43
+\bibitem[\protect\citeauthoryear{Lu et~al.}{2026}]{Lu2026LeanIntents}
+\begin{botherref}
+\oauthor{\bsnm{Lu}, \binits{J.}},
+\oauthor{\bsnm{Emond}, \binits{K.}},
+\oauthor{\bsnm{Yang}, \binits{K.}},
+\oauthor{\bsnm{Chaudhuri}, \binits{S.}},
+\oauthor{\bsnm{Sun}, \binits{W.}},
+\oauthor{\bsnm{Chen}, \binits{W.}}:
+{Lean Finder: Semantic Search for Mathlib That Understands User Intents}
+(2026)
+{\href{https://arxiv.org/abs/2510.15940}{{arXiv:2510.15940}}}
+\end{botherref}
+\endbibitem
+
+%%% 44
+\bibitem[\protect\citeauthoryear{Tao et~al.}{2025}]{Tao2025LearningFormalization}
+\begin{botherref}
+\oauthor{\bsnm{Tao}, \binits{Y.}},
+\oauthor{\bsnm{Liu}, \binits{H.}},
+\oauthor{\bsnm{Wang}, \binits{S.}},
+\oauthor{\bsnm{Xu}, \binits{H.}}:
+{Learning an Effective Premise Retrieval Model for Efficient Mathematical Formalization}
+(2025)
+{\href{https://arxiv.org/abs/2501.13959}{{arXiv:2501.13959}}}
+\end{botherref}
+\endbibitem
+
+%%% 45
+\bibitem[\protect\citeauthoryear{Zhu et~al.}{2026}]{Zhu2026PremiseHammer}
+\begin{botherref}
+\oauthor{\bsnm{Zhu}, \binits{T.}},
+\oauthor{\bsnm{Clune}, \binits{J.}},
+\oauthor{\bsnm{Avigad}, \binits{J.}},
+\oauthor{\bsnm{Jiang}, \binits{A.Q.}},
+\oauthor{\bsnm{Welleck}, \binits{S.}}:
+{Premise Selection for a Lean Hammer}
+(2026)
+{\href{https://arxiv.org/abs/2506.07477}{{arXiv:2506.07477}}}
+\end{botherref}
+\endbibitem
+
+%%% 46
+\bibitem[\protect\citeauthoryear{Bloom et~al.}{2026}]{Bloom2026TheNumbers}
+\begin{botherref}
+\oauthor{\bsnm{Bloom}, \binits{T.F.}},
+\oauthor{\bsnm{Sawin}, \binits{W.}},
+\oauthor{\bsnm{Schildkraut}, \binits{C.}},
+\oauthor{\bsnm{Zhelezov}, \binits{D.}}:
+{The sum-product conjecture is false for real numbers}
+(2026)
+{\href{https://arxiv.org/abs/2605.28781}{{arXiv:2605.28781}}}
+\end{botherref}
+\endbibitem
+
+%%% 47
+\bibitem[\protect\citeauthoryear{{Mathlib Initiative}}{}]{MathlibInitiativeSum-product}
+\begin{botherref}
+\oauthor{\bsnm{{Mathlib Initiative}}}:
+{sum-product}.
+GitHub.
+\url{https://github.com/mathlib-initiative/sum_product}
+\end{botherref}
+\endbibitem
+
+%%% 48
+\bibitem[\protect\citeauthoryear{Alexeev and Mixon}{2025}]{AlexeevChatGPTForbiddenProof}
+\begin{botherref}
+\oauthor{\bsnm{Alexeev}, \binits{B.}},
+\oauthor{\bsnm{Mixon}, \binits{D.G.}}:
+{Forbidden Sidon subsets of perfect difference sets, featuring a human-assisted proof}
+(2025)
+{\href{https://arxiv.org/abs/2510.19804}{{arXiv:2510.19804}}}
+\end{botherref}
+\endbibitem
+
+%%% 49
+\bibitem[\protect\citeauthoryear{{OpenAI}}{2026}]{OpenAIPlanarDistances}
+\begin{botherref}
+\oauthor{\bsnm{{OpenAI}}}:
+{Planar Point Sets with Many Unit Distances}
+(2026).
+\url{https://cdn.openai.com/pdf/74c24085-19b0-4534-9c90-465b8e29ad73/unit-distance-proof.pdf}
+\end{botherref}
+\endbibitem
+
+%%% 50
+\bibitem[\protect\citeauthoryear{Alon et~al.}{2026}]{AlonRemarksConjecture}
+\begin{botherref}
+\oauthor{\bsnm{Alon}, \binits{N.}},
+\oauthor{\bsnm{Bloom}, \binits{T.F.}},
+\oauthor{\bsnm{Gowers}, \binits{W.T.}},
+\oauthor{\bsnm{Litt}, \binits{D.}},
+\oauthor{\bsnm{Sawin}, \binits{W.}},
+\oauthor{\bsnm{Shankar}, \binits{A.}},
+\oauthor{\bsnm{Tsimerman}, \binits{J.}},
+\oauthor{\bsnm{Wang}, \binits{V.}},
+\oauthor{\bsnm{Wood}, \binits{M.M.}}:
+{Remarks on the disproof of the unit distance conjecture}
+(2026)
+{\href{https://arxiv.org/abs/2605.20695}{{arXiv:2605.20695}}}
+\end{botherref}
+\endbibitem
+
+%%% 51
+\bibitem[\protect\citeauthoryear{{kim-em}}{}]{kim-emErdos-unit-distance}
+\begin{botherref}
+\oauthor{\bsnm{{kim-em}}}:
+{erdos-unit-distance}.
+GitHub.
+\url{https://github.com/kim-em/erdos-unit-distance/tree/master}
+\end{botherref}
+\endbibitem
+
+%%% 52
+\bibitem[\protect\citeauthoryear{Tao}{2026}]{TerenceTao2026ACounterexample}
+\begin{botherref}
+\oauthor{\bsnm{Tao}, \binits{T.}}:
+{A digestion of the Jacobian conjecture counterexample}.
+What's new (blog)
+(2026).
+\url{https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/}
+\end{botherref}
+\endbibitem
+
+%%% 53
+\bibitem[\protect\citeauthoryear{Firsching et~al.}{2026}]{Firsching2026FormalMathematics}
+\begin{botherref}
+\oauthor{\bsnm{Firsching}, \binits{M.}},
+\oauthor{\bsnm{Lezeau}, \binits{P.}},
+\oauthor{\bsnm{Mercuri}, \binits{S.}},
+\oauthor{\bsnm{Horv{\'{a}}th}, \binits{M.Z.}},
+\oauthor{\bsnm{Dillies}, \binits{Y.}},
+\oauthor{\bsnm{S{\"{o}}nne}, \binits{C.}},
+\oauthor{\bsnm{Wieser}, \binits{E.}},
+\oauthor{\bsnm{Zhang}, \binits{F.}},
+\oauthor{\bsnm{Hubert}, \binits{T.}},
+\oauthor{\bsnm{{Agüera y Arcas}}, \binits{B.}},
+\oauthor{\bsnm{Kohli}, \binits{P.}}:
+{Formal Conjectures: An Open and Evolving Benchmark for Verified Discovery in Mathematics}
+(2026)
+{\href{https://arxiv.org/abs/2605.13171}{{arXiv:2605.13171}}}
+\end{botherref}
+\endbibitem
+
+%%% 54
+\bibitem[\protect\citeauthoryear{Burtsev et~al.}{2026}]{Burtsev2026HowResearch}
+\begin{barticle}
+\bauthor{\bsnm{Burtsev}, \binits{M.}},
+\bauthor{\bsnm{He}, \binits{Y.-H.}},
+\bauthor{\bsnm{Sobko}, \binits{E.}},
+\bauthor{\bsnm{Bhattacharya}, \binits{A.}},
+\bauthor{\bsnm{Graepel}, \binits{T.}}:
+\batitle{{How AI is reshaping discovery in maths and physics}}.
+\bjtitle{Nature}
+\bvolume{654}(\bissue{8118}),
+\bfpage{324}--\blpage{326}
+(\byear{2026})
+\doiurl{10.1038/d41586-026-01820-1}
+\end{barticle}
+\endbibitem
+
+%%% 55
+\bibitem[\protect\citeauthoryear{Charton et~al.}{2024}]{Charton2024PatternBoost:AI}
+\begin{botherref}
+\oauthor{\bsnm{Charton}, \binits{F.}},
+\oauthor{\bsnm{Ellenberg}, \binits{J.S.}},
+\oauthor{\bsnm{Wagner}, \binits{A.Z.}},
+\oauthor{\bsnm{Williamson}, \binits{G.}}:
+{PatternBoost: Constructions in Mathematics with a Little Help from AI}
+(2024)
+{\href{https://arxiv.org/abs/2411.00566}{{arXiv:2411.00566}}}
+\end{botherref}
+\endbibitem
+
+%%% 56
+\bibitem[\protect\citeauthoryear{He et~al.}{2026a}]{He2026Murmurations:Mathematics}
+\begin{botherref}
+\oauthor{\bsnm{He}, \binits{Y.-H.}},
+\oauthor{\bsnm{Lee}, \binits{K.-H.}},
+\oauthor{\bsnm{Oliver}, \binits{T.}},
+\oauthor{\bsnm{Pozdnyakov}, \binits{A.}}:
+{Murmurations: a case study in AI-assisted mathematics}
+(2026)
+{\href{https://arxiv.org/abs/2603.09680}{{arXiv:2603.09680}}}
+\end{botherref}
+\endbibitem
+
+%%% 57
+\bibitem[\protect\citeauthoryear{He et~al.}{2026b}]{He2026Distinguishing}
+\begin{botherref}
+\oauthor{\bsnm{He}, \binits{Y.-H.}},
+\oauthor{\bsnm{Yao}, \binits{Z.-G.}},
+\oauthor{\bsnm{Yau}, \binits{S.-T.}}:
+{Distinguishing Calabi-Yau Topology Using Machine Learning}.
+Harvard Data Science Review
+\textbf{8}(1)
+(2026)
+\doiurl{10.1162/99608f92.b56a4380}
+\end{botherref}
+\endbibitem
+
+%%% 58
+\bibitem[\protect\citeauthoryear{Coates et~al.}{2023}]{CoatesMachineSingularities}
+\begin{bchapter}
+\bauthor{\bsnm{Coates}, \binits{T.}},
+\bauthor{\bsnm{Kasprzyk}, \binits{A.M.}},
+\bauthor{\bsnm{Veneziale}, \binits{S.}}:
+\bctitle{{Machine learning detects terminal singularities}}.
+In: \bbtitle{Advances in Neural Information Processing Systems 36 (NeurIPS 2023)},
+pp. \bfpage{67183}--\blpage{67194}
+(\byear{2023}).
+\doiurl{10.52202/075280-2936}
+\end{bchapter}
+\endbibitem
+
+%%% 59
+\bibitem[\protect\citeauthoryear{Coates et~al.}{2022}]{Coates2022MachinePolytope}
+\begin{botherref}
+\oauthor{\bsnm{Coates}, \binits{T.}},
+\oauthor{\bsnm{Hofscheier}, \binits{J.}},
+\oauthor{\bsnm{Kasprzyk}, \binits{A.}}:
+{Machine Learning the Dimension of a Polytope}
+(2022)
+{\href{https://arxiv.org/abs/2207.07717}{{arXiv:2207.07717}}}
+\end{botherref}
+\endbibitem
+
+%%% 60
+\bibitem[\protect\citeauthoryear{Novikov et~al.}{2025}]{Novikov2025AlphaEvolve:Discovery}
+\begin{botherref}
+\oauthor{\bsnm{Novikov}, \binits{A.}},
+\oauthor{\bsnm{Vũ}, \binits{N.}},
+\oauthor{\bsnm{Eisenberger}, \binits{M.}},
+\oauthor{\bsnm{Dupont}, \binits{E.}},
+\oauthor{\bsnm{Huang}, \binits{P.-S.}},
+\oauthor{\bsnm{Wagner}, \binits{A.Z.}},
+\oauthor{\bsnm{Shirobokov}, \binits{S.}},
+\oauthor{\bsnm{Kozlovskii}, \binits{B.}},
+\oauthor{\bsnm{Ruiz}, \binits{F.J.R.}},
+\oauthor{\bsnm{Mehrabian}, \binits{A.}},
+\oauthor{\bsnm{Kumar}, \binits{M.P.}},
+\oauthor{\bsnm{See}, \binits{A.}},
+\oauthor{\bsnm{Chaudhuri}, \binits{S.}},
+\oauthor{\bsnm{Holland}, \binits{G.}},
+\oauthor{\bsnm{Davies}, \binits{A.}},
+\oauthor{\bsnm{Nowozin}, \binits{S.}},
+\oauthor{\bsnm{Kohli}, \binits{P.}},
+\oauthor{\bsnm{Balog}, \binits{M.}}:
+{AlphaEvolve: A coding agent for scientific and algorithmic discovery}
+(2025)
+{\href{https://arxiv.org/abs/2506.13131}{{arXiv:2506.13131}}}
+\end{botherref}
+\endbibitem
+
+%%% 61
+\bibitem[\protect\citeauthoryear{Tsoukalas et~al.}{2026}]{Tsoukalas2026AdvancingSearch}
+\begin{botherref}
+\oauthor{\bsnm{Tsoukalas}, \binits{G.}},
+\oauthor{\bsnm{Kovsharov}, \binits{A.}},
+\oauthor{\bsnm{Shirobokov}, \binits{S.}},
+\oauthor{\bsnm{Surina}, \binits{A.}},
+\oauthor{\bsnm{Firsching}, \binits{M.}},
+\oauthor{\bsnm{B{\'{e}}rczi}, \binits{G.}},
+\oauthor{\bsnm{Ruiz}, \binits{F.J.R.}},
+\oauthor{\bsnm{Suggala}, \binits{A.}},
+\oauthor{\bsnm{Wagner}, \binits{A.Z.}},
+\oauthor{\bsnm{Wieser}, \binits{E.}},
+\oauthor{\bsnm{Yu}, \binits{L.}},
+\oauthor{\bsnm{Huang}, \binits{A.}},
+\oauthor{\bsnm{Horv{\'{a}}th}, \binits{M.Z.}},
+\oauthor{\bsnm{Ferraiuolo}, \binits{A.}},
+\oauthor{\bsnm{Michalewski}, \binits{H.}},
+\oauthor{\bsnm{Lockhart}, \binits{E.}},
+\oauthor{\bsnm{Grosu}, \binits{C.}},
+\oauthor{\bsnm{Hubert}, \binits{T.}},
+\oauthor{\bsnm{Balog}, \binits{M.}},
+\oauthor{\bsnm{Kohli}, \binits{P.}},
+\oauthor{\bsnm{Chaudhuri}, \binits{S.}}:
+{Advancing Mathematics Research with AI-Driven Formal Proof Search}
+(2026)
+{\href{https://arxiv.org/abs/2605.22763}{{arXiv:2605.22763}}}
+\end{botherref}
+\endbibitem
+
+%%% 62
+\bibitem[\protect\citeauthoryear{Georgiev et~al.}{2025}]{Georgiev2025MathematicalScale}
+\begin{botherref}
+\oauthor{\bsnm{Georgiev}, \binits{B.}},
+\oauthor{\bsnm{G{\'{o}}mez-Serrano}, \binits{J.}},
+\oauthor{\bsnm{Tao}, \binits{T.}},
+\oauthor{\bsnm{Wagner}, \binits{A.Z.}}:
+{Mathematical exploration and discovery at scale}
+(2025)
+{\href{https://arxiv.org/abs/2511.02864}{{arXiv:2511.02864}}}
+\end{botherref}
+\endbibitem
+
+%%% 63
+\bibitem[\protect\citeauthoryear{Ilin and Nugent}{2026}]{Ilin2026SorriesFormalization}
+\begin{botherref}
+\oauthor{\bsnm{Ilin}, \binits{V.}},
+\oauthor{\bsnm{Nugent}, \binits{B.}}:
+{Sorries Are Not the Hard Part: An Expert-Review Case Study of a Semi-Autonomous Formalization}
+(2026)
+{\href{https://arxiv.org/abs/2606.13925}{{arXiv:2606.13925}}}
+\end{botherref}
+\endbibitem
+
+%%% 64
+\bibitem[\protect\citeauthoryear{Morrison and Degenne}{2026}]{MorrisonDegenne2026QualityIndicators}
+\begin{botherref}
+\oauthor{\bsnm{Morrison}, \binits{K.}},
+\oauthor{\bsnm{Degenne}, \binits{R.}}:
+{Simple quality indicators for Lean libraries}.
+Tau Ceti blog
+(2026).
+\url{https://taucetiproject.org/blog/2026-10-28-simple-quality-indicators-for-lean-libraries/}
+\end{botherref}
+\endbibitem
+
+%%% 65
+\bibitem[\protect\citeauthoryear{Baanen et~al.}{2025}]{Baanen2025GrowingLibrary}
+\begin{botherref}
+\oauthor{\bsnm{Baanen}, \binits{A.}},
+\oauthor{\bsnm{Ballard}, \binits{M.R.}},
+\oauthor{\bsnm{Commelin}, \binits{J.}},
+\oauthor{\bsnm{Chen}, \binits{B.G.-g.}},
+\oauthor{\bsnm{Rothgang}, \binits{M.}},
+\oauthor{\bsnm{Testa}, \binits{D.}}:
+{Growing Mathlib: maintenance of a large scale mathematical library}
+(2025)
+{\href{https://arxiv.org/abs/2508.21593}{{arXiv:2508.21593}}}
+\end{botherref}
+\endbibitem
+
+%%% 66
+\bibitem[\protect\citeauthoryear{Massot}{2021}]{Massot2021WhyMathematics}
+\begin{botherref}
+\oauthor{\bsnm{Massot}, \binits{P.}}:
+{Why formalize mathematics?}
+(2021).
+\url{https://www.imo.universite-paris-saclay.fr/%7Epmassot/files/exposition/why_formalize.pdf}
+\end{botherref}
+\endbibitem
+
+%%% 67
+\bibitem[\protect\citeauthoryear{{The Tau Ceti Project}}{2026}]{TauCeti2026}
+\begin{botherref}
+\oauthor{\bsnm{{The Tau Ceti Project}}}:
+{Tau Ceti}: An {AI}-Authored {Lean} Library Downstream of {Mathlib}.
+\url{https://github.com/TauCetiProject/TauCeti}.
+Incubated by the Lean FRO and the Mathlib Initiative. Accessed 2026-12-19
+(2026)
+\end{botherref}
+\endbibitem
+
+\end{thebibliography}

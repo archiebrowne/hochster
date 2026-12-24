@@ -1,0 +1,18 @@
+\begin{MintedVerbatim}[commandchars=\\\{\},codes={\catcode`\$=3\catcode`\^=7\catcode`\_=8\relax}]
+\PYG{k+kd}{structure}\PYG{+w}{ }\PYG{n}{SWICat}\PYG{+w}{ }\PYG{n}{where}
+\PYG{+w}{  }\PYG{n}{X}\PYG{+w}{ }\PYG{o}{:}\PYG{+w}{ }\PYG{k+kt}{Type}\PYG{n+nb+bp}{*}
+\PYG{+w}{  }\PYG{n}{tX}\PYG{+w}{ }\PYG{o}{:}\PYG{+w}{ }\PYG{n}{TopologicalSpace}\PYG{+w}{ }\PYG{n}{X}
+\PYG{+w}{  }\PYG{n}{spectralSpace}\PYG{+w}{ }\PYG{o}{:}\PYG{+w}{ }\PYG{n}{SpectralSpace}\PYG{+w}{ }\PYG{n}{X}
+\PYG{+w}{  }\PYG{n}{E}\PYG{+w}{ }\PYG{o}{:}\PYG{+w}{ }\PYG{k+kt}{Type}\PYG{n+nb+bp}{*}
+\PYG{+w}{  }\PYG{n}{g}\PYG{+w}{ }\PYG{o}{:}\PYG{+w}{ }\PYG{n}{E}\PYG{+w}{ }\PYG{n+nb+bp}{→}\PYG{+w}{ }\PYG{n}{Set}\PYG{+w}{ }\PYG{n}{X}
+\PYG{+w}{  }\PYG{n}{forall\PYGZus{}isCompact}\PYG{+w}{ }\PYG{o}{(}\PYG{n}{e}\PYG{+w}{ }\PYG{o}{:}\PYG{+w}{ }\PYG{n}{E}\PYG{o}{)}\PYG{+w}{ }\PYG{o}{:}\PYG{+w}{ }\PYG{n}{IsCompact}\PYG{+w}{ }\PYG{o}{(}\PYG{n}{g}\PYG{+w}{ }\PYG{n}{e}\PYG{o}{)}
+\PYG{+w}{  }\PYG{n}{forall\PYGZus{}isOpen}\PYG{+w}{ }\PYG{o}{(}\PYG{n}{e}\PYG{+w}{ }\PYG{o}{:}\PYG{+w}{ }\PYG{n}{E}\PYG{o}{)}\PYG{+w}{ }\PYG{o}{:}\PYG{+w}{ }\PYG{n}{IsOpen}\PYG{+w}{ }\PYG{o}{(}\PYG{n}{g}\PYG{+w}{ }\PYG{n}{e}\PYG{o}{)}
+\PYG{+w}{  }\PYG{n}{eq\PYGZus{}generateFrom}\PYG{+w}{ }\PYG{o}{:}\PYG{+w}{ }\PYG{n}{tX}\PYG{+w}{ }\PYG{n+nb+bp}{=}\PYG{+w}{ }\PYG{n}{generateFrom}\PYG{+w}{ }\PYG{o}{(}\PYG{n}{Set.range}\PYG{+w}{ }\PYG{n}{g}\PYG{o}{)}
+
+\PYG{k+kd}{structure}\PYG{+w}{ }\PYG{n}{SWICat.Hom}\PYG{+w}{ }\PYG{o}{(}\PYG{n}{I}\PYG{+w}{ }\PYG{n}{J}\PYG{+w}{ }\PYG{o}{:}\PYG{+w}{ }\PYG{n}{SWICat}\PYG{o}{)}\PYG{+w}{ }\PYG{n}{where}
+\PYG{+w}{  }\PYG{n}{f}\PYG{+w}{ }\PYG{o}{:}\PYG{+w}{ }\PYG{n}{I.X}\PYG{+w}{ }\PYG{n+nb+bp}{→}\PYG{+w}{ }\PYG{n}{J.X}
+\PYG{+w}{  }\PYG{n}{isSpectralMap}\PYG{+w}{ }\PYG{o}{:}\PYG{+w}{ }\PYG{n}{IsSpectralMap}\PYG{+w}{ }\PYG{n}{f}
+\PYG{+w}{  }\PYG{n}{r}\PYG{+w}{ }\PYG{o}{:}\PYG{+w}{ }\PYG{n}{J.E}\PYG{+w}{ }\PYG{n+nb+bp}{→}\PYG{+w}{ }\PYG{n}{I.E}
+\PYG{+w}{  }\PYG{n}{injective}\PYG{+w}{ }\PYG{o}{:}\PYG{+w}{ }\PYG{n}{Function.Injective}\PYG{+w}{ }\PYG{n}{r}
+\PYG{+w}{  }\PYG{n}{comp\PYGZus{}eq\PYGZus{}comp}\PYG{+w}{ }\PYG{o}{:}\PYG{+w}{ }\PYG{n}{I.g}\PYG{+w}{ }\PYG{esc}{$\circ$}\PYG{+w}{ }\PYG{n}{r}\PYG{+w}{ }\PYG{n+nb+bp}{=}\PYG{+w}{ }\PYG{o}{(}\PYG{k}{fun}\PYG{+w}{ }\PYG{n}{o}\PYG{+w}{ }\PYG{n+nb+bp}{=}\PYG{n+nb+bp}{\PYGZgt{}}\PYG{+w}{ }\PYG{n}{f}\PYG{+w}{ }\PYG{esc}{$^{-1}$}\PYG{n+nb+bp}{\PYGZsq{}}\PYG{+w}{ }\PYG{n}{o}\PYG{o}{)}\PYG{+w}{ }\PYG{esc}{$\circ$}\PYG{+w}{ }\PYG{n}{J.g}
+\end{MintedVerbatim}

@@ -1,0 +1,736 @@
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage[title]{appendix}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage{manyfoot}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\usepackage{listings}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{minted}
+\usepackage{newunicodechar}
+\usepackage{enumitem}
+\usepackage[normalem]{ulem}
+\setminted{
+  fontsize=\small,
+  breaklines=true,
+  breakautoindent=true,
+  tabsize=2
+}
+\setmintedinline{
+  fontsize=\small,
+  breaklines=true
+}
+
+\newif\ifshowtodos
+\showtodostrue
+\newcommand{\todo}[1]{\ifshowtodos\fcolorbox{red}{red}{#1}\fi}
+
+\newunicodechar{ℕ}{\ensuremath{\mathbb{N}}}
+\newunicodechar{ℝ}{\ensuremath{\mathbb{R}}}
+\newunicodechar{ℤ}{\ensuremath{\mathbb{Z}}}
+\newunicodechar{∑}{\ensuremath{\sum}}
+\newunicodechar{Π}{\ensuremath{\Pi}}
+\newunicodechar{Δ}{\ensuremath{\Delta}}
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{β}{\ensuremath{\beta}}
+\newunicodechar{ε}{\ensuremath{\epsilon}}
+\newunicodechar{ι}{\ensuremath{\iota}}
+\newunicodechar{π}{\ensuremath{\pi}}
+\newunicodechar{σ}{\ensuremath{\sigma}}
+\newunicodechar{∀}{\ensuremath{\forall}}
+\newunicodechar{∃}{\ensuremath{\exists}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≤}{\ensuremath{\le}}
+\newunicodechar{≠}{\ensuremath{\ne}}
+\newunicodechar{≃}{\ensuremath{\simeq}}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{∘}{\ensuremath{\circ}}
+\newunicodechar{∧}{\ensuremath{\land}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{∉}{\ensuremath{\notin}}
+\newunicodechar{⊆}{\ensuremath{\subseteq}}
+\newunicodechar{∪}{\ensuremath{\cup}}
+\newunicodechar{∩}{\ensuremath{\cap}}
+\newunicodechar{⊥}{\ensuremath{\bot}}
+\newunicodechar{∅}{\ensuremath{\emptyset}}
+\newunicodechar{∣}{\ensuremath{|}}
+\newunicodechar{₀}{\ensuremath{_0}}
+\newunicodechar{₁}{\ensuremath{_1}}
+\newunicodechar{₂}{\ensuremath{_2}}
+\newunicodechar{ₜ}{\ensuremath{_t}}
+
+\theoremstyle{thmstyleone}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{thmstyletwo}
+\newtheorem{example}{Example}
+\newtheorem{remark}{Remark}
+\theoremstyle{thmstylethree}
+\newtheorem{definition}{Definition}
+
+\raggedbottom
+
+\begin{document}
+
+\title[A Comparison of Human and AI-Generated Formalisations]{A Comparison of Human and AI-Generated Formalisations of Hochster's Theorem}
+
+\author*[1,2]{\fnm{Archibald} \sur{Browne}
+  \mbox{\normalfont\small (ORCID iD \href{https://orcid.org/0009-0005-1967-1327}{0009-0005-1967-1327})}}
+\email{archibald.browne21@imperial.ac.uk}
+\equalcont{These authors contributed equally to this work.}
+
+\author*[1]{\fnm{Fangming} \sur{Li}
+\mbox{\normalfont\small (ORCID iD \href{https://orcid.org/0009-0006-0967-6746}{0009-0006-0967-6746})}}
+\email{fangming.li17@imperial.ac.uk}
+\equalcont{These authors contributed equally to this work.}
+
+\author[1,2]{\fnm{Cristopher} \sur{Salvi}
+  \mbox{\normalfont\small (ORCID iD \href{https://orcid.org/0000-0002-4185-5908}{0000-0002-4185-5908})}}
+\email{c.salvi@imperial.ac.uk}
+
+\affil*[1]{
+  \orgname{Imperial College London},
+  \orgaddress{
+    \city{London},
+    \country{United Kingdom}
+  }
+}
+
+\affil[2]{
+  \orgname{Logos Research},
+  \orgaddress{
+    \city{London},
+    \country{United Kingdom}
+  }
+}
+
+\abstract{Hochster's theorem is a classical result connecting commutative algebra,
+algebraic geometry, and general topology. In this paper, we present two
+Lean formalisations of this theorem: one produced by an autoformalisation
+pipeline and the other carried out manually by a human. We compare the
+resulting developments on various points, including reusability,
+conciseness, elaboration time, and semantic faithfulness to the original
+mathematics. On the human side, we describe the main design choices that
+guided the formalisation and explain how they simplified the development.
+On the AI side, we provide an account of the autoformalisation methodology,
+including architectural features that distinguish it from existing
+approaches. Rather than concluding that either project is superior, we
+discuss the merits of each of the two distinct styles of formalisation.
+We conclude by considering how the increased feasibility of automatic
+verification could impact the research process and beyond. Both the human-written and the AI-generated formalisations are publicly available in online repositories.}
+
+\keywords{formalisation, autoformalisation, interactive theorem proving, Lean, Mathlib, spectral spaces, Hochster's theorem, AI for mathematics}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Autoformalisation}
+Taking an informal source and producing, automatically, a formally verified translation, typically into an interactive theorem prover (for example Lean \cite{LeonardodeMouraTheDescription}, Isabelle \cite{TobiasNipkow2002Isabelle/HOL:Logic}, Rocq \cite{PierreCasteran2004InteractiveConstructions} or Agda \cite{BoveATypes}) is known as \emph{autoformalisation}. The formal snippet must be semantically aligned with the original specification. The advent of general-purpose coding agents has made this task much more accessible, inspiring many projects testing their abilities on a variety of domains. Whilst it is accepted that, by their very nature, automatic approaches to formalisation currently optimise for verification rather than human comprehension, their ability to do so faster than a human has made them an increasingly practical tool. The potential of automatically producing verifications of results cheaply and efficiently has profound impacts not only on the mathematical research process but also on software engineering, hardware design and cybersecurity, the latter becoming increasingly important \cite{OpenAI2026OpenAIEvaluation}. What is lacking is a comparison between a high-quality, human-written formal proof and a machine-generated version of the same result. In this paper, we provide one such example. 
+
+\subsection{Hochster's Theorem}
+The result proven is Hochster's theorem \cite[p.~51]{MHochster1969}:
+\begin{theorem}[Hochster's theorem]\label{thm:hochsters_theorem} Let $\mathcal{C}$, $\mathcal{S}$ be the categories of commutative rings and spectral spaces respectively. Let  \begin{align*} \operatorname{Spec}: \mathcal{C}^{\mathrm{op}} \to \mathcal{S} \end{align*} be the functor mapping a ring to its prime spectrum equipped with the Zariski topology. Then every object and morphism in $\mathcal{S}$ is isomorphic to one in the image of $\operatorname{Spec}$. \end{theorem}
+
+In other words, every spectral space is homeomorphic to the prime spectrum of a commutative ring (the object part of the theorem), and under suitable homeomorphisms, every spectral map between spectral spaces is the comap of a ring homomorphism between commutative rings (the morphism part of the theorem). Hochster's theorem is very important in mathematics: it is a classical result that acts as a link between commutative algebra, general topology, and algebraic geometry. However, despite the long history of interactive theorem provers, there appears to have been no formalisation of this theorem prior to the present work. The second author first completed a manual formalisation of the object part. Afterwards, the first author undertook an autoformalisation of Hochster's theorem, which established both the object and morphism parts. Subsequently, the second author independently completed a manual formalisation of the morphism theorem. Throughout the project, the two developments were carried out independently at the level of Lean code: the AI agent never had access to the human-written code, and no Lean code was transferred between the two developments.
+
+The most closely related result already in Mathlib is probably \mintinline{lean}{AlgebraicGeometry.AffineScheme.equivCommRingCat}, which states that the category of affine schemes is equivalent to the opposite of the category of commutative rings. However, this result does not provide, for an arbitrary spectral space, a ring whose prime spectrum is homeomorphic to it; nor does it provide, for an arbitrary spectral map between spectral spaces, a ring homomorphism whose comap essentially coincides with it. On the other hand, Hochster's theorem does not involve the structure sheaf: it views prime spectra only as topological spaces, not as affine schemes. Hence, neither result implies the other.
+
+In Section~\ref{sec:hochster_proof}, we provide an overview of the proof of Hochster's theorem that both the human and AI formalisations follow. Hochster's proof introduces many concepts rarely used outside the paper (see \cite[pp.~45--51]{MHochster1969}), and numerous corresponding definitions are absent from Mathlib (Lean's mathematical library). Their design is therefore a substantial part of the formalisation: mathematically equivalent representations can differ considerably in their suitability for Lean, since moving between them may require explicit equivalences, coercions, or other representation-changing constructions. Together with the length and technical complexity of the proof, this makes Hochster's theorem both a challenging manual formalisation problem and a useful case study for comparing human and AI approaches.
+
+\subsection{Scope of This Study}
+\label{sec:scope_of_the_study}
+Our paper is a comparative case study involving a single human Lean formaliser and a single AI agent, namely the Logos harness developed by Logos Research, rather than a general comparison of human and AI capabilities in Lean formalisation. However, a great deal of our findings are relevant more generally and not specific to a single harness. The human formaliser (that is, the second author) has over three years of Lean experience and has contributed several pull requests to Mathlib. His expertise goes beyond that of a typical Lean user, in the sense that he not only knows how to translate mathematics into Lean code but also pays considerable attention to the design of definitions and APIs. However, his level of expertise is not comparable to that of experienced Mathlib maintainers.
+
+Later, we will compare the code produced by the AI agent and by the human formaliser in terms of aspects such as semantic faithfulness and use of abstractions. This comparison is based on the state in which both the AI agent and the human formaliser had successfully compiled the target results in Lean without any \mintinline{lean}{sorry}. Since GitHub repositories may develop continually, we believe it is best to freeze one version of each of the AI and human developments for the comparison. Imagine that one party made no major changes after successfully formalising Hochster's theorem, while the other party continued to make major changes. Then, if we compared the developments of both parties using their latest versions, the comparison would inevitably be unfair.
+
+An earlier version of the human formalisation is archived in \cite{Li2026Hochster}. This version was obtained through minor edits made by the second author after the target results were first successfully compiled. These edits primarily concern documentation, with almost no changes to the API design or proof structure. After this version was completed, the human formaliser received feedback from anonymous reviewers of an earlier version of this paper and revised the code accordingly; the revised version is available in the active repository \cite{Li2026HochsterActive}. On the AI side, a version of the development is archived in \cite{Archie2026HochsterPaperRelease}. This version was obtained when the agent first successfully compiled the target results, without further iterations to improve the Lean code. In order to compare the developments of the two parties fairly at the point when each had successfully formalised Hochster's theorem, we compare the frozen version \cite{Archie2026HochsterPaperRelease} of the AI development with the frozen version \cite{Li2026Hochster} of the human development, rather than with the revised version of the human development.
+
+Hence, the core of this paper is a comparison between the drafts of the human formaliser and the AI agent in which Hochster's theorem has been successfully compiled. We do not claim that the human formalisation already meets Mathlib standards. Nor is the central question of this paper how Hochster's theorem can be formalised in a way that comes closest to Mathlib standards. This is a good question to discuss, and as the human formalisation is further integrated into Mathlib in the future, we may have more information that can help discuss it. Instead, this paper focuses on the differences in how a competent human Lean formaliser and an AI prove the result in Lean.
+
+Moreover, our findings are subject to temporal limitations. Given the rapid development of AI systems, some of our findings may no longer hold in the future. However, our purpose is to document the capabilities of the Logos harness as of mid-June 2026. Even if some of our findings become outdated, it remains valuable to record the capabilities of the agent at a particular point in time. Moreover, all of our code is made publicly available. Our study can thus provide a reference point for future studies to assess the pace of development of the agent and, more broadly, of AI formalisation systems.
+
+\subsection{Outline}
+\label{sec:outline}
+In Section~\ref{sec:human_formalisation}, a detailed account of the human formalisation is given. The design choices, the divergences from the original source and the abstractions which have been made are all considered. However, if the reader is more interested in the autoformalisation approach, they may safely skip ahead to Sections~\ref{sec:autoformalisation_methodology} and~\ref{sec:analyis_of_auto_code}. In Section~\ref{sec:autoformalisation_methodology}, the process by which Hochster's theorem was autoformalised is discussed, including architectural details and how discussions with the author of the human code had an impact. Section \ref{sec:analyis_of_auto_code} compares the autoformalised code with the human code, and presents plots of token usage, cost and other statistics from the run. The machine-generated code falls short in various aspects of style and reusability but still accurately proves Hochster's theorem. Finally, in Section~\ref{sec:discussion}, we conclude with a discussion about the impact that the increased feasibility of autoformalisation could have both within and outside of mathematics.
+
+\subsection{Comparator}
+Our autoformalised code is written using Lean \texttt{v4.28.0} and checked with comparator\footnote{\url{https://github.com/leanprover/comparator}} at the corresponding commit. Comparator is a reliable judge for proofs in Lean made to rigorously check a \texttt{Solution.lean} file against a \texttt{Challenge.lean} file. Amongst other things, comparator will verify that the proposed results in the former really do solve the unfilled goals in the latter. In particular, it makes sure that both files are using the same base environment, and that the solution does not redefine the meaning of \texttt{True}, \texttt{Nat} or \texttt{theorem} for instance. For safety, code is built inside the \texttt{landrun} sandbox and exported using \texttt{lean4export}. The Lean kernel is run against the exported environment to check the solution. Our \texttt{Challenge.lean} file for the autoformalised code consists of two declarations relying only on definitions in Mathlib:
+
+\begin{minted}[mathescape, numbersep=5pt, frame=lines, framesep=2mm]{lean}
+universe u
+
+theorem Objects (X : Type u) [TopologicalSpace X] [SpectralSpace X] :
+    ∃ (R : Type u) (_ : CommRing R), Nonempty (X ≃ₜ PrimeSpectrum R) := sorry
+
+theorem Morphisms {X : Type u} {Y : Type u} [TopologicalSpace X]
+    [SpectralSpace X] [TopologicalSpace Y] [SpectralSpace Y]
+    (f : X → Y) (hf : IsSpectralMap f) :
+    ∃ (A : Type u) (B : Type u) (_ : CommRing A) (_ : CommRing B)
+      (_ : IsReduced A) (_ : IsReduced B) (α : X ≃ₜ PrimeSpectrum A)
+      (β : Y ≃ₜ PrimeSpectrum B) (h : B →+* A),
+        PrimeSpectrum.comap h ∘ α = β ∘ f := sorry
+\end{minted}
+Note that the statement of the morphism inversion theorem \texttt{Morphisms} is actually slightly stronger than what is commonly attributed to Hochster's theorem in that the rings \texttt{A} and \texttt{B} are reduced. This is implicitly proven in \cite{MHochster1969} but not stated explicitly, and we detail how this was surfaced in our analysis of the autoformalised code in Section~\ref{sec:analyis_of_auto_code}.
+
+\section{Related Work}
+
+\subsection{Formalisation Projects and Lean}
+Whilst formal methods have been around for a long time, their application to mathematics has recently become extremely popular. Other systems like Isabelle \cite{TobiasNipkow2002Isabelle/HOL:Logic}, Agda \cite{BoveATypes} and Rocq \cite{PierreCasteran2004InteractiveConstructions} have existed for some time, but by far the most popular mathematics library is Mathlib \cite{TheMathlibCommunity2020TheLibrary}, written in Lean \cite{LeonardodeMouraTheDescription}. Numerous advanced results in higher mathematics have been formalised in Lean that have not been accomplished in other systems \cite{Degenne2025FormalizationLean, Becker2025ASeries, Buzzard2020FormalisingSpaces}. Whilst initially developed for software verification, Lean has proven its abilities in a number of diverse domains with libraries like CSLib \cite{TheCSLibCommunityCSLib} and Physlib \cite{ThePhyslibCommunity2024Physlib:Library}. From verifying biological algorithms \cite{Jorgen2026K-Lean:Biology} to neural networks \cite{George2026TorchLean:Lean}, Lean has shown real promise as a catch-all verification framework. The formalisation of schemes \cite{Buzzard2021SchemesLean}, perfectoid spaces \cite{Buzzard2020FormalisingSpaces}, and other large-scale developments in Lean evidence the value of having well-written human libraries.
+
+\subsection{Automatic Formalisation}
+Autoformalisation and the closely related field of automatic theorem proving have long been established concepts \cite{HarrisonHistoryProving}. Whilst both have been long-term fields of study, there have been significant advances in the former with recent developments in artificial intelligence. For example, \cite{Bryant2026MunkresIsabelle/HOL, Armstrong2026FormalizationLean} formalise huge parts of books using publicly available models. Meta formalised a textbook on algebraic combinatorics \cite{Gloeckle2026AutomaticFormalization} in two weeks using similar techniques at a larger scale, before extending their approach further \cite{Rammal2026FormalizingScale}. Even Fields Medal-level mathematics has been formalised \cite{Hariharan2026Progress8}. Behind these successes, there are also a large number of purpose-built models and systems for autoformalisation in Lean \cite{Achim2025Aristotle:Proving, Varambally2026Hilbert:Reasoning, Jiang2023DraftProofs, Wang2025Kimina-ProverLearning, Ren2025DeepSeek-Prover-V2:Decomposition, Chen2025Seed-Prover:Proving, Breen2026Ax-Prover:Physics, Ren2026MerLean:Computation, MistralAI2026LeanstralAll, Yang2023LeanDojo:Models} as well as benchmarks and datasets \cite{Gao2025Herald:Dataset, Jiang2026FATE:Levels, Zheng2022MiniF2F:Mathematics, Tsoukalas2024PutnamBench:Competition}. Various tools exist to assist both humans and AIs with formalisation, these being search tools or tactics that aim to increase automation \cite{Kurgan2026TheoremGraph:Mathematics, Alexander2026SemanticTheorems, Gao2026LeanSearchProving, Asher2025LeanExplore:Declarations, Lu2026LeanIntents, Tao2025LearningFormalization, Zhu2026PremiseHammer}. The time between mathematical results being found informally and then backed up in Lean is also decreasing, and AI-assisted methods have helped expedite this even further: within days of the sum-product conjecture being shown to be false for the real numbers \cite{Bloom2026TheNumbers}, a formalisation \cite{MathlibInitiativeSum-product} was produced, verifying the result conditional on trusted results.
+
+\subsection{AI-Assisted Mathematics}
+Large language models have increasingly been used to assist the development of mathematics. Notable successes include both the finding of counterexamples and exploration in general. For example, \cite{AlexeevChatGPTForbiddenProof, OpenAIPlanarDistances, AlonRemarksConjecture, kim-emErdos-unit-distance} all represent counterexamples found and formalised with the help of LLMs and Lean. More recently, the disproof of the Jacobian conjecture \cite{TerenceTao2026ACounterexample} was found using an LLM and had a formalisation swiftly added to Google DeepMind's Formal Conjectures library~\cite{Firsching2026FormalMathematics}, which has proven a valuable resource for checking the validity of new claims by LLMs. Machine learning techniques have also successfully been utilised for the development of various areas of pure mathematics \cite{Burtsev2026HowResearch, Charton2024PatternBoost:AI, He2026Murmurations:Mathematics, He2026Distinguishing, CoatesMachineSingularities, Coates2022MachinePolytope, Novikov2025AlphaEvolve:Discovery, Tsoukalas2026AdvancingSearch, Georgiev2025MathematicalScale}.
+
+Our work is original in that, whilst there are many manual formalisations and autoformalisations, there is not, to our knowledge, a direct comparison of the two approaches on a single problem.
+
+\section{Outlining the Proof of Hochster's Theorem}
+\label{sec:hochster_proof}
+
+Throughout this paper, all rings are assumed to be commutative and unital, and we use the definition of spectral spaces adopted in Mathlib (\mintinline{lean}{SpectralSpace}). A topological space $X$ is \textbf{spectral} if it is $T_0$ and compact, every nonempty irreducible closed subset of $X$ has a generic point, the intersection of any two compact open subsets of $X$ is compact, and the compact open subsets of $X$ form a basis for its topology. A map $f:X\to{Y}$ is \textbf{spectral} (\mintinline{lean}{IsSpectralMap}) if it is continuous and the preimage of every compact open subset of $Y$ is compact. For any ring $A$, the prime spectrum $\operatorname{Spec}(A)$ is a spectral space, and for any ring homomorphism $h:A\to{B}$, the comap $\operatorname{Spec}(h):\operatorname{Spec}(B)\to\operatorname{Spec}(A)$ is a spectral map. These are well-known facts and are relatively straightforward to prove. The converse, which is Hochster's theorem, is much harder to prove. We now give a sketch of Hochster's proof. The full proof can be found in \cite[pp.~45--51]{MHochster1969}.
+
+\subsection{Springs}
+In order to prove that every spectral space is homeomorphic to the prime spectrum of a ring, and that every spectral map between spectral spaces is essentially the comap of a ring homomorphism, Hochster introduced the concept of springs. A \textbf{spring} is an ordered pair $(X,A)$, where $A$ is a reduced ring and $X$ is a subset of $\operatorname{Spec}(A)$ that is dense in the original topology on $\operatorname{Spec}(A)$ and closed in the constructible topology on $\operatorname{Spec}(A)$. A spring $(X,A)$ is \textbf{affine} if $X=\operatorname{Spec}(A)$. A \textbf{morphism} from a spring $(X,A)$ to a spring $(Y,B)$ is a ring homomorphism $h:B\rightarrow{A}$ such that $\operatorname{Spec}(h)(X)\subseteq{Y}$ \cite[pp.~45--46]{MHochster1969}.
+
+\subsection{Triples Coming from Springs}
+A central idea in Hochster's proof is that the data contained in a spring $(X,A)$ is equivalent to a triple $(X,\{A_x|x\in{X}\},A)$ satisfying the following conditions:
+\begin{enumerate}
+\item $X$ is a spectral space;
+\item the $A_x$'s are integral domains indexed by $X$;
+\item $A$ is a subring of $\Pi_{x\in{X}}A_x$;
+\item for every $x\in{X}$, $\{a(x)|a\in{A}\}=A_x$, where $a(x)$ denotes the $x$-th coordinate of $a$ when $a$ is viewed as an element of $\Pi_{x\in{X}}A_x$;
+\item for every $a\in{A}$, the set $\{x\in{X}|a(x)\neq{0}\}$ is compact and open in $X$;
+\item these sets form a basis for the topology on $X$ \cite[p.~46]{MHochster1969}.
+\end{enumerate}
+
+Indeed, if $(X,A)$ is a spring, then $A$ can be regarded as a subring of $\Pi_{x\in{X}}A/x$ by the injective ring homomorphism that sends each $a\in{A}$ to the function $x\mapsto{a+x}$ in $\Pi_{x\in{X}}A/x$. Conversely, given a triple $(X,\{A_x|x\in{X}\},A)$ satisfying the above conditions, the map $x\mapsto\{a\in{A}|a(x)=0\}$ is an embedding of $X$ into $\operatorname{Spec}(A)$ which identifies $X$ with a suitable subspace of $\operatorname{Spec}(A)$. For more details, see \cite[p.~46]{MHochster1969}. We say that a triple satisfying the above conditions \textbf{comes from a spring}.
+
+For simplicity, we write a triple $(X,\{A_x|x\in{X}\},A)$ as $(X,\{A_x\},A)$. For every $a\in{A}$, let $z(a)$ and $d(a)$ denote the sets $\{x\in{X}|a(x)=0\}$ and $\{x\in{X}|a(x)\neq{0}\}$, respectively. If $(X,\{A_x\},A)$ and $(Y,\{B_y\},B)$ come from springs, a \textbf{morphism} between them is a pair $(f,h)$, where $f:X\rightarrow{Y}$ is a map, $h:B\rightarrow{A}$ is a ring homomorphism, and $z(h(b))=f^{-1}(z(b))$ for every $b\in{B}$. The data contained in spring morphisms can likewise be identified with morphisms between triples \cite[p.~46]{MHochster1969}.
+
+Hence, following Hochster, we work mainly with triples rather than springs themselves in the remainder of this section, and refer to triples coming from springs simply as springs. If no confusion arises, we write $\mathbf{A}$ for a spring whose underlying ring is $A$, and similarly $\mathbf{B}$, $\mathbf{A}'$, and so on.
+
+\subsection{Extensions and Indices}
+For an integral domain $R$, write $\operatorname{Frac}(R)$ for its field of fractions. Suppose $\mathbf{A}=(X,\{A_x\},A)$ and $\mathbf{B}=(X,\{B_x\},B)$ are springs with the same underlying topological space. If $A_x\subseteq{B_x}\subseteq\operatorname{Frac}(A_x)$ for every $x\in{X}$, then $\mathbf{B}$ is called an \textbf{extension} of $\mathbf{A}$. If $C\subseteq\Pi_{x\in{X}}\operatorname{Frac}(A_x)$, let $A[C]$ denote the subring of $\Pi_{x\in{X}}\operatorname{Frac}(A_x)$ generated by $A\cup{C}$. If the resulting triple $(X,\{\{c(x)|c\in{A[C]}\}\},A[C])$ is again a spring, we say that $C$ \textbf{induces} the corresponding extension \cite[pp.~46--47]{MHochster1969}.
+
+We introduce some further notation. If $a$ and $b$ are elements of $A$ such that $z(b)\subseteq{z(a)}$, then $a\#b$ denotes the element in $\Pi_{x\in{X}}\operatorname{Frac}(A_x)$ whose $x$-coordinate is $a(x)/b(x)$ if $x\in{d(b)}$, and is $0$ if $x\in{z(b)}$. Given a spectral space $X$, $\sigma(X)$ means the collection of all ordered pairs $(y,x)$ such that $x,y\in{X}$ and $x$ belongs to the closure of $y$ \cite[p.~47]{MHochster1969}.
+
+An \textbf{index} $v$ on a spring $(X,\{A_x\},A)$ is a collection $\{v_p|p\in\sigma(X)\}$, where $v_p$ is an additive valuation from $\operatorname{Frac}(A_y)$ to $\mathbb{Z}\cup\{\infty\}$ for each $p=(y,x)$. These valuations are required to satisfy certain additional conditions involving the elements of $A$; since the exact form of these conditions is not needed for the later discussion, we refer the reader to \cite[p.~47]{MHochster1969} for details. A spring $\mathbf{A}$ equipped with an index $v$ is called an \textbf{indexed spring}, and is denoted by $\mathbf{A},v$. A \textbf{morphism} from an indexed spring $(X,\{A_x\},A),v$ to an indexed spring $(Y,\{B_y\},B),w$ is a morphism $(f,h)$ from $(X,\{A_x\},A)$ to $(Y,\{B_y\},B)$ such that for any $b\in{B}$ and $p=(y,x)\in\sigma(X)$, if $h(b)(y)\neq{0}$, then $w_{f(p)}(b)=v_p(h(b))$. If $\mathbf{B}$ is an extension of $\mathbf{A}$ and $v$ is an index on both, then $\mathbf{B}$ is called a $v$-extension of $\mathbf{A}$ \cite[p.~47]{MHochster1969}.
+
+\subsection{The Extension $M(\cdot)$}
+For an indexed spring $\mathbf{A},v$, let $G(\mathbf{A},v)$ be the set of pairs $(a,b)\in A\times{A}$ such that $z(b)\subseteq{z}(a)$ and $\{a\# b\}$ induces a $v$-extension of $\mathbf{A}$. Then the set $\{a\#{b}|(a,b)\in{G}(\mathbf{A},v)\}$ induces a $v$-extension of $\mathbf{A}$, which is denoted as $\mathbf{A^1}$. Similarly, $\{a\#b|(a,b)\in{G}(\mathbf{A^1},v)\}$ induces a $v$-extension $\mathbf{A^2}$ of $\mathbf{A^1}$, $\{a\#b|(a,b)\in{G}(\mathbf{A^2},v)\}$ induces a $v$-extension $\mathbf{A^3}$ of $\mathbf{A^2}$, and so on. We let $M(\mathbf{A},v)$ (or simply $M(\mathbf{A})$) denote the $v$-extension of $\mathbf{A}$ induced by $\bigcup_{n=1}^{\infty}A^n$, where the $A^n$'s are the underlying rings of the springs $\mathbf{A^n}$ \cite[p.~48]{MHochster1969}.
+
+It is also true that for a morphism $(f,h)$ from an indexed spring $\mathbf{A},v$ to another indexed spring $\mathbf{B},w$, $h$ can be naturally extended to a ring homomorphism $h'$ from the underlying ring of $M(\mathbf{B})$ to the underlying ring of $M(\mathbf{A})$; moreover, $(f,h')$ is a morphism from $M(\mathbf{A})$ to $M(\mathbf{B})$. We denote the new morphism $(f,h')$ as $M((f,h))$. For more details, see \cite[p.~49]{MHochster1969}.
+
+\subsection{Simple Springs}
+Let $(X,\{A_x\},A)$ be a spring. Suppose there exists an integral domain $R$ such that $A_x$ is a subring of $R$ for any $x\in{X}$. If $\{a(x)|x\in{X}\}\subseteq{R}$ is finite for any $a\in{A}$, then $(X,\{A_x\},A)$ is \textbf{simple}. An indexed spring is \textbf{simple} if its underlying spring is simple \cite[p.~49]{MHochster1969}.
+
+\begin{proposition}
+\label{MAffine}
+Let $\mathbf{A},v$ be a simple indexed spring. Then $M(\mathbf{A},v)$ is affine \cite[p.~49]{MHochster1969}.
+\end{proposition}
+
+\subsection{Spaces with Indeterminates}
+It remains to construct suitable simple indexed springs from arbitrary spectral spaces. Let $Q(X)$ denote the collection of compact open subsets of a spectral space $X$. A \textbf{space with indeterminates} is a triple $(X,E,g)$, where $E$ is a set and $g:E\rightarrow{Q}(X)$ has image forming a subbasis for the topology of $X$. From a space with indeterminates, Hochster constructs a simple indexed spring, which we denote by $H((X,E,g))$. It is also true that given a morphism of spaces with indeterminates $(f,r):(X,E,g)\rightarrow(X',E',g')$, there naturally exists an indexed spring morphism $H((f,r))$ from $H((X,E,g))$ to $H((X',E',g'))$. More details can be found in \cite[pp.~50--51]{MHochster1969}.
+
+\subsection{The Final Argument}
+We can now outline the final argument. For a spectral space $X$, $(X,Q(X),\operatorname{id}_{Q(X)})$ is a space with indeterminates. Hence $H((X,Q(X),\operatorname{id}_{Q(X)}))$ is a simple indexed spring, and therefore $M(H((X,Q(X),\operatorname{id}_{Q(X)})))$ is affine. Its underlying topological space is $X$, so $X$ is homeomorphic to the prime spectrum of its underlying ring. Similarly, given a spectral map $f:X\rightarrow{Y}$, Hochster constructs a suitable morphism of spaces with indeterminates. Applying $H$ and then $M$ gives a morphism between affine springs whose underlying map is $f$. Thus there exists a ring homomorphism $h:B\rightarrow{A}$ such that under the corresponding homeomorphisms, $f$ is the same as $\operatorname{Spec}(h)$ (see \cite[p.~51]{MHochster1969}).
+
+\section{Considerations and Design Choices in the Human Formalisation}
+\label{sec:human_formalisation}
+
+This section describes the main design choices in the human formalisation. As mentioned in Subsection \ref{sec:scope_of_the_study}, we use the archived version \cite{Li2026Hochster} of the human development for the human--AI comparison, while the revised version is available in the active repository \cite{Li2026HochsterActive}. The revised version has not yet been merged into Mathlib, and future efforts to integrate it into Mathlib may provide further insights into the design of definitions and APIs. In this section, we present the most recent design considerations.
+
+We do not reproduce all definitions here. For some parts of the development discussed below, we refer the reader to the relevant declarations and source files in the human formalisation project. Where the first draft and the revised version differ in a way relevant to the discussion, we say so explicitly. When we mention the file containing a declaration without specifying the version of the human formalisation, the relevant code is the same in both versions, or the difference is irrelevant to the surrounding discussion. The content of \mintinline{lean}{Section2.lean} consists mainly of preliminary results on spectral spaces and constructible topologies, and does not involve significant design choices that require detailed discussion here. We therefore begin with the content of \mintinline{lean}{Section3.lean}.
+
+\subsection{Springs and Triples}
+\label{SprTriForm}
+Recall that a spring consists, roughly speaking, of a ring \mintinline{lean}{A} together with a subspace \mintinline{lean}{X} of the prime spectrum of \mintinline{lean}{A} \cite[pp.~45--46]{MHochster1969}. We chose to represent \mintinline{lean}{X} as a type equipped with an embedding
+\mintinline{lean}{f} into the prime spectrum of \mintinline{lean}{A}. Consequently, additional properties of \mintinline{lean}{X}, such as being closed in the constructible topology on \mintinline{lean}{PrimeSpectrum A}, are expressed as properties of the image of \mintinline{lean}{f}:
+
+\begin{minted}{lean}
+structure SpringCat where
+  X : Type*
+  tX : TopologicalSpace X
+  A : Type*
+  commRing : CommRing A
+  isReduced : IsReduced A
+  f : X → PrimeSpectrum A
+  isEmbedding : IsEmbedding f
+  range_dense : Dense (Set.range f)
+  range_isClosed : IsClosed (X := ConstructibleTop (PrimeSpectrum A))
+    (Set.range f)
+\end{minted}
+
+Another possible approach would be to represent \mintinline{lean}{X} as an element of the type of subsets of \mintinline{lean}{PrimeSpectrum A}. While this approach is feasible, it is less convenient in practice. Recall that a central idea in Hochster's proof is expressing springs as triples, where the underlying topological space serves as the index set for a family of integral domains \cite[p.~46]{MHochster1969}. If \mintinline{lean}{X} were represented as a term, it would need to be coerced into a type before acting as an index set. To avoid introducing such coercions, we chose to represent \mintinline{lean}{X} directly as a type.
+
+Related notions, including affine springs (see the declaration \mintinline{lean}{SpringCat.isAffine}) and spring morphisms (see \mintinline{lean}{SpringCat.Hom}), are also defined in \mintinline{lean}{Section3.lean}.
+
+For triples coming from springs, a key design decision concerns how a ring \mintinline{lean}{A} should be represented as a subring of a product ring. We considered two different approaches. In the first definition, \mintinline{lean}{SpringLike}, the ring \mintinline{lean}{A} is represented as a type equipped with an injective ring homomorphism \mintinline{lean}{h} into the product ring. In the second definition, \mintinline{lean}{SpringLike'}, the ring \mintinline{lean}{A} is represented directly as an element of the type of subrings of the product ring:
+
+\begin{minted}{lean}
+structure SpringLike (X A : Type*) [TopologicalSpace X] [CommRing A] where
+  spectralSpace : SpectralSpace X
+  i : X → Type*
+  forall_commRing (x : X) : CommRing (i x)
+  forall_isDomain (x : X) : IsDomain (i x)
+  h : A →+* Π x : X, i x
+  injective : Function.Injective h
+  forall_isOpen (a : A) : IsOpen { x : X | h a x ≠ 0 }
+  forall_isCompact (a : A) : IsCompact { x : X | h a x ≠ 0 }
+  isTopologicalBasis : IsTopologicalBasis { { x : X | h a x ≠ 0 } | a : A }
+
+structure SpringLike' {X : Type*} [TopologicalSpace X] {i : X → Type*}
+    [(x : X) → CommRing (i x)] [(x : X) → IsDomain (i x)]
+    (A : Subring (Π x : X, i x)) where
+  spectralSpace : SpectralSpace X
+  forall_isOpen : ∀ a ∈ A, IsOpen { x : X | a x ≠ 0 }
+  forall_isCompact : ∀ a ∈ A, IsCompact { x : X | a x ≠ 0 }
+  isTopologicalBasis : IsTopologicalBasis { { x : X | a x ≠ 0 } | a ∈ A }
+\end{minted}
+
+We ultimately chose to use \mintinline{lean}{SpringLike'} throughout most of the formalisation. The main reason is that a central construction in later stages of the proof is the spring extension $M(\mathbf{A})$, whose underlying ring is defined as the union of an infinite increasing sequence of subrings (see \cite[p.~48]{MHochster1969}). Since subrings are naturally represented as terms rather than types in Lean, \mintinline{lean}{SpringLike'} can make it easier to construct $M(\mathbf{A})$.
+
+Recall that one of the conditions for a triple $(X,\{A_x\},A)$ to come from a spring is that for any $x\in{X}$, $\{a(x)|a\in{A}\}$ equals $A_x$ \cite[p.~46]{MHochster1969}. Although this condition appears explicitly in Hochster's paper, we chose not to include it as a field of the structure \mintinline{lean}{SpringLike'}. The reason is that this condition is not essential for constructing a spring from a triple. More specifically, suppose that a triple $(X,\{A_x\},A)$ satisfies all the conditions required for a triple to come from a spring except the condition that $\{a(x)|a\in{A}\}=A_x$ for every $x\in{X}$. Then for each $x\in{X}$, the set $\{a(x)|a\in{A}\}$ is still an integral domain. Replacing each $A_x$ by $\{a(x)|a\in{A}\}$ yields a new triple $(X,\{\{a(x)|a\in A\}\},A)$, which satisfies all the conditions required for a triple to come from a spring. Hence, we may construct a spring from the new triple. As a result, omitting the condition simplifies the definition of \mintinline{lean}{SpringLike'} while causing no difficulties in the subsequent development. In particular, this simplification did not prevent Hochster's theorem from being formalised.
+
+The three definitions \mintinline{lean}{SpringCat}, \mintinline{lean}{SpringLike} and \mintinline{lean}{SpringLike'} also differ in how much data they bundle. \mintinline{lean}{SpringCat} is fully bundled: the space \mintinline{lean}{X}, its topology, the ring \mintinline{lean}{A} and its ring structure are all
+fields of the structure. \mintinline{lean}{SpringLike} takes \mintinline{lean}{X} and \mintinline{lean}{A} as parameters, but still bundles the family \mintinline{lean}{i}, the instances \mintinline{lean}{(x : X) → CommRing (i x)} and \mintinline{lean}{(x : X) → IsDomain (i x)}, and the embedding
+\mintinline{lean}{h}. By contrast, \mintinline{lean}{SpringLike'} follows the usual Mathlib convention: \mintinline{lean}{X}, \mintinline{lean}{i} and \mintinline{lean}{A} are parameters, the ring structures on the \mintinline{lean}{(i x)}'s are instance arguments, and \mintinline{lean}{SpringLike' A} is merely a predicate on a subring of \mintinline{lean}{Π x : X, i x}. This choice allows us to straightforwardly express spring extensions, and even $v$-extensions of indexed springs, without introducing any new Lean definitions. Once the factors of the product ring have been replaced by their fields of fractions, the underlying ring of any spring extension is
+again a subring of the same product ring. Hence, it suffices to apply \mintinline{lean}{SpringLike'} to this new subring. We will explain this in more detail in Subsection~\ref{sec:avoiding-definitions}.
+
+The full bundling of \mintinline{lean}{SpringCat} is deliberate. Springs are the
+objects of a category, and Mathlib likewise bundles the objects of concrete categories such as \mintinline{lean}{CommRingCat} and \mintinline{lean}{TopCat}; the name \mintinline{lean}{SpringCat} follows this convention. Since the bulk of Hochster's proof is formalised using \mintinline{lean}{SpringLike'}, and \mintinline{lean}{SpringLike} is only used in
+a few places, we have not
+invested much further effort in refining the designs of \mintinline{lean}{SpringCat} and \mintinline{lean}{SpringLike}.
+
+Apart from the formal representations of springs and triples, we also created declarations that can help transform between them. For example, \mintinline{lean}{SpringCat.springLike} and \mintinline{lean}{SpringCat.springLike'} construct triples from a spring, \mintinline{lean}{SpringLike.spring} constructs a spring from a triple, and \mintinline{lean}{SpringLike.springLike'} transforms a triple represented by \mintinline{lean}{SpringLike} into one represented by \mintinline{lean}{SpringLike'}, and so on. All of these declarations can be found in \mintinline{lean}{Section3.lean}.
+
+Morphisms between triples coming from springs are formalised as \mintinline{lean}{SpringLike'.Hom} in \mintinline{lean}{Section3.lean}, with two design choices worth noting. First, the ring homomorphism \mintinline{lean}{h} takes values in the ambient product ring rather than in \mintinline{lean}{A}, and the requirement that its image lies in \mintinline{lean}{A} is recorded as a separate field. This avoids packaging every value of \mintinline{lean}{h} with a
+membership proof, which would make the constructions of later morphisms considerably more cumbersome. Second, instead of Hochster's condition $z(h(b))=f^{-1}(z(b))$ (see \cite[p.~46]{MHochster1969}), we use the equivalent pointwise formulation that $h(b)(x)=0$ if and only if $b(f(x))=0$ for all $b\in{B}$ and $x\in{X}$, which avoids repeatedly unfolding set-theoretic definitions in later proofs.
+
+\subsection{Working with Products of Fields}
+Hochster's constructions of spring extensions, including $M(\mathbf{A})$, take place in the product $\Pi_{x\in{X}}\operatorname{Frac}(A_x)$, rather than in $\Pi_{x\in{X}}A_x$ itself (see \cite[pp.~46--48]{MHochster1969}). Mathematically, passing from $A_x$ to $\operatorname{Frac}(A_x)$ is harmless. In Lean, however, an element of $A_x$ is not literally an element of $\operatorname{Frac}(A_x)$: it must be sent there by the canonical algebra map. In our formalisation, the declaration \mintinline{lean}{SpringLike'.mapRingHomToPiFractionRing} in \mintinline{lean}{Section3.lean} transforms any triple coming from springs by changing each factor of the product ring into its field of fractions; its counterpart for morphisms is \mintinline{lean}{SpringLike'.Hom.mapRingHomToPiFractionRing}. All subsequent definitions, such as indices and the rings underlying the spring extensions $\mathbf{A^n}$ and $M(\mathbf{A})$, assume that each factor of the product ring is already a field. Consequently, neither
+\mintinline{lean}{FractionRing} nor \mintinline{lean}{algebraMap} appears in these definitions or in the proofs about them, which makes the corresponding code shorter.
+
+\subsection{Valuations and Indexed Springs}
+\label{sec:valuations}
+We now describe the content of \mintinline{lean}{Section4.lean}. Hochster adopts the classical convention that additive valuations take values in $\mathbb{Z}\cup\{\infty\}$ (see \cite[p.~47]{MHochster1969}). Mathlib, by contrast, develops its main API for valuations in multiplicative form, via the declaration \mintinline{lean}{Valuation}. We therefore work with multiplicative
+valuations throughout, in order to reuse this API directly.
+
+In Mathlib, a valuation takes values in a linearly ordered commutative monoid with zero \mintinline[escapeinside=||]{lean}{|$\Gamma_0$|} (represented by \mintinline{lean}{LinearOrderedCommMonoidWithZero}). In this framework, a valuation \mintinline[escapeinside=||]{lean}{v : R → |$\Gamma_0$|} maps \mintinline{lean}{0} to \mintinline{lean}{0}, maps \mintinline{lean}{1} to \mintinline{lean}{1}, preserves multiplication, and satisfies \mintinline[escapeinside=||]{lean}{v(r + s) ≤ max(v(r), v(s))} for all \mintinline[escapeinside=||]{lean}{r, s ∈ R}. The last condition should be compared with the classical additive formulation \mintinline[escapeinside=||]{lean}{v(r + s) ≥ min(v(r), v(s))}. The approach to valuations adopted in Mathlib is mathematically equivalent to the classical additive formulation used in Hochster's paper, except that the discreteness of $\mathbb{Z}$ is not built into the definition. The element \mintinline{lean}{0} plays the role of the element $\infty$ in $\mathbb{Z}\cup\{\infty\}$, while the order is reversed. Consequently, larger additive valuations correspond to smaller multiplicative valuations.
+
+Here we describe how valuations are handled in \cite{Li2026Hochster}, the first draft of the human
+formalisation. We let valuations take values in \mintinline{lean}{NNRat}, the type of nonnegative rational numbers. \mintinline{lean}{NNRat} is not discrete, whereas the discreteness of $\mathbb{Z}$ plays an essential role in Hochster's proof. To recover a discrete valuation structure, we assume that every nonzero value of these valuations equals \mintinline[escapeinside=||]{lean}{2|$^n$|} for some integer \mintinline{lean}{n}. Now for any integer $n$, \mintinline[escapeinside=||]{lean}{2|$^{-n}$|} plays the role of $n$ in the original set $\mathbb{Z}\cup\{\infty\}$. We have also systematically modified the way in which relationships between valuation values are expressed. For any place in Hochster's paper saying $v_p(a)\ge{0}$, we have expressed it in Lean as $v_p(a)\le{1}$. Whenever Hochster refers to the existence of an upper bound for a collection of values, the corresponding formal statement is expressed as the existence of a lower bound. All other order-theoretic statements are translated in similar ways.
+
+Following advice from anonymous reviewers of an earlier version of this paper, we later replaced \mintinline{lean}{NNRat} by \mintinline{lean}{WithZero (Multiplicative ℤ)}, which is abbreviated as $\mathbb{Z}^{\mathrm{m}0}$. Here \mintinline{lean}{Multiplicative ℤ} is $\mathbb{Z}$ with its addition written multiplicatively, and \mintinline{lean}{WithZero} adjoins a zero element. The two copies of $\mathbb{Z}$ are related by the order-preserving bijection \mintinline{lean}{Multiplicative.ofAdd}. We now let \mintinline{lean}{ofAdd (-n)} play the role of $n$ in $\mathbb{Z}\cup\{\infty\}$, and $0$ that of $\infty$; order-theoretic statements are translated exactly as before. This choice is better for two reasons. First, $\mathbb{Z}^{\mathrm{m}0}$ is discrete by construction, so the assumption that all nonzero values are integer powers of $2$ is no longer needed. Second, $\mathbb{Z}^{\mathrm{m}0}$ is the standard codomain for discrete valuations in
+Mathlib, so the existing API applies directly. This improvement is available in
+the active repository \cite{Li2026HochsterActive}.
+
+We have formalised indices on springs as the declaration \mintinline{lean}{SpringLike'.isIndex} in \mintinline{lean}{Section4.lean}. For a morphism \mintinline{lean}{H} between triples coming from springs, the condition that \mintinline{lean}{H} is an indexed spring morphism is formalised as the declaration \mintinline{lean}{SpringLike'.Hom.isIndHom} in the same file.
+
+\subsection{Avoiding Unnecessary Definitions}
+\label{sec:avoiding-definitions}
+We do not need to introduce new definitions in order to express that a set induces an extension of a spring, or even a $v$-extension of a spring. The reason is as follows. Recall that, in constructions of concepts such as $M(\mathbf{A})$, we have chosen to assume that all factors of the product ring are already fields. Now suppose that \mintinline{lean}{hA : SpringLike' A}, where \mintinline{lean}{A} is a subring of a product ring whose factors are fields. Given a subset \mintinline{lean}{B} of the product ring, \mintinline[escapeinside=||]{lean}{Subring.closure (A.carrier |$\cup$| B)}, the subring of the product ring generated by \mintinline{lean}{A} and \mintinline{lean}{B}, is still an element of the same type of subrings. Hence, we may simply write
+\begin{minted}[escapeinside=||]{lean}
+SpringLike' (Subring.closure (A.carrier |$\cup$| B))
+\end{minted}
+to express that \mintinline{lean}{B} induces an extension of the original spring. If \mintinline{lean}{v} is an index on the original spring, then we may write
+\begin{minted}[escapeinside=||]{lean}
+∃ hAB : SpringLike' (Subring.closure (A.carrier |$\cup$| B)), hAB.isIndex v
+\end{minted}
+to express that \mintinline{lean}{B} induces a \mintinline{lean}{v}-extension of the original spring.
+
+When formalising the $\#$-operation (see \cite[p.~47]{MHochster1969}), we observed that neither the operation itself nor most of its API needed to be formalised. The reason is that the division operation on a product of fields already available in Mathlib coincides with Hochster's $\#$-operation. More precisely, in Mathlib every field is equipped with a division operation such that \mintinline{lean}{a / 0 = 0} for every element \mintinline{lean}{a}. Furthermore, if we have a family of types equipped with division operations, then Mathlib already provides a division operation on the product of these types, defined pointwise. This pointwise division agrees exactly with Hochster's $\#$-operation. Moreover, the existing division operation does not require the assumption $z(b)\subseteq{z(a)}$. Whenever a construction or result in Hochster's paper assumes $z(b)\subseteq{z(a)}$, we simply include this assumption explicitly in the declaration, using the equivalent formulation \mintinline{lean}{∀ x : X, b x = 0 → a x = 0}, and then use the existing division operation from Mathlib.
+
+\subsection{The Extension $M(\cdot)$}
+\label{MForm}
+Recall that in Hochster's proof, he introduces a sequence of spring extensions $\mathbf{A^1},\mathbf{A^2},\ldots$, and then the spring extension $M(\mathbf{A})$, whose underlying ring is the union of the underlying rings of the $\mathbf{A^n}$'s. Moreover, an indexed spring morphism from $\mathbf{A},v$ to $\mathbf{B},w$ induces a morphism from $M(\mathbf{A},v)$ to $M(\mathbf{B},w)$, so that $M$ behaves like a functor (see \cite[pp.~48--49]{MHochster1969}). In our formalisation, the underlying rings of $\mathbf{A}^1$, $\mathbf{A}^2$, $\mathbf{A}^3$, and so on are represented as a function from \mintinline{lean}{ℕ} to subrings of the product ring. This function is defined recursively on \mintinline{lean}{ℕ}:
+
+\begin{minted}[escapeinside=@@]{lean}
+def IndExtForV {X : Type*} [TopologicalSpace X] {i : X → Type*}
+    [(x : X) → Field (i x)] (v : Π p : @$\sigma$@(X), Valuation (i p.z.1) @$\mathbb{Z}^{\mathrm{m}0}$@)
+    (A : Subring (Π x : X, i x)) :
+    ℕ → Subring (Π x : X, i x)
+  | 0 => A
+  | n + 1 => closure ((IndExtForV v A n).carrier ∪
+      { c : Π x : X, i x | ∃ a b, c = a / b ∧ a ∈ IndExtForV v A n ∧
+        b ∈ IndExtForV v A n ∧ (∀ x : X, b x = 0 → a x = 0) ∧
+        ∃ hAc : SpringLike' (closure ((IndExtForV v A n).carrier.insert c)),
+          hAc.isIndex v })
+\end{minted}
+
+The underlying ring of $M(\mathbf{A})$ is defined as the union of the underlying rings of these $\mathbf{A^n}$'s (see the declaration \mintinline{lean}{ISupExtForV} in \mintinline{lean}{Section4.lean} of \cite{Li2026HochsterActive}). We formalised both that this ring induces a $v$-extension of the original spring (see \mintinline{lean}{SpringLike'.isIndex.exists_springLike'_iSupExtForV_isIndex} in \mintinline{lean}{Section4.lean} of \cite{Li2026HochsterActive}) and that each $\mathbf{A^n}$ is a $v$-extension of the original spring (see the declaration \mintinline{lean}{SpringLike'.isIndex.exists_springLike'_indExtForV_isIndex} in the same file).
+
+\subsection{Simple Springs}
+There is a subtlety in the formalisation of simpleness of springs. Recall that, in Hochster's original formulation, a triple $(X,\{A_x\},A)$ coming from a spring is required to satisfy the condition that $\{a(x)|a\in{A}\}=A_x$ for any $x\in{X}$ (see \cite[p.~46]{MHochster1969}). Consequently, in Hochster's setting, the definition of simpleness of $(X,\{A_x\},A)$ is essentially the existence of an
+integral domain $R$ such that $\{a(x)|a\in{A}\}$ is a subring of $R$ for any $x\in{X}$, and such that $\{a(x)|x\in{X}\}\subseteq{R}$ is finite for any $a\in{A}$. However, as explained earlier, our formalisation does not include the condition that $\{a(x)|a\in{A}\}=A_x$ for any $x\in{X}$ as part of the definition of a triple coming from a spring. At first sight, this appears to create an additional burden when formalising simpleness: one would need to express the sets $\{a(x)|a\in{A}\}$ explicitly and state the existence of an integral domain containing each of them as a subring.
+
+Fortunately, in order to formalise the main theorem, it is not necessary to adhere exactly to Hochster's original definition. For a triple $(X,\{A_x\},A)$ that does not necessarily satisfy the condition that $\{a(x)|a\in{A}\}=A_x$ for any $x\in{X}$, we may still define simpleness as the existence of an
+integral domain $R$ such that $A_x$ is a subring of $R$ for any $x\in{X}$, and such that $\{a(x)|x\in{X}\}\subseteq{R}$ is finite for any $a\in{A}$. This modified definition turns out to be sufficient for the entire development. In particular, results such as Proposition \ref{MAffine} remain true under this formulation, and their proofs follow Hochster's original arguments (see \cite[p.~49]{MHochster1969}) without requiring any substantial modification. Consequently, no additional work is needed to compensate for the omission of the condition $\{a(x)|a\in{A}\}=A_x$ from our definition of triples.
+
+We also note that, in Hochster's original definition of simpleness, the condition was stated as the existence of a ring (see \cite[p.~49]{MHochster1969}). While carefully examining the proof, we observed that this formulation appears to be problematic, as several subsequent arguments would not be valid under this assumption. We therefore contacted Hochster for clarification and are grateful for his confirmation that the intended condition is in fact the existence of an integral domain rather than an arbitrary ring.
+
+In our formalisation, we have chosen to express this condition as the existence of a field. This modification does not change the resulting notion of simpleness. Indeed, every field is an integral domain, and if an integral domain $R$ witnesses the simpleness of a spring, then its field of fractions also witnesses the simpleness of that spring. Hence, requiring the existence of a field is equivalent to requiring the existence of an integral domain in the definition of simpleness. This formulation is particularly convenient for formalisation purposes. Several later arguments in Hochster's proof involve division operations. While an integral domain does not in general admit division, a field does. By working directly with fields, we can avoid repeatedly introducing algebra maps from integral domains to their fields of fractions and transporting elements through these maps. This can substantially simplify the formal development. The following is our formalisation of the notion of simpleness (which is in \mintinline{lean}{Section5.lean}):
+
+\begin{minted}{lean}
+structure SpringLike'.isSimple {X : Type*} [TopologicalSpace X]
+    {i : X → Type*} [(x : X) → CommRing (i x)] [(x : X) → IsDomain (i x)]
+    {A : Subring (Π x : X, i x)} (hA : SpringLike' A) where
+  F : Type*
+  field : Field F
+  h (x : X) : i x →+* F
+  forall_injective (x : X) : Function.Injective (h x)
+  forall_finite : ∀ a ∈ A, { h x (a x) | x : X }.Finite
+\end{minted}
+
+\subsection{Spaces with Indeterminates}
+Now we describe the content of \mintinline{lean}{Section6.lean}. Here is our formalisation of spaces with indeterminates and morphisms between them:
+
+\begin{minted}[escapeinside=||]{lean}
+structure SWICat where
+  X : Type*
+  tX : TopologicalSpace X
+  spectralSpace : SpectralSpace X
+  E : Type*
+  g : E → Set X
+  forall_isCompact (e : E) : IsCompact (g e)
+  forall_isOpen (e : E) : IsOpen (g e)
+  eq_generateFrom : tX = generateFrom (Set.range g)
+
+structure SWICat.Hom (I J : SWICat) where
+  f : I.X → J.X
+  isSpectralMap : IsSpectralMap f
+  r : J.E → I.E
+  injective : Function.Injective r
+  comp_eq_comp : I.g |$\circ$| r = (fun o => f |$^{-1}$|' o) |$\circ$| J.g
+\end{minted}
+
+Recall that, in Hochster's proof, there is a step in which he constructs an indexed spring from a space with indeterminates $(X,E,g)$ (see \cite[p.~50]{MHochster1969}). Since an index is a family of valuations, this construction requires defining a valuation $v_p$ for every $p\in\sigma(X)$; we
+refer to \cite[p.~50]{MHochster1969} for their definition. In the first draft of the human formalisation, these valuations take values in \mintinline{lean}{NNRat}, with $1$ and $1/2$ playing the roles of $0$ and $1$
+respectively. Following the change described in Subsection \ref{sec:valuations}, the revised version \cite{Li2026HochsterActive} uses $\mathbb{Z}^{\mathrm{m}0}$ instead. These valuations are formalised as \mintinline{lean}{SWICat.valuationFun}, and arguments involving them have been decomposed into an API for this declaration.
+
+The construction of an indexed spring from a space with indeterminates is formalised by the declarations \mintinline{lean}{SWICat.springLike'} and \mintinline{lean}{SWICat.springLike'_mapRingHomToPiFractionRing_isIndex}. We also formalised the indexed spring morphism induced by a morphism between spaces with indeterminates (see \mintinline{lean}{SWICat.Hom.closureUnion} and
+\mintinline{lean}{SWICat.Hom.closureUnionIsIndHom}). All of this content can be found in \mintinline{lean}{Section6.lean} of \cite{Li2026HochsterActive}.
+
+\subsection{Final Arguments and the Statement of Hochster's Theorem}
+The final arguments of Hochster's proof are formalised in \mintinline{lean}{Section7.lean}. Since the necessary preliminary constructions have all been formalised in previous files, the Lean proof in \mintinline{lean}{Section7.lean} is short and simple. The file itself does not involve any significant design choices, so we do not describe it in detail here. The object and morphism parts of Hochster's theorem are stated in Lean as
+follows:
+
+\begin{minted}[escapeinside=||]{lean}
+theorem SpectralSpace.exists_nonempty_homeomorph
+    (X : Type u) [TopologicalSpace X] [SpectralSpace X] :
+    ∃ R : Type u, ∃ _ : CommRing R, Nonempty (X ≃|$_t$| PrimeSpectrum R) := ...
+
+theorem IsSpectralMap.exist_comap_comp_eq_comp
+    {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
+    [SpectralSpace X] [SpectralSpace Y] {f : X → Y} (hf : IsSpectralMap f) :
+    ∃ S T : Type u, ∃ _ : CommRing S, ∃ _ : CommRing T, ∃ h : S →+* T,
+      ∃ h₁ : X ≃|$_t$| PrimeSpectrum T, ∃ h₂ : Y ≃|$_t$| PrimeSpectrum S,
+        PrimeSpectrum.comap h |$\circ$| h₁ = h₂ |$\circ$| f := ...
+\end{minted}
+
+\section{Autoformalisation Methodology}
+\label{sec:autoformalisation_methodology}
+
+Here, we provide a high-level description of the approach taken for the autoformalisation. This extends the information found in the \texttt{formalization.yaml} file for the project.\footnote{\url{https://github.com/archiebrowne/hochster/blob/main/formalization.yaml}}
+
+\subsection{Overview}
+The method employs the Logos harness in order to transform an informal source text into formally verified Lean code. The harness is proprietary and hence we cannot discuss the underlying models used, although a description of the pipeline will be given. Whilst a human is required to begin each phase of the pipeline, the phases themselves are agentic. There are two main phases. The first is a document pre-processing phase in which no Lean code is produced. The input is the informal source \texttt{.tex} or PDF. The output is a ``Lean-optimised'' version of the same content. The idea is that the mathematics should be written in a format which mimics the style of the Lean code which is to be produced. The agent can search the libraries available in the compilation environment, so that concepts in the informal source are matched to their formal counterparts where these already exist, avoiding repeated and unnecessary formalisation. The second phase begins the formalisation. Throughout, a planner agent coordinates the effort and deploys various subagents in order to complete the formalisation. First, the informal contents of the source are translated to Lean statements with no proofs, forming the ``original'' items. Afterwards, prover agents are deployed in order to try and fill in the proofs. If they need extra API or results that are not one of the original items, they may add extra declarations to the project. These are the ``auxiliary'' items; it is expected that a formalisation of a source which is distant from what exists in the imported Lean projects will have a greater ratio of auxiliary to original items. Throughout the process, a judging mechanism ensures that the formalisation is aligned with the original source. At the time that we were trying to formalise the object inversion theorem, the human author had not completed a proof of the morphism version. We autoformalised the object theorem, then used it to formalise the morphism result.
+
+Figure~\ref{fig:autoformalisation_workflow} shows the pipeline for a single stage.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{autoformalisation_workflow.png}
+    \caption{Autoformalisation workflow for one stage of the harness.
+    The supervisor (planner) assigns blueprint items to prover agents.
+    Auxiliary items provide supporting lemmas and definitions for the original items.}
+    \label{fig:autoformalisation_workflow}
+\end{figure}
+
+\subsection{Workflow}\label{subsec:workflow}
+The harness allows for a formalisation to be carried out in \emph{stages}. The user may choose how to split up their target source into stages either by making the split themselves or by directing the agent to do so for them. Completed stages may be used in later ones and there are a couple of benefits to splitting up the work like this. The first is that, since each stage is self-contained, branching is possible. The user may choose to start two separate formalisations each beginning from the same base stage. Another is that more frequent checkpoints in a large scale formalisation project allow for a human in the loop to assess the quality of the effort and assist when needed. A key challenge in autoformalisation is interpretability: it can be unclear what a given AI agent is doing amidst a long-term project. The harness addresses this by allowing concrete specifications to be defined clearly and by providing a means to view and interpret them easily.
+
+\subsection{Axiomatisation}
+The harness allows for the axiomatisation of specified results. These results have their statements formalised but their proof bodies left with the \texttt{sorry} keyword. These results can be used in proofs but the formalisation is considered incomplete if they are left unproven. The required definitions and intermediate results still need to be provided. Before the main result of \cite{MHochster1969}, there are six substantial theorems that are necessary. Rather than attempting a full end-to-end formalisation of the final result, we decided to axiomatise these and have the agent prove the main goal given them. The purpose of this was that it provided a quick and efficient way to assess the quality of the generated definitions and statements before attempting a full run.
+
+\subsection{Category Theory}
+The second author provided detailed feedback on the axiomatised formalisation, particularly on the quality of the definitions. One observation was that the agent initially attempted to formalise Hochster's theorem largely through a category-theoretic approach, repeatedly using results from the category theory part of Mathlib. More specifically, when formalising important constructions such as $M(\mathbf{A},v)$, the agent appeared to rely mainly on properties of the category of springs, rather than on the commutative algebra and general topology underlying these constructions.
+
+In algebraic geometry, category-theoretic arguments can sometimes guarantee the existence of an object without revealing exactly how it is constructed. Constructions such as $M(\mathbf{A},v)$, however, are not of this kind: they involve substantial arguments in commutative algebra and general topology. Moreover, later parts of Hochster's proof require not only the existence of the indexed spring $M(\mathbf{A},v)$, but also detailed knowledge of how it is constructed. Hence, an approach that relies mainly on category theory, while paying less attention to the commutative-algebraic and topological details behind these constructions, would hinder the progress of the formalisation. The agent initially took this kind of approach, which contributed to its early failures.
+
+This poor choice of approach by the agent is understandable. Many parts of \cite{MHochster1969} give only a high-level description and omit many important non-trivial details, such as the identification of springs with triples (see \cite[p.~46]{MHochster1969}), so it is easy for the agent to get the impression that category theory is the main method of the proof. Constructions such as $M(\mathbf{A},v)$ rely on Theorem 3 of \cite[p.~47]{MHochster1969}. A large part of the proof of this theorem, namely the proof that the original index $v$ is also an index on the spring extension, is described as ``straightforward'' in Hochster's paper (see \cite[p.~48]{MHochster1969}), but it is far from trivial. When the second author later recovered the omitted details of this part of the proof, they took more than 50 lines of mathematical text, occupying over a full page.
+
+Although the human formalisation also contains some basic category-theoretic results, such as the fact that springs and their morphisms form a category, these were included only to make the API more complete and are not used in the proof of the target results. Beyond these basic results, the human formaliser did not use category-theoretic arguments anywhere else in the formalisation. Even the compositions of morphisms of springs and those of spaces with indeterminates are not needed in the main proof.
+
+\subsection{The Final Approach}
+The final run was split up into six stages, and followed the pipeline outlined in Subsection~\ref{subsec:workflow} and Figure~\ref{fig:autoformalisation_workflow}. The second author wrote a refined version of the original source text, filling in the commutative-algebraic and topological arguments omitted in \cite{MHochster1969}. As a result, the refined text no longer suggests that category theory is the main method of the proof. Each stage represented one of the main theorems of \cite{MHochster1969}. Whilst at the time the focus was on the object theorem, once this had been completed, we introduced a seventh stage which aimed at using this work to formalise the morphism theorem. Statistics for this run are reported alongside the comparison in Section~\ref{sec:analyis_of_auto_code}.
+
+We note that the refined text does not essentially change Hochster's original argument: the only differences are in exposition. Particularly, there is no change in any of the definitions. Moreover, the human formaliser never wrote any Lean code for the AI agent. Hence, at the level of code, the two developments remain independent.
+
+\section{Comparison of the Human and AI Formalisations}
+\label{sec:analyis_of_auto_code}
+
+Here, we compare numerous features of both the human and AI-generated developments. As mentioned in Subsection \ref{sec:scope_of_the_study}, the comparison uses the archived version \cite{Li2026Hochster} of the human development and the archived version \cite{Archie2026HochsterPaperRelease} of the AI development. The two projects were written with different goals in mind and, as such, they have strengths in different areas. We therefore do not attempt a single verdict on which is better. Instead, we fix the criteria a formalisation may be judged against, and make reference to them throughout our comparison:
+\begin{itemize}[leftmargin=10pt]
+\item \textbf{time and cost}: the time and money required to produce a development in which the target results compile;
+\item \textbf{semantic faithfulness}: how closely the formal statements match the mathematics of the source;
+\item \textbf{readability}: whether a human can follow what a declaration says and why;
+\item \textbf{conciseness}: the length of statements and of the development as a whole;
+\item \textbf{compile time}: the time taken to elaborate the code, relevant for downstream users;
+\item \textbf{use of abstractions}: whether the right concepts are named and bundled;
+\item \textbf{reuse of Mathlib APIs}: whether existing definitions and lemmas are used in place of new ones;
+\item \textbf{reusability and maintainability}: how easily the code can be extended or built upon.
+\end{itemize}
+
+The human formalisation is written in the style of a reusable library: its definitions are chosen so that later results can be stated cleanly, so that the code can be read and extended, and with a view to eventual contribution to Mathlib. The autoformalised development is written for verification: the objective is to establish one specific theorem correctly and efficiently, and the intermediate results are a means to that end rather than an intended contribution. Both objectives are legitimate. We return to the broader implications of this split in Section~\ref{sec:discussion}. Overall, the human formalisation has clear strengths in most of the above criteria. The autoformalisation excels in both cost and completion time.
+
+\subsection{Statistics}
+\label{sec:comparison_statistics}
+Excluding the time spent recovering proof details omitted from Hochster's paper (which essentially corresponds to the time spent writing the refined text), it took the human formaliser approximately four months to complete the formalisation of Hochster's theorem archived in \cite{Li2026Hochster}, including both the time spent writing code and the time spent stuck on difficulties in the code. On average, the human formaliser worked on the formalisation for about seven hours per day; over four months, this amounts to roughly 840 hours.
+
+After the refined text was provided, the successful autoformalisation took place over four working days and used 30.2 hours of active time, excluding idle gaps longer than 30 minutes. The run cost \$967 at API billing rates. Figure~\ref{fig:cost_and_time} breaks down the active time
+and cost by stage. The successful autoformalisation
+accounted for the vast majority of the AI experiment's cost because the earlier attempts
+were much shorter. Subscription billing could substantially reduce the cost of running the
+harness, so we regard the reported API cost as an approximate upper bound for this kind of
+experiment.
+
+By contrast, valuing the four months spent by the human formaliser at a typical UK PhD stipend gives an estimated cost of roughly \$10,000. This is only an estimate, and PhD stipends vary from country to country; nevertheless, in any country and at any university, hiring a human to formalise Hochster's theorem would be much more expensive than hiring the AI agent.
+
+As mentioned in Subsection~\ref{sec:scope_of_the_study}, the human formaliser has over three years of Lean experience, and his expertise goes beyond that of a typical Lean user, although it is not comparable to that of experienced Mathlib maintainers. Other Lean users might take substantially longer or substantially less time to formalise Hochster's theorem. Nevertheless, we consider it unlikely that even a highly experienced Lean expert could complete the formalisation of Hochster's theorem manually in four days, as the Logos harness did once the refined text was available.
+
+If we take into account the initial inability of the Logos harness to formalise Hochster's theorem, then the human formaliser clearly has the advantage, since the agent could not complete the formalisation without the refined text. As we have observed, however, this is mainly due to the agent’s inability to recover proof details omitted from Hochster’s paper. The ability to recover proof details may not be completely the same as the ability to formalise mathematics in Lean: a mathematician who knows nothing about Lean may still be able to recover them, whereas a Lean expert who is unfamiliar with commutative algebra and general topology may not. Hence, we conclude that, in terms of speed and cost, the AI agent outperformed the human formaliser in the formalisation itself.
+
+The autoformalisation contains 9,488 lines of Lean code, a little over twice the human
+formalisation's 4,488 lines. Both counts exclude blank lines, comments, and documentation.
+
+Cache reads were the dominant type of usage, by around two orders of magnitude at every stage
+(Figure~\ref{fig:token_type_per_blueprint}). This is likely because formalisation depends heavily
+on context, with the agent continually retrieving diagnostic information and search results.
+Similar token usage was observed in \cite{Ilin2026SorriesFormalization}. The worker agents
+consume most of these tokens (Figure~\ref{fig:planner_vs_worker_tokens}). Each worker starts
+with a fresh context and completes one goal, leaving the planner to coordinate the workers
+without keeping the details of each Lean proof in its context. Figure~\ref{fig:tool_calls_per_day}
+shows tool usage per working day, and Figure~\ref{fig:def_thm_original_auxilliary} shows how the
+declarations split into definitions and theorems, and into original and auxiliary items.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{plot3_cost_active_time.png}
+    \caption{Cost and active time per stage.}
+    \label{fig:cost_and_time}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{plot1_tokens_by_type_per_blueprint.png}
+    \caption{Token usage has a consistent split at each stage of the project.}
+    \label{fig:token_type_per_blueprint}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{plot4_planner_worker_tokens.png}
+    \caption{The majority of tokens at every stage are consumed by the worker agents, with a consistently smaller share going to the supervisory planner.}
+    \label{fig:planner_vs_worker_tokens}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{plot2_tool_calls_per_day.png}
+    \caption{Tool calls per working day, rising sharply over the second half of the run.}
+    \label{fig:tool_calls_per_day}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{plot5a_nodes_definition_vs_thmlem.png}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{plot5b_nodes_original_vs_auxiliary.png}
+    \end{subfigure}
+    \caption{Different node splits for each stage. The ratio of auxiliary to original nodes can be seen as a proxy for the amount of decomposition, or for how difficult a particular stage was.}
+    \label{fig:def_thm_original_auxilliary}
+\end{figure}
+
+\subsection{Declarations and Abstractions}
+\label{sec:decandabs}
+Compared to the human-written code, the AI-generated code appears less successful in creating reusable, general-purpose, and well-styled declarations and abstractions. Recall that in the human development, we created a declaration \mintinline{lean}{SpringLike'.mapRingHomToPiFractionRing}, which isolates the passage from integral domains to their fields of fractions before the construction of $M(\mathbf{A},v)$. This helps avoid the repeated use of algebra maps. However, the AI formalisation does not package this intermediate construction as a standalone declaration that can be applied to arbitrary triples coming from springs.
+
+For the proof of the morphism theorem, the agent did not organise the construction as a reusable API; by contrast, the human formalisation, while not fully meeting Mathlib standards, is noticeably closer to Mathlib in style. In the human formalisation, key constructions from Hochster's paper, such as the induced indexed spring morphism from $M(\mathbf{A},v)$ to $M(\mathbf{B},w)$, were formalised as standalone declarations (see \mintinline{lean}{Section4.lean} of \cite{Li2026Hochster}). Through these declarations, one can later supply a spring as input and directly obtain many of the important constructions appearing in Hochster's paper. This kind of reusable API is largely absent from the AI-generated code.
+
+Moreover, the AI agent has created Lean definitions that are neither potentially suitable for introduction into Mathlib, nor useful for simplifying the proof. Sometimes, it introduces a new Lean definition simply because the corresponding concept or symbol is explicitly named in Hochster's paper. For example, the agent introduces \mintinline{lean}{zOfA} and \mintinline{lean}{dOfA} (see \mintinline{lean}{SectionThree.lean} of \cite{Archie2026HochsterPaperRelease}) because the corresponding operators $z(\cdot)$ and $d(\cdot)$ are explicitly defined in Hochster's paper (see \cite[p.~46]{MHochster1969}). These definitions are never used in later parts of the formalisation. Similarly, the agent explicitly defines \mintinline{lean}{VExtension} (see \mintinline{lean}{SectionFour.lean} of \cite{Archie2026HochsterPaperRelease}), following Hochster's notion of $v$-extensions of indexed springs (see \cite[p.~47]{MHochster1969}), whereas \mintinline{lean}{VExtension} is never used after being defined.
+
+By contrast, the human development follows a use-driven and library-oriented principle. A new declaration is avoided when the relevant concept can already be expressed concisely using existing constructions. As described before, in the human development, the relation $z(b)\subseteq z(a)$ is written as \mintinline{lean}{∀ x, b x = 0 → a x = 0}; similarly, the notion of a spring extension, as well as the assertions that a set induces an extension or a $v$-extension are not formalised as separate declarations, but are expressed using declarations that already exist.
+
+In the human development, key arguments concerning the index on the spring constructed from a space with indeterminates are broken down into reusable lemmas, forming an API around the declaration \mintinline{lean}{SWICat.valuationFun} (see \mintinline{lean}{Section6.lean} of \cite{Li2026Hochster}). Although \mintinline{lean}{SWICat.valuationFun} may not be suitable for inclusion in Mathlib as a new definition, its API has helped us avoid long and hard-to-follow Lean proofs. The AI development lacks abstractions of this kind, which often results in longer and harder-to-follow Lean proofs.
+
+The human development does include declarations that are not needed for the formalisation of Hochster's theorem, for example, the Lean statement that springs and morphisms between them form a category (see \mintinline{lean}{Section3.lean} of \cite{Li2026Hochster}). However, the second author is fully aware that these declarations are not used in the final proof. They have been included in order to make the API of the project more complete and with a view to possible future integration into Mathlib.
+
+\subsection{Semantic Faithfulness}
+In the formalisation of the basic concepts, the agent tends to closely follow Hochster's original definitions. The main case in which the human formalisation departs from those definitions is its treatment of triples coming from springs, because this means that some of the subsequent definitions are not mathematically equivalent to Hochster's original ones. As discussed in Subsection \ref{SprTriForm}, the human formaliser observed that the condition $\{a(x)|a\in{A}\}=A_x$ can be omitted from the definition of such triples without preventing Hochster's theorem from being formalised. The agent, by contrast, retains this condition in its formalisation of triples (see \mintinline{lean}{SpringTriple} in \mintinline{lean}{SectionThree.lean} of \cite{Archie2026HochsterPaperRelease}).
+
+This design difference does not substantially change the mathematical content ultimately formalised. Apart from simpleness, the main mathematical results are preserved: for example, as discussed in Subsection \ref{SprTriForm}, omitting the condition $\{a(x)|a\in{A}\}=A_x$ still allows a spring to be constructed. The main consequence concerns simple springs, whose definition then differs from Hochster's original one (see \cite[p.~49]{MHochster1969}). This deviation could matter in future developments that rely essentially on the original definition. However, simpleness does not appear to be a widely used mathematical concept, and Hochster's main result on simpleness (Theorem 4 in \cite[p.~49]{MHochster1969}) remains valid under the definition in the human development. Thus, the practical impact seems limited.
+
+For the handling of valuations, the AI formalisation also deviates from Hochster's original text, in the sense that it uses the multiplicative approach rather than the additive one. In the refined text provided by the human formaliser during the AI formalisation, valuations are written additively with values in $\mathbb{Z}\cup\{\infty\}$, as in Hochster's original paper. In fact, the AI agent essentially took the same approach to valuations as the early draft \cite{Li2026Hochster} of the human formalisation: rather than using $\mathbb{Z}^{\mathrm{m}0}$, which is discrete by construction, the AI formalisation assumes that the valuations take values in \mintinline{lean}{NNRat} and that all nonzero values of the valuations are integer powers of \mintinline{lean}{1 / 2} (see \mintinline{lean}{SectionFour.lean} of \cite{Archie2026HochsterPaperRelease}).
+
+It is interesting that, in some local parts, the AI-generated code makes better choices than the human development when deviating from the provided text. One noticeable example is the construction of the induced indexed spring morphism from $M(\mathbf{A},v)$ to $M(\mathbf{B},w)$. Hochster's original argument proceeds roughly as follows. First, one proves that adjoining a single element $a\#b$ (where $(a,b)\in{G}(\mathbf{B},w)$) induces an indexed spring morphism between the corresponding extended springs. One then needs to extend this argument to finitely many such elements $a\#b$. This intermediate step is not stated explicitly in Hochster's paper, but appears to be required by his argument. One can then construct an indexed spring morphism between $\mathbf{A^n}$ and $\mathbf{B^n}$ for every $n\in\mathbb{N}$, and finally obtain the morphism between $M(\mathbf{A},v)$ and $M(\mathbf{B},w)$ (see \cite[p.~49]{MHochster1969}).
+
+The human development follows this argument relatively closely (see \mintinline{lean}{Section4.lean} of \cite{Li2026Hochster}), whereas the AI development takes a different approach. It first proves the existence of a ring homomorphism between the ambient product rings $\Pi_{y\in{Y}}\operatorname{Frac}(B_y)$ and $\Pi_{x\in{X}}\operatorname{Frac}(A_x)$ (see the declaration \mintinline{lean}{mMorphism_fracRingHom} in \mintinline{lean}{SectionSeven.lean} of \cite{Archie2026HochsterPaperRelease}). It then proves that for every natural number $n$, this ring homomorphism maps elements of the underlying ring of $\mathbf{B^n}$ to the underlying ring of $\mathbf{A^n}$ (see \mintinline{lean}{mInducedHom_maps_iteratedExtension} in the same file). Finally, the underlying ring homomorphism of the indexed spring morphism $M(\mathbf{A},v)\rightarrow{M}(\mathbf{B},w)$ is obtained by restricting this ambient ring homomorphism (see the proof of \mintinline{lean}{M_inducedHom} in the same file). In this way, the AI development avoids constructing a separate ring homomorphism from the underlying ring of $\mathbf{B^n}$ to that of $\mathbf{A^n}$ for each $n\in\mathbb{N}$. As a result, for the part of the development needed for the morphism result but not for the object result, the AI development appears to require less code than the human development.
+
+This does not mean that the AI development is better than the human development overall. The proof of the morphism result constitutes only about one quarter of the complete formalisation of Hochster's theorem. In most of the other parts of the development, the human design is substantially shorter and more reusable. Nevertheless, the above example shows that we cannot simply declare that one development is uniformly better than the other: the AI development can make better design choices in some local parts of the formalisation, while the human development is clearly better overall.
+
+For the final statement of Hochster's theorem, the AI agent has formalised a stronger version of the morphism result, in which the rings can additionally be required to be reduced (see \mintinline{lean}{MorphismInversion} in \mintinline{lean}{SectionSeven.lean} of \cite{Archie2026HochsterPaperRelease}). This is a direct consequence of how Hochster constructed the intermediate concepts in the proof. More specifically, recall that in Hochster's proof, in order to find a ring whose prime spectrum is homeomorphic to a spectral space $X$, the method is to construct an affine spring whose underlying space is $X$; then, by the definition of affineness, $X$ is homeomorphic to the prime spectrum of the underlying ring of the spring. However, in Hochster's definition of a spring, one of the conditions on the underlying ring is that it is reduced (see \cite[p.~46]{MHochster1969}). Hence, the strengthened version of the morphism result formalised by the AI is not a difficult step forward; it simply surfaced an implicit consequence in the text. The human formaliser later gave it a try as well and found that extending his original development to the strengthened result required only two additional lines.
+
+It is worth noting that the AI did not also formalise a strengthened version of the object part of Hochster's theorem. It formalises only the originally desired statement that every spectral space is homeomorphic to the prime spectrum of a ring (see \mintinline{lean}{HochsterMain} in \mintinline{lean}{SectionSix.lean} of \cite{Archie2026HochsterPaperRelease}). If a human formaliser had consciously strengthened the morphism result by requiring the rings to be reduced, it would be natural to strengthen the object result at the same time: every spectral space is homeomorphic to the prime spectrum of a reduced ring. Hence, it seems that although the agent has successfully formalised the desired statements, it does not perceive the mathematical significance of these statements in the same way as human formalisers.
+
+\subsection{Reuse of Mathlib APIs}
+\label{sec:mathlib_reuse}
+Both the human and AI developments make substantial use of Mathlib APIs. For example, they both use major declarations already available in Mathlib, such as \mintinline{lean}{Valuation}, \mintinline{lean}{FractionRing}, and \mintinline{lean}{MvPolynomial}. The AI agent has also used the division operation on a product of fields provided by Mathlib to express the operation $\#$ introduced by Hochster (see \cite[p.~47]{MHochster1969}); this can be seen, for example, in the theorem \mintinline{lean}{InduceExt} in \mintinline{lean}{SectionFour.lean}.
+
+In order to judge more quantitatively the degree to which both projects reused content from Mathlib, we took inspiration from the experiments carried out in~\cite{MorrisonDegenne2026QualityIndicators}. For each of the human and AI-generated projects, an LLM is asked to judge each declaration against Mathlib, determining whether the declaration is a direct match for an existing Mathlib declaration, a short proof away from one, or has no match. The results are given in Table~\ref{tab:mathlib_duplication}.
+
+\begin{table}[htbp]
+
+  \caption{Mathlib duplication findings by an LLM judge. Both Claude Sonnet 5.5 and GPT-6.1 Terra were used as the underlying model. The judge outputs a verdict: either a `duplicate' (exact match with Mathlib), `short case' (short proof away from an existing Mathlib declaration) or `no match'. The final column counts the number of times that the Mathlib declaration referred to in a `short case' judgement was used in the judged declaration. These cases are likely `wrappers' for the given Mathlib declaration. Code is made available for re-running the experiment.\tnote{a}}
+  \label{tab:mathlib_duplication}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+    \toprule
+    Formalisation & Judged & Duplicates & Short cases & No match & Flagged & Already used \\
+    \midrule
+    \multicolumn{7}{@{}l}{\textbf{Claude Sonnet~5.5}} \\
+    Human formalisation & 325 & 2 & 22 & 301 & \textbf{24 (7.4\%)} & 9 \\
+    Autoformalisation & 228 & 1 & 14 & 213 & \textbf{15 (6.6\%)} & 9 \\
+    \midrule
+    \multicolumn{7}{@{}l}{\textbf{GPT-6.1 Terra}} \\
+    Human formalisation & 325 & 4 & 60 & 261 & \textbf{64 (19.7\%)} & 24 \\
+    Autoformalisation & 228 & 0 & 36 & 192 & \textbf{36 (15.8\%)} & 20 \\
+    \botrule
+  \end{tabular*}
+  \begin{tablenotes}
+    \footnotesize
+    \item[a] \nolinkurl{https://github.com/archiebrowne/hochster/tree/713969aa2a854057fee7e7bc758ed324d8af37c9/duplication-experiment}.
+  \end{tablenotes}
+\end{table}
+
+The numbers of declarations in the human and AI developments are quite different (325 vs.\ 228); hence it seems more reasonable to consider the rates rather than the absolute numbers of declarations belonging to categories such as ``flagged''. From the table, we see that while the two judges differed considerably in the number of declarations they flagged overall, both LLMs found a slightly higher rate of matches in the human code. However, for each judge, the proportions of flagged declarations in the two formalisations are close (7.4\% and 6.6\% for Claude Sonnet~5.5, and 19.7\% and 15.8\% for GPT-6.1 Terra). Genuine duplicates are rare in both formalisations; almost all flagged declarations are short cases. If we exclude the short cases whose cited Mathlib declarations are already used, the human formalisation contains somewhat more declarations that might have been replaced by existing Mathlib results.
+
+This result is not surprising. First, we are comparing the first draft of the human code with that of the AI-generated code. Before any review by Mathlib maintainers, it is quite normal for human code to reprove results that could have been taken directly from Mathlib. This happens frequently with Mathlib pull requests: after submission, contributors often receive suggestions from maintainers about existing results that could have been used. The first draft human code had not been scrutinised in this way. Second, once the goal is clear, it is entirely plausible that an AI is better than a human at finding relevant Mathlib results. In our experience, when looking for a specific result, asking an AI is often more efficient than searching manually. We also note that this experiment operates at the level of individual declarations, so it cannot detect repeated reasoning inside long proofs, which is more common in the AI formalisation (see Subsection \ref{sec:conciseness}).
+
+At the same time, if we look beyond this single metric and also consider definition design, API design and the creation of abstractions, the human formalisation is clearly stronger (see Subsection \ref{sec:decandabs}). We find this contrast interesting. One possible explanation is that definition design, API design and abstraction require more creativity and depend on the development as a whole, whereas finding existing Mathlib results is a more local task and therefore easier to automate. However, this is only a hypothesis. Further experiments to test it may be worth performing, but they are beyond the scope of this paper.
+
+\subsection{Conciseness}
+\label{sec:conciseness}
+Compared with the human work, the AI development tends to have long theorem statements. For example, Theorem 3 of Hochster's paper (see \cite[p.~47]{MHochster1969}) is formalised as the declaration \mintinline{lean}{InduceExt} in \mintinline{lean}{SectionFour.lean} of \cite{Archie2026HochsterPaperRelease}, whose statement alone is 39 lines long. The related theorems \mintinline{lean}{induceExt_backward} and \mintinline{lean}{induceExt_forward} are of similar length and share many hypotheses. In a human formalisation, it would be standard to package the repeated information into suitable abstractions and state the results in terms of those abstractions. The AI development also generally contains long proofs. In many places, these proofs contain numerous local \mintinline{lean}{have} statements.
+
+The human formalisation's isolation of useful intermediate steps and more careful API design help explain the difference in code size reported in Subsection~\ref{sec:comparison_statistics}. Also, as described in Section \ref{sec:human_formalisation}, the human formaliser made careful choices when designing the core definitions and even modified some of Hochster's original definitions where appropriate. Moreover, the human code is substantially more golfed at the proof level than the AI-generated code.
+
+\subsection{Compile Time and Heartbeats}
+\label{sec:compile_time}
+The time needed to finish compiling is an important metric for a formalisation, since a longer compile time normally means that a development is less convenient to reuse and maintain. In practice, we carried out several informal experiments to see which development compiles faster, and we observed that the human development clearly takes less time to finish compiling than the AI development. However, the compile time of a single development may vary considerably across different computers.
+
+Hence, we decided to find another metric that is closely related to compile time but does not vary across different computers. We therefore measured the number of heartbeats needed to elaborate each of the two projects.\footnote{\nolinkurl{https://github.com/archiebrowne/hochster/tree/main/scripts}.} Heartbeats are Lean's internal measure of elaboration effort, corresponding roughly to the number of small memory allocations. The results are given in Table~\ref{tab:build_heartbeats}. In total, the autoformalised project requires roughly twice as many heartbeats as the human formalisation, which is consistent with our informal timing observations.
+
+\begin{table}[htbp]
+  \caption{File by file comparison of total heartbeats.}
+  \label{tab:build_heartbeats}
+  \small
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrlr@{}}
+    \toprule
+    \multicolumn{2}{c}{Human formalisation} & \multicolumn{2}{c}{Autoformalisation} \\
+    \cmidrule(lr){1-2}\cmidrule(lr){3-4}
+    File & Heartbeats & File & Heartbeats \\
+    \midrule
+    \multicolumn{2}{c}{---} & \texttt{SectionOne.lean} & 25,231,132 \\
+    \texttt{Section2.lean} & 23,371,048 & \texttt{SectionTwo.lean} & 12,250,419 \\
+    \texttt{Section3.lean} & 118,680,882 & \texttt{SectionThree.lean} & 34,731,250 \\
+    \texttt{Section4.lean} & 511,885,271 & \texttt{SectionFour.lean} & 826,425,341 \\
+    \texttt{Section5.lean} & 89,728,796 & \texttt{SectionFive.lean} & 636,558,934 \\
+    \texttt{Section6.lean} & 375,268,955 & \texttt{SectionSix.lean} & 350,792,652 \\
+    \texttt{Section7.lean} & 26,841,313 & \texttt{SectionSeven.lean} & 487,441,311 \\
+    \midrule
+    \textbf{Total} & \textbf{1,145,776,265} & \textbf{Total} & \textbf{2,373,431,039} \\
+    \botrule
+  \end{tabular*}
+\end{table}
+
+\subsection{Readability, Reusability, and Maintainability}
+Overall, the human development has better API design and is substantially more concise, making it significantly more readable than the AI development. It also has shorter elaboration time. Taken together, these features make the human development better suited for reuse and maintenance. Although neither the human development nor the AI development fully meets Mathlib standards, the human development would be easier to merge into Mathlib than the AI development.
+
+Nevertheless, none of the above prevented the agent from proving the theorem. The overall picture is the one set out at the start of this section: the agent's development is organised around compilation, while the human development is organised around reuse. However, on closer comparison, it is evident that the AI-written code is not uniformly worse than the human-written code. It can contain formulations worth extracting, and can even surface implicit results, as with the morphism theorem.
+
+\section{Discussion}
+\label{sec:discussion}
+
+In this paper, we have provided a comparison between two formalisation projects proving the same result. The main finding is that, whilst the AI-generated code suffers from various stylistic defects that may be important for a library that is intended to be reused, it was comparatively less expensive and took less time. It is likely that the quality of LLM-generated code will improve, and here we briefly discuss the implications of autoformalisation being increasingly feasible.
+
+\subsection{A Distinction}
+There are two distinct styles of Lean formalisation. Libraries such as Mathlib, CSLib and Physlib \cite{TheMathlibCommunity2020TheLibrary, TheCSLibCommunityCSLib, ThePhyslibCommunity2024Physlib:Library} aim to build reusable, high-quality code that is clear, modular, chooses the correct abstractions and gives a faithful translation of the underlying subject area. Strict review guidelines ensure that only contributions meeting these standards are merged \cite{Baanen2025GrowingLibrary}, and submissions to Mathlib are judged not only on correctness but also on their length, compile time, and the API they introduce. These libraries have proven invaluable as a foundation for almost every (auto)formalisation project. Beyond verifying the correctness of mathematical claims, they also give contributors a deeper understanding of the results they rely on in their day-to-day research \cite{Massot2021WhyMathematics}. This kind of formalisation is often known as \emph{canonisation} and has proven to be incredibly valuable.
+
+For a long time this slow, careful approach has been not just useful, but necessary. When a project has goals like formalising large portions of modern mathematics from the ground up, every definition must be both correct and easy to work with: a mistake or a poorly chosen translation can introduce permanent technical debt once it enters the library.
+
+\subsection{Formalising for Verification}
+However, with the growing capability of general-purpose coding agents, a second style of formalisation has become viable: one in which the aim is solely the verification of a specific theorem, with little attention paid to the proof itself. Intermediate results are not intended for reuse; they serve as a kind of machine code whose only purpose is to establish one precise goal, and all that matters is that the project compiles. LLMs are largely indifferent to readability and style conventions, caring instead about mathematical correctness: code that a human would consider badly written can still be used effectively by a model, so long as it is correct. Recent notable experiments in this direction include libraries such as Tau Ceti \cite{TauCeti2026}, which is designed predominantly for AIs rather than humans, with LLMs taking on the absolute majority of the contribution, review and maintenance burden.
+
+\section{Conclusion}
+
+In this paper, we introduced and compared two formalisations of the same nontrivial result, Hochster's theorem: one carried out manually by the second author, and the other by the Logos harness.
+
+The human formalisation highlights the importance of careful design choices. Hochster's proof introduces many concepts, such as springs and indices on them, that are rarely used outside his paper and are absent from Mathlib, so they had to be formalised from scratch. Since the same concept can be formalised in different ways, good choices are needed to keep the formalisation concise and easy to work with, as in our treatment of triples coming from springs and spring extensions, among others. For simple springs, we even changed Hochster's original definition. Formalisation is therefore far from mere translation: it requires considerable creativity. Given the importance of Hochster's theorem in general topology, commutative algebra and algebraic geometry, the human formalisation provides not only a machine-checked proof of the theorem but also a reusable library for future work.
+
+On the AI side, the Logos harness was initially unable to complete the formalisation. Once the second author provided a refined version of Hochster's text with more proof details, it succeeded. Comparing the two formalisations, we found it difficult to say whether the human formaliser or the AI agent performed better overall, since each showed advantages in different aspects of the formalisation process.
+
+On the one hand, once sufficient proof details were available, the AI formalisation was much faster and substantially cheaper. This holds even though, on the human side, we count only the time and cost of the formalisation itself, excluding the work needed to recover the proof details omitted from Hochster's original text.
+
+In some cases, the AI agent was able to deviate from the source in order to simplify part of the proof, such as in the construction of the indexed spring morphism from $M(\mathbf{A},v)$ to $M(\mathbf{B},w)$. It also recognised that the source text implicitly suggests a stronger statement than the original goal. In particular, in the morphism result, the rings can additionally be required to be reduced, and the agent automatically formalised this stronger result. Although extending the human-written formalisation to this stronger statement would require only two additional lines of Lean code, the human formaliser simply did not pursue this direction. Nevertheless, this observation suggests that AI can help identify and formalise stronger results that are only implicitly suggested by the original mathematical text.
+
+In our Mathlib duplication experiment, the AI development has a slightly lower rate of declarations that could be replaced by existing Mathlib results. This is not surprising, since we compared first drafts of the two formalisations: before review by Mathlib maintainers, it is common for human code to reprove results already in Mathlib; also, once the goal is clear, an AI may well be better than a human at finding relevant Mathlib results. Moreover, the experiment operates at the level of individual declarations, so it cannot detect repeated reasoning inside long proofs, which is more common in the AI formalisation.
+
+On the other hand, the human development has better API design and makes more effective use of abstractions. It is substantially more concise: excluding empty lines, comments and documentation, its codebase is less than half the size of the AI development. It is also more readable than the AI development and has shorter elaboration time. Although the AI can sometimes perform better on local formalisation tasks, from an overall perspective, the human development still has clear advantages. Taken together, these features make the human development better suited for reuse and maintenance.
+
+Therefore, as of mid-June 2026, the two approaches appeared complementary: the AI agent was better suited to verifying a result quickly, provided that the source contained sufficient details, whereas the human approach was better suited to building reusable foundational code.
+
+Our paper is a case study rather than a general comparison between human and AI abilities in Lean formalisation. It involves a single AI agent (the Logos harness) and a single human formaliser, whose expertise goes beyond that of a typical Lean user in that he pays considerable attention to design choices, but falls short of that of experienced Mathlib maintainers. Our findings are also limited in time: they reflect the capabilities of the Logos harness as of mid-June 2026. Given the rapid development of AI systems, some of them may no longer hold in the future. Nevertheless, such a record remains valuable as a reference point for assessing the pace of development of this agent and, more broadly, of AI systems used in formalisation.
+
+If future AI systems can produce Lean code that is as reusable and maintainable as that of human experts while preserving their current efficiency, they may eventually surpass human formalisers in Lean formalisation.
+
+\section*{Acknowledgements}
+
+We thank Kevin Buzzard, the PhD supervisor of the first and second authors, who gave guidance on the human formalisation to the second author, proposed the idea of comparing the human and AI formalisations of Hochster's theorem, and provided advice during the writing of this paper. We also thank everyone at Logos Research for making the autoformalisation part of this paper possible. We thank the anonymous CPP (Certified Programs and Proofs) 2027 reviewers for their advice on improving both this paper and the human formalisation. That submission is now closed and based on their advice, the second author used Claude Code to revise the human formalisation from the archived version \cite{Li2026Hochster} to the version \cite{Li2026HochsterActive}. All other uses of AI in this work, including the autoformalisation and the subsequent measurements, are described in the body of the paper.
+
+\section*{Statements and Declarations}
+
+\paragraph*{Author contributions} The second author was responsible for the entire human formalisation of Hochster's theorem, provided the refined text that enabled the AI formalisation to succeed, and also provided comments on the AI-generated code, mainly regarding the use of abstractions, API design and semantic faithfulness. The first author was responsible for orchestrating the autoformalisation and conducting the various experiments, including measuring the heartbeats and using LLM judges to study Mathlib duplication. The first and second authors contributed equally to this work and share co-first authorship. The third author provided valuable feedback and advice during the research. The authors are listed in alphabetical order by surname.
+
+\paragraph*{Data availability} Both formalisations compared in this paper are publicly archived. The version of the human formalisation used for the comparison is archived on Zenodo \cite{Li2026Hochster}, and its subsequent revision is available in the active repository \cite{Li2026HochsterActive}. The version of the AI-generated formalisation used for the comparison is archived on Zenodo \cite{Archie2026HochsterPaperRelease}; this archive is a snapshot of the \texttt{paper-release} tag of the repository \url{https://github.com/archiebrowne/hochster}. The scripts for the experiments described in Subsections~\ref{sec:mathlib_reuse} (reuse of Mathlib APIs) and~\ref{sec:compile_time} (compile time) are available in the same repository, in the directories \texttt{duplication-experiment} and \texttt{scripts} respectively, at commit \href{https://github.com/archiebrowne/hochster/tree/713969aa2a854057fee7e7bc758ed324d8af37c9}{\nolinkurl{713969aa2a854057fee7e7bc758ed324d8af37c9}}.
+
+\paragraph*{Funding} Fangming Li is self-funded. Archibald Browne and Cristopher Salvi worked on this project while employed by Logos Research. Archibald Browne's work on the manuscript after returning to doctoral study was supported by a studentship from the Engineering and Physical Sciences Research Council [grant number EP/Z534869/1].
+
+\paragraph*{Competing interests} The first and third authors are affiliated with Logos Research, which develops the Logos harness used for the autoformalisation in this study. The Logos harness is proprietary: although its pipeline is described in Section~\ref{sec:autoformalisation_methodology}, the underlying models and prompts are confidential and are not disclosed in this paper. The second author has accepted an internship offer from Axiom Math, a company working on AI for mathematics; the internship had not started at the time of submission.
+
+\backmatter
+
+\bibliography{references}
+
+\end{document}
