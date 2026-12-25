@@ -5,7 +5,7 @@ A Lean 4 / Mathlib formalization of the main result of
 > M. Hochster, *Prime ideal structure in commutative rings*,
 > Transactions of the American Mathematical Society **142** (1969), 43–60.
 
-This repository contains an autoformalised proof of Hochster's theorem. The folder `Hochster/` contains the `.lean` files whilst `tex/` contains the original informal source corresponding to each section. The informal text was written by Fangming Li, whilst the "enhanced" versions in `tex-enhanced/` were written by the agent.
+This repository contains an autoformalised proof of Hochster's theorem. The folder `Hochster/` contains the `.lean` files whilst `tex/` contains the original informal source corresponding to each section. The informal text was written by Fangming Li, whilst the "enhanced" versions in `tex-enhanced/` were written by the agent. We have written a paper comparing various aspects of the two projects, and how the autoformalisation was orchestrated: https://arxiv.org/abs/2612.40714. 
 
 Sections 1-6 contain the proof for the inverse map on objects. Section 7 goes beyond the content of `tex/` and proves the inverse on morphisms.
 
